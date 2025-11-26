@@ -1,7 +1,20 @@
 package viewer;
 
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.screen.Screen;
+import model.Model;
+
 public class Viewer {
-    public Viewer() {
-        System.out.println("Viewer created");
+    private final Screen screen;
+
+    public Viewer(Screen screen) {
+        this.screen = screen;
+    }
+
+    public void draw(Model model) throws Exception {
+        TextGraphics tg = screen.newTextGraphics();
+
+        screen.clear();
+        screen.refresh();
     }
 }

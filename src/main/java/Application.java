@@ -1,12 +1,27 @@
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import controller.Controller;
 import model.Model;
 import viewer.Viewer;
 
 public class Application {
     public static void main(String[] args) {
-        Model model = new Model();
-        Viewer viewer = new Viewer();
-        Controller controller = new Controller(model, viewer);
-        controller.start();
+        try {
+            Screen screen = new DefaultTerminalFactory()
+                    .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(50, 50))
+                    .createScreen();
+
+            screen.startScreen();
+
+            Model model = new Model();
+            Viewer viewer = new Viewer(screen);
+            Controller controller = new Controller(model, viewer, screen);
+
+            controller.gameLoop();
+
+            screen.stopScreen();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
