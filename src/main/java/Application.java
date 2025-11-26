@@ -13,7 +13,7 @@ public class Application {
 
             screen.startScreen();
 
-            Model model = new Model();
+            Model model = new Model(25, 25);  // start in the middle
             Viewer viewer = new Viewer(screen);
             Controller controller = new Controller(model, viewer, screen);
 

@@ -15,6 +15,10 @@ public class Viewer {
         TextGraphics tg = screen.newTextGraphics();
 
         screen.clear();
+
+        // Draw player
+        tg.putString(model.getX(), model.getY(), "O");
+
         screen.refresh();
     }
 }

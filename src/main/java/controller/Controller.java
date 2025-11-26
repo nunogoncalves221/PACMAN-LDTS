@@ -19,6 +19,23 @@ public class Controller {
 
     public void gameLoop() throws Exception {
         viewer.draw(model);
-        Thread.sleep(5000);
+
+        while (true) {
+            KeyStroke key = screen.readInput();
+
+            if (key == null) continue;
+
+            if (key.getKeyType() == KeyType.EOF) break;
+
+            switch (key.getKeyType()) {
+                case ArrowUp -> model.move(0, -1);
+                case ArrowDown -> model.move(0, 1);
+                case ArrowLeft -> model.move(-1, 0);
+                case ArrowRight -> model.move(1, 0);
+                case Escape -> { return; }
+            }
+
+            viewer.draw(model);
+        }
     }
 }

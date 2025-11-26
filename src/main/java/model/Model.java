@@ -1,7 +1,22 @@
 package model;
 
 public class Model {
-    public Model() {
-        System.out.println("Model created");
+    private int x, y;
+
+    public Model(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
+
+    public void move(int dx, int dy) {
+        x += dx;
+        y += dy;
+
+        // Stay inside bounds
+        x = Math.max(0, Math.min(49, x));
+        y = Math.max(0, Math.min(49, y));
+    }
+
+    public int getX() { return x; }
+    public int getY() { return y; }
 }
