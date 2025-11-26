@@ -8,10 +8,12 @@ public class Application {
     public static void main(String[] args) {
         try {
             Screen screen = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(50, 50))
+                    .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(100, 50))
                     .createScreen();
 
+            screen.setCursorPosition(null);
             screen.startScreen();
+            screen.doResizeIfNecessary();
 
             Model model = new Model(25, 25);  // start in the middle
             Viewer viewer = new Viewer(screen);

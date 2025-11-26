@@ -12,9 +12,10 @@ public class Viewer {
     }
 
     public void draw(Model model) throws Exception {
+        screen.clear();
         TextGraphics tg = screen.newTextGraphics();
 
-        screen.clear();
+
 
         // Draw player
         tg.putString(model.getX(), model.getY(), "O");

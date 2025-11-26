@@ -13,7 +13,7 @@ public class Model {
         y += dy;
 
         // Stay inside bounds
-        x = Math.max(0, Math.min(49, x));
+        x = Math.max(0, Math.min(99, x));
         y = Math.max(0, Math.min(49, y));
     }
 
