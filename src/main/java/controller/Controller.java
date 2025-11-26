@@ -3,7 +3,8 @@ package controller;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-import model.Model;
+
+import model.*;
 import viewer.Viewer;
 
 public class Controller {
@@ -18,24 +19,26 @@ public class Controller {
     }
 
     public void gameLoop() throws Exception {
-        viewer.draw(model);
-
         while (true) {
-            KeyStroke key = screen.readInput();
+            viewer.draw(model);
 
-            if (key == null) continue;
+            KeyStroke key = screen.pollInput();
 
-            if (key.getKeyType() == KeyType.EOF) break;
+            if (key != null) {
+                if (key.getKeyType() == KeyType.ArrowUp)
+                    model.getPlayer().move(0, -1);
+                if (key.getKeyType() == KeyType.ArrowDown)
+                    model.getPlayer().move(0, 1);
+                if (key.getKeyType() == KeyType.ArrowLeft)
+                    model.getPlayer().move(-1, 0);
+                if (key.getKeyType() == KeyType.ArrowRight)
+                    model.getPlayer().move(1, 0);
 
-            switch (key.getKeyType()) {
-                case ArrowUp -> model.move(0, -1);
-                case ArrowDown -> model.move(0, 1);
-                case ArrowLeft -> model.move(-1, 0);
-                case ArrowRight -> model.move(1, 0);
-                case Escape -> { return; }
+                if (key.getKeyType() == KeyType.Escape)
+                    return;
             }
 
-            viewer.draw(model);
+            Thread.sleep(80);
         }
     }
 }
