@@ -24,17 +24,23 @@ public class Controller {
     }
 
     private boolean canMoveTo(Position next) {
-        // static elements
         for (StaticEntity w : model.getStaticEntities()) {
-            if (w.getPosition().equals(next)) return false;
+            if (w.getPosition().equals(next)) {
+                System.out.println("Blocked by WALL at " + next.getX() + "," + next.getY());
+                return false;
+            }
         }
-
-        // ghosts
-        for (Ghost g : model.getGhosts()) {
-            if (g.getPosition().equals(next)) return false;
-        }
-
         return true;
+    }
+
+    private boolean checkGhostCollision(Position next) {
+        for (Ghost g : model.getGhosts()) {
+            if (g.getPosition().equals(next)) {
+                System.out.println("GAME OVER!");
+                return true;
+            }
+        }
+        return false;
     }
 
     public void gameLoop() throws Exception {
@@ -43,7 +49,6 @@ public class Controller {
             KeyStroke key = screen.pollInput();
 
             if (key != null) {
-
                 int dx = 0, dy = 0;
 
                 if (key.getKeyType() == KeyType.ArrowUp)    dy = -1;
@@ -55,11 +60,20 @@ public class Controller {
                     Position current = model.getPlayer().getPosition();
                     Position next = current.move(dx, dy);
 
-                    if (canMoveTo(next)) model.getPlayer().move(dx, dy);
+                    if (checkGhostCollision(next)) {
+                        screen.stopScreen(); // Quit
+                        return;
+                    }
+
+                    if (canMoveTo(next)) {
+                        model.getPlayer().move(dx, dy);
+                    }
                 }
 
-                if (key.getKeyType() == KeyType.Escape)
+                if (key.getKeyType() == KeyType.Escape) {
+                    screen.stopScreen();
                     return;
+                }
             }
 
             Thread.sleep(80);
