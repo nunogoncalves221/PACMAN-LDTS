@@ -30,4 +30,18 @@ public class Model {
     public Player getPlayer() { return player; }
     public List<Ghost> getGhosts() { return ghosts; }
     public List<StaticEntity> getStaticEntities() { return walls; }
+
+    public boolean isCollidingWithStatic(Position pos) {
+        for (StaticEntity s : getStaticEntities()) {
+            if (s.getPosition().equals(pos)) return true;
+        }
+        return false;
+    }
+
+    public boolean isCollidingWithGhost(Position pos) {
+        for (Ghost g : ghosts) {
+            if (g.getPosition().equals(pos)) return true;
+        }
+        return false;
+    }
 }
