@@ -2,7 +2,8 @@ package viewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
-import model.*;
+import model.Model;
+import model.entities.*;
 
 public class Viewer {
     private final Screen screen;
@@ -12,20 +13,35 @@ public class Viewer {
     }
 
     public void draw(Model model) throws Exception {
+        // wipe screen
         screen.clear();
         TextGraphics tg = screen.newTextGraphics();
 
-        // Draw walls
-        for (Wall w : model.getWalls())
-            tg.putString(w.getX(), w.getY(), String.valueOf(w.getSymbol()));
+        // draw all static elements
+        for (StaticEntity s : model.getStaticEntities()) {
+            tg.putString(
+                    s.getPosition().getX(),
+                    s.getPosition().getY(),
+                    String.valueOf(s.getSymbol())
+            );
+        }
 
-        // Draw ghosts
-        for (Ghost g : model.getGhosts())
-            tg.putString(g.getX(), g.getY(), String.valueOf(g.getSymbol()));
+        // draw ghosts
+        for (Ghost g : model.getGhosts()) {
+            tg.putString(
+                    g.getPosition().getX(),
+                    g.getPosition().getY(),
+                    String.valueOf(g.getSymbol())
+            );
+        }
 
-        // Draw player
+        // draw player
         Player p = model.getPlayer();
-        tg.putString(p.getX(), p.getY(), String.valueOf(p.getSymbol()));
+        tg.putString(
+                p.getPosition().getX(),
+                p.getPosition().getY(),
+                String.valueOf(p.getSymbol())
+        );
 
         screen.refresh();
     }
