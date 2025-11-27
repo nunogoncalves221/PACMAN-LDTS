@@ -1,7 +1,5 @@
 package model;
 
-import java.util.Objects;
-
 public class Position {
     private final int x;
     private final int y;
@@ -26,8 +24,4 @@ public class Position {
         return x == pos.x && y == pos.y;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(x, y);
-    }
 }
