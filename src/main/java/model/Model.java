@@ -24,9 +24,6 @@ public class Model {
         for (int x = 5; x <= 15; x++) {
             walls.add(new Wall(new Position(x, 5)));
         }
-        for (int y = 10; y <= 20; y++) {
-            walls.add(new Wall(new Position(50, y)));
-        }
 
     }
 

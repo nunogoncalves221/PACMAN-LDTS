@@ -60,12 +60,12 @@ public class Viewer {
     }
 
     public void draw(Model model) throws Exception {
-        // wipe screen
         screen.clear();
         TextGraphics tg = screen.newTextGraphics();
 
-        // draw all static elements
+        // Draw all static elements
         for (StaticEntity s : model.getStaticEntities()) {
+            tg.setForegroundColor(s.getColor());
             tg.putString(
                     s.getPosition().getX(),
                     s.getPosition().getY(),
@@ -73,8 +73,9 @@ public class Viewer {
             );
         }
 
-        // draw ghosts
+        // Draw ghosts
         for (Ghost g : model.getGhosts()) {
+            tg.setForegroundColor(g.getColor());
             tg.putString(
                     g.getPosition().getX(),
                     g.getPosition().getY(),
@@ -82,8 +83,9 @@ public class Viewer {
             );
         }
 
-        // draw player
+        // Draw player
         Player p = model.getPlayer();
+        tg.setForegroundColor(p.getColor());
         tg.putString(
                 p.getPosition().getX(),
                 p.getPosition().getY(),
