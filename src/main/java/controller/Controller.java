@@ -3,9 +3,13 @@ package controller;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
-
+import model.entities.StaticEntity;
+import model.entities.Ghost;
+import model.Position;
+import java.util.List;
 import model.*;
 import viewer.Viewer;
+
 
 public class Controller {
     private final Model model;
@@ -16,6 +20,24 @@ public class Controller {
         this.model = model;
         this.viewer = viewer;
         this.screen = screen;
+    }
+
+    public boolean canMoveTo(Position pos) {
+        List<StaticEntity> walls = model.getStaticEntities();
+        for (StaticEntity wall : walls) {
+            if (wall.getPosition().equals(pos)) {
+                return false;
+            }
+        }
+
+        List<Ghost> ghosts = model.getGhosts();
+        for (Ghost ghost : ghosts) {
+            if (ghost.getPosition().equals(pos)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void gameLoop() throws Exception {
