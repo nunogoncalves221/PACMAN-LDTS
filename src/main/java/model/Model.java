@@ -8,8 +8,9 @@ public class Model {
     private List<Ghost> ghosts;
     private List<StaticEntity> walls;
 
-    public Model(int startX, int startY) {
-        player = new Player(new Position(startX, startY));
+    public Model() {
+        // player
+        player = new Player(new Position(50, 25));
 
         // ghosts
         ghosts = new ArrayList<>();

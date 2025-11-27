@@ -30,9 +30,9 @@ public class Controller {
                 if (key.getKeyType() == KeyType.ArrowDown)
                     model.getPlayer().move(0, 1);
                 if (key.getKeyType() == KeyType.ArrowLeft)
-                    model.getPlayer().move(-1, 0);
+                    model.getPlayer().move(-2, 0);
                 if (key.getKeyType() == KeyType.ArrowRight)
-                    model.getPlayer().move(1, 0);
+                    model.getPlayer().move(2, 0);
 
                 if (key.getKeyType() == KeyType.Escape)
                     return;

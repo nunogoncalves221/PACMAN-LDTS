@@ -15,7 +15,7 @@ public class Application {
             screen.startScreen();
             screen.doResizeIfNecessary();
 
-            Model model = new Model(25, 25);  // start in the middle
+            Model model = new Model();  // start in the middle
             Viewer viewer = new Viewer(screen);
             Controller controller = new Controller(model, viewer, screen);
 
