@@ -2,18 +2,54 @@ package viewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import model.Model;
 import model.entities.*;
 
+import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.File;
+import java.net.URL;
+
 public class Viewer {
     private final Screen screen;
+    private final Terminal terminal;
 
     public Viewer() throws Exception {
-        this.screen = new DefaultTerminalFactory()
-                .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(100, 50))
-                .createScreen();
+        // Load the square.ttf font
+        URL resource = getClass().getClassLoader().getResource("square.ttf");
+        File fontFile = new File(resource.toURI());
+        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
 
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        ge.registerFont(font);
+
+        // Configure the terminal factory with the custom font
+        DefaultTerminalFactory factory = new DefaultTerminalFactory();
+
+        Font loadedFont = font.deriveFont(Font.PLAIN, 14);
+        AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
+        factory.setTerminalEmulatorFontConfiguration(fontConfig);
+        factory.setForceAWTOverSwing(true);
+        factory.setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(50, 50));
+
+        // Create terminal and screen
+        this.terminal = factory.createTerminal();
+
+        // Add window listener to handle closing
+        ((AWTTerminalFrame) terminal).addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                e.getWindow().dispose();
+            }
+        });
+
+        this.screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();

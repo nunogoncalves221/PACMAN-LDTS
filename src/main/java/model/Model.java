@@ -10,7 +10,7 @@ public class Model {
 
     public Model() {
         // player
-        player = new Player(new Position(50, 25));
+        player = new Player(new Position(25, 25));
 
         // ghosts
         ghosts = new ArrayList<>();
