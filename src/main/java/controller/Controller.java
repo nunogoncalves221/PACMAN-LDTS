@@ -4,9 +4,12 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 
-import model.*;
-import model.entities.Ghost;
+import model.Model;
+import model.Position;
+import model.entities.Player;
 import model.entities.StaticEntity;
+import model.entities.Wall;
+import model.entities.Ghost;
 import viewer.Viewer;
 
 public class Controller {
@@ -20,44 +23,40 @@ public class Controller {
         this.screen = screen;
     }
 
-    private void checkCollisions() {
-        Position playerPos = model.getPlayer().getPosition();
-
-        // Walls
-        for (StaticEntity s : model.getStaticEntities()) {
-            if (s.getPosition().equals(playerPos)) {
-                System.out.println("Player touched a WALL at " +
-                        playerPos.getX() + "," + playerPos.getY());
-            }
+    private boolean canMoveTo(Position next) {
+        // static elements
+        for (StaticEntity w : model.getStaticEntities()) {
+            if (w.getPosition().equals(next)) return false;
         }
 
-        // Ghosts
+        // ghosts
         for (Ghost g : model.getGhosts()) {
-            if (g.getPosition().equals(playerPos)) {
-                System.out.println("Player touched a GHOST at " +
-                        playerPos.getX() + "," + playerPos.getY());
-            }
+            if (g.getPosition().equals(next)) return false;
         }
-    }
 
+        return true;
+    }
 
     public void gameLoop() throws Exception {
         while (true) {
             viewer.draw(model);
-
             KeyStroke key = screen.pollInput();
 
             if (key != null) {
-                if (key.getKeyType() == KeyType.ArrowUp)
-                    model.getPlayer().move(0, -1);
-                if (key.getKeyType() == KeyType.ArrowDown)
-                    model.getPlayer().move(0, 1);
-                if (key.getKeyType() == KeyType.ArrowLeft)
-                    model.getPlayer().move(-1, 0);
-                if (key.getKeyType() == KeyType.ArrowRight)
-                    model.getPlayer().move(1, 0);
 
-                checkCollisions();
+                int dx = 0, dy = 0;
+
+                if (key.getKeyType() == KeyType.ArrowUp)    dy = -1;
+                if (key.getKeyType() == KeyType.ArrowDown)  dy = 1;
+                if (key.getKeyType() == KeyType.ArrowLeft)  dx = -1;
+                if (key.getKeyType() == KeyType.ArrowRight) dx = 1;
+
+                if (dx != 0 || dy != 0) {
+                    Position current = model.getPlayer().getPosition();
+                    Position next = current.move(dx, dy);
+
+                    if (canMoveTo(next)) model.getPlayer().move(dx, dy);
+                }
 
                 if (key.getKeyType() == KeyType.Escape)
                     return;
