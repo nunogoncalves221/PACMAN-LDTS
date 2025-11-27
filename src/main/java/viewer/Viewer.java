@@ -2,14 +2,25 @@ package viewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import model.Model;
 import model.entities.*;
 
 public class Viewer {
     private final Screen screen;
 
-    public Viewer(Screen screen) {
-        this.screen = screen;
+    public Viewer() throws Exception {
+        this.screen = new DefaultTerminalFactory()
+                .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(100, 50))
+                .createScreen();
+
+        screen.setCursorPosition(null);
+        screen.startScreen();
+        screen.doResizeIfNecessary();
+    }
+
+    public Screen getScreen() {
+        return screen;
     }
 
     public void draw(Model model) throws Exception {
@@ -44,5 +55,9 @@ public class Viewer {
         );
 
         screen.refresh();
+    }
+
+    public void close() throws Exception {
+        screen.stopScreen();
     }
 }

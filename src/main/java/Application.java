@@ -1,5 +1,3 @@
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import controller.Controller;
 import model.Model;
 import viewer.Viewer;
@@ -7,21 +5,13 @@ import viewer.Viewer;
 public class Application {
     public static void main(String[] args) {
         try {
-            Screen screen = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(new com.googlecode.lanterna.TerminalSize(100, 50))
-                    .createScreen();
-
-            screen.setCursorPosition(null);
-            screen.startScreen();
-            screen.doResizeIfNecessary();
-
-            Model model = new Model();  // start in the middle
-            Viewer viewer = new Viewer(screen);
-            Controller controller = new Controller(model, viewer, screen);
+            Viewer viewer = new Viewer();  // Viewer cria o screen
+            Model model = new Model();
+            Controller controller = new Controller(model, viewer, viewer.getScreen());
 
             controller.gameLoop();
 
-            screen.stopScreen();
+            viewer.close();  // fecha o screen
         } catch (Exception e) {
             e.printStackTrace();
         }
