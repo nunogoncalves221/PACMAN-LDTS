@@ -23,18 +23,12 @@ public class Controller {
     }
 
     public boolean canMoveTo(Position pos) {
-        List<StaticEntity> walls = model.getStaticEntities();
-        for (StaticEntity wall : walls) {
-            if (wall.getPosition().equals(pos)) {
-                return false;
-            }
+        if (model.isCollidingWithStatic(pos)) {
+            return false;
         }
 
-        List<Ghost> ghosts = model.getGhosts();
-        for (Ghost ghost : ghosts) {
-            if (ghost.getPosition().equals(pos)) {
-                return false;
-            }
+        if (model.isCollidingWithGhost(pos)) {
+            return false;
         }
 
         return true;
@@ -47,14 +41,21 @@ public class Controller {
             KeyStroke key = screen.pollInput();
 
             if (key != null) {
+                Position currentPos = model.getPlayer().getPosition();
+                Position newPos = null;
+
                 if (key.getKeyType() == KeyType.ArrowUp)
-                    model.getPlayer().move(0, -1);
-                if (key.getKeyType() == KeyType.ArrowDown)
-                    model.getPlayer().move(0, 1);
-                if (key.getKeyType() == KeyType.ArrowLeft)
-                    model.getPlayer().move(-2, 0);
-                if (key.getKeyType() == KeyType.ArrowRight)
-                    model.getPlayer().move(2, 0);
+                    newPos = currentPos.move(0, -1);
+                else if (key.getKeyType() == KeyType.ArrowDown)
+                    newPos = currentPos.move(0, 1);
+                else if (key.getKeyType() == KeyType.ArrowLeft)
+                    newPos = currentPos.move(-1, 0);
+                else if (key.getKeyType() == KeyType.ArrowRight)
+                    newPos = currentPos.move(1, 0);
+
+                if (newPos != null && canMoveTo(newPos)) {
+                    model.getPlayer().setPosition(newPos);
+                }
 
                 if (key.getKeyType() == KeyType.Escape)
                     return;
