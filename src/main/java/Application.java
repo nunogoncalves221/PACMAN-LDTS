@@ -1,4 +1,4 @@
-import controller.Controller;
+import controller.PlayerController;
 import model.Model;
 import viewer.Viewer;
 import com.googlecode.lanterna.screen.Screen;
@@ -53,9 +53,9 @@ public class Application {
             // Create viewer with the screen
             Viewer viewer = new Viewer(screen);
             Model model = new Model();
-            Controller controller = new Controller(model, viewer, screen);
+            PlayerController playerController = new PlayerController(model, viewer, screen);
 
-            controller.gameLoop();
+            playerController.gameLoop();
 
             // Close the screen
             screen.stopScreen();

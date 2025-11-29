@@ -2,7 +2,9 @@ package viewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import model.ghosts.Ghost;
 import model.Model;
+import model.Player;
 import model.entities.*;
 
 public class Viewer {

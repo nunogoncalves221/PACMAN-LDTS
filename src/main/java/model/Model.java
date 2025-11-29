@@ -1,6 +1,8 @@
 package model;
 
 import model.entities.*;
+import model.ghosts.Ghost;
+
 import java.util.*;
 
 public class Model {
