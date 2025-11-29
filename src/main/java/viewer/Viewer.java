@@ -1,52 +1,48 @@
 package viewer;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.screen.Screen;
-import model.ghosts.Ghost;
+import gui.GUI;
 import model.Model;
 import model.Player;
-import model.entities.*;
+import model.entities.StaticEntity;
+import model.ghosts.Ghost;
 
 public class Viewer {
-    private final Screen screen;
 
-    public Viewer(Screen screen) {
-        this.screen = screen;
+    private final GUI gui;
+
+    public Viewer(GUI gui) {
+        this.gui = gui;
     }
 
-    public void draw(Model model) throws Exception {
-        screen.clear();
-        TextGraphics tg = screen.newTextGraphics();
+    public void draw(Model model) {
 
-        // Draw all static elements
+        // static entities (walls, pellets, power pellets)
         for (StaticEntity s : model.getStaticEntities()) {
-            tg.setForegroundColor(s.getColor());
-            tg.putString(
+            gui.setColor(s.getColor());
+            gui.drawCharacter(
                     s.getPosition().getX(),
                     s.getPosition().getY(),
-                    String.valueOf(s.getSymbol())
+                    s.getSymbol()
             );
         }
 
-        // Draw ghosts
+        // ghosts
         for (Ghost g : model.getGhosts()) {
-            tg.setForegroundColor(g.getColor());
-            tg.putString(
+            gui.setColor(g.getColor());
+            gui.drawCharacter(
                     g.getPosition().getX(),
                     g.getPosition().getY(),
-                    String.valueOf(g.getSymbol())
+                    g.getSymbol()
             );
         }
 
-        // Draw player
+        // player
         Player p = model.getPlayer();
-        tg.setForegroundColor(p.getColor());
-        tg.putString(
+        gui.setColor(p.getColor());
+        gui.drawCharacter(
                 p.getPosition().getX(),
                 p.getPosition().getY(),
-                String.valueOf(p.getSymbol())
+                p.getSymbol()
         );
-
-        screen.refresh();
     }
 }
