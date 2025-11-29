@@ -7,14 +7,14 @@ The player controls **Pacman (`O`)** through a grid of walls and tries to avoid 
 ---
 
 ## Already Implemented Features
-- Player movement using **arrow keys**
-- **Static walls** that block the player
-- **Dynamic ghosts** (enemies)
-- **Collision detection**:
-    - Player cannot move through walls
-    - Game ends when the player touches a ghost
-- Terminal rendering using **Lanterna**
-- Exit the game with **Escape key**
+## Implemented Features
+- Player movement using arrow keys
+- Rendering of player, walls, and ghosts in the terminal
+- Collision with walls (player cannot walk through them)
+- Collision with ghosts (player cannot walk through them)
+- Escape key closes the game
+- Continuous frame-based rendering with Lanterna
+
 
 ---
 
@@ -25,3 +25,12 @@ The player controls **Pacman (`O`)** through a grid of walls and tries to avoid 
 - Score system
 - Power-ups (**eat ghosts temporarily**)
 - Custom levels
+
+
+---
+
+## Mockups
+Below are early mockups representing the initial layout of the terminal interface and game grid.  
+These mockups were used to plan the placement of the player, ghosts, and walls before implementing the rendering logic.
+
+(Mockup images included in the repository)
