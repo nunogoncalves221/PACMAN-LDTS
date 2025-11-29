@@ -2,7 +2,7 @@ import controller.GameController;
 import gui.GUI;
 import gui.LanternaGUI;
 import model.Model;
-import viewer.Viewer;
+import viewer.PlayingViewer;
 
 public class Application {
     public static void main(String[] args) {
@@ -10,10 +10,10 @@ public class Application {
             GUI gui = new LanternaGUI(50, 50);
 
             Model model = new Model();
-            Viewer viewer = new Viewer(gui);
+            PlayingViewer viewer = new PlayingViewer(model, gui);
             GameController controller = new GameController(model, viewer, gui);
 
-            controller.gameLoop();
+            controller.run();
             gui.close();
 
         } catch (Exception e) {

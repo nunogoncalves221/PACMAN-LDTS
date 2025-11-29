@@ -1,4 +1,7 @@
 package controller.state;
 
-public class GameState {
+import gui.GUI;
+
+public interface GameState {
+    boolean step(GUI gui) throws Exception;
 }

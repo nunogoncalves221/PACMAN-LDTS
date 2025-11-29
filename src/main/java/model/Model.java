@@ -1,9 +1,11 @@
 package model;
 
-import model.entities.*;
+import model.entities.StaticEntity;
 import model.ghosts.Ghost;
+import model.map.Map;
+import model.map.MapLoader;
 
-import java.util.*;
+import java.util.List;
 
 public class Model {
     private Player player;
@@ -11,39 +13,13 @@ public class Model {
     private List<StaticEntity> walls;
 
     public Model() {
-        // player
-        player = new Player(new Position(25, 25));
-
-        // ghosts
-        ghosts = new ArrayList<>();
-        ghosts.add(new Ghost(new Position(3, 10)));
-        ghosts.add(new Ghost(new Position(5, 10)));
-        ghosts.add(new Ghost(new Position(7, 10)));
-        ghosts.add(new Ghost(new Position(9, 10)));
-
-        // walls
-        walls = new ArrayList<>();
-        for (int x = 5; x <= 15; x++) {
-            walls.add(new Wall(new Position(x, 5)));
-        }
-
+        Map map = new MapLoader().loadDefaultMap();
+        this.player = map.getPlayer();
+        this.ghosts = map.getGhosts();
+        this.walls = map.getWalls();
     }
 
     public Player getPlayer() { return player; }
     public List<Ghost> getGhosts() { return ghosts; }
     public List<StaticEntity> getStaticEntities() { return walls; }
-
-    public boolean isCollidingWithStatic(Position pos) {
-        for (StaticEntity s : getStaticEntities()) {
-            if (s.getPosition().equals(pos)) return true;
-        }
-        return false;
-    }
-
-    public boolean isCollidingWithGhost(Position pos) {
-        for (Ghost g : ghosts) {
-            if (g.getPosition().equals(pos)) return true;
-        }
-        return false;
-    }
 }
