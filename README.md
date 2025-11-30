@@ -33,7 +33,17 @@ The player controls **Pacman (`O`)** through a grid of walls and tries to avoid 
 Below are early mockups representing the initial layout of the terminal interface and game grid.  
 These mockups were used to plan the placement of the player, ghosts, and walls before implementing the rendering logic.
 
-(Mockup images included in the repository)
+<p align="center" justify="center">
+  <img src="docs/mockup_entities.jpeg" width="60%"/>
+</p>
+
+<p align="center" justify="center">
+  <img src="docs/mockup_interactions.jpeg" width="60%"/>
+</p>
+
+<p align="center" justify="center">
+  <img src="docs/mockup_menu.jpeg" width="60%"/>
+</p>
 
 
 
