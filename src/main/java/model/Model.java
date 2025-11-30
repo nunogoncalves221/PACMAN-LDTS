@@ -1,7 +1,6 @@
 package model;
 
 import model.entities.StaticEntity;
-import model.ghosts.Ghost;
 import model.map.Map;
 import model.map.MapLoader;
 

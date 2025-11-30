@@ -1,7 +1,7 @@
 package viewer.entity;
 
 import gui.GUI;
-import model.ghosts.Ghost;
+import model.Ghost;
 import viewer.Viewer;
 
 public class GhostViewer extends Viewer<Ghost> {

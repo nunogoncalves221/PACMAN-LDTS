@@ -2,7 +2,7 @@ package model.map;
 
 import model.Player;
 import model.entities.StaticEntity;
-import model.ghosts.Ghost;
+import model.Ghost;
 
 import java.util.List;
 

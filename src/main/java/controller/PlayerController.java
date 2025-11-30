@@ -5,7 +5,7 @@ import com.googlecode.lanterna.input.KeyType;
 import model.Model;
 import model.Position;
 import model.entities.StaticEntity;
-import model.ghosts.Ghost;
+import model.Ghost;
 
 public class PlayerController {
 

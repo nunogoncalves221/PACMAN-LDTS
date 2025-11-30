@@ -5,7 +5,7 @@ import model.Player;
 import model.Wall;
 import model.entities.StaticEntity;
 import model.factory.GhostFactory;
-import model.ghosts.Ghost;
+import model.Ghost;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -3,7 +3,7 @@ package viewer;
 import gui.GUI;
 import model.Model;
 import model.entities.StaticEntity;
-import model.ghosts.Ghost;
+import model.Ghost;
 import viewer.entity.GhostViewer;
 import viewer.entity.PlayerViewer;
 import viewer.entity.WallViewer;

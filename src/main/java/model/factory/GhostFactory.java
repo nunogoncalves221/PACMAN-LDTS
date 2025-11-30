@@ -1,7 +1,7 @@
 package model.factory;
 
 import model.Position;
-import model.ghosts.Ghost;
+import model.Ghost;
 
 import java.util.ArrayList;
 import java.util.List;
