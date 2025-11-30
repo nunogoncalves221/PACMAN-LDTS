@@ -34,15 +34,15 @@ Below are early mockups representing the initial layout of the terminal interfac
 These mockups were used to plan the placement of the player, ghosts, and walls before implementing the rendering logic.
 
 <p align="center" justify="center">
-  <img src="docs/mockup_entities.jpeg" width="60%"/>
+  <img src="docs/mockups/mockup_entities.jpeg" width="60%"/>
 </p>
 
 <p align="center" justify="center">
-  <img src="docs/mockup_interactions.jpeg" width="60%"/>
+  <img src="docs/mockups/mockup_interactions.jpeg" width="60%"/>
 </p>
 
 <p align="center" justify="center">
-  <img src="docs/mockup_menu.jpeg" width="60%"/>
+  <img src="docs/mockups/mockup_menu.jpeg" width="60%"/>
 </p>
 
 
@@ -115,5 +115,5 @@ Currently, only `PlayingState` exists, but the system is prepared for
 ## 3. UML Diagram
 
 <p align="center" justify="center">
-  <img src="docs/mockup_entities.jpeg" width="60%"/>
+  <img src="docs/mockups/mockup_entities.jpeg" width="60%"/>
 </p>
