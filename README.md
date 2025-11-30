@@ -51,14 +51,14 @@ These mockups were used to plan the placement of the player, ghosts, and walls b
 
 ## 1. Problems Related to the Use of Design Patterns
 
-### MVC (Model–View–Controller)
+### 1.1 MVC (Model–View–Controller)
 The game required a clear separation between the data representing the game world  
 (player, ghosts, walls), the logic that updates that data, and the rendering  
 responsible for displaying that world in the terminal. Without such separation,  
 these responsibilities risk becoming interdependent, which reduces clarity and  
 complicates future extensions.
 
----
+--- 
 
 ### 1.2 State Pattern
 The game needed to support different phases (gameplay, menus, game over, etc.)  
@@ -72,6 +72,19 @@ Ghosts are entities that may later have different types or behaviours.
 Creating them directly where they are needed would spread construction logic  
 across the codebase, making modification or extension inconvenient.
 
+---
+
+### 1.4 Observer Pattern (potential future use)
+As the game expands, some components such as the score system will need to  
+react automatically to changes in the Model. This is important because  
+these components are updated very frequently in a game like this.  
+
+---
+
+### 1.5 Strategy Pattern (potential future use)
+Ghost behaviour may become more complex and varied. Coding every possible  
+movement pattern inside the Ghost class would quickly make the logic rigid and  
+difficult to maintain.  
 
 ---
 
@@ -93,26 +106,56 @@ The project adopts a clear separation between:
 
 ### 2.2 State Pattern
 The game loop is structured using a `GameState` interface.  
-Currently, only `PlayingState` exists, but the system is prepared for  
-`MenuState`, `PauseState`, and `GameOverState`.
+The systemn supports multiple states: `PlayingState`, `MenuState`,  
+`PauseState`, and `GameOverState`, each implementing its own behaviour, allowing the creations of Menus, for example.
 
 **Consequences:**
-- New states can be added with minimal changes
-- Game behaviour is organised and easy to extend
-- Game loop logic is separated from game-specific behaviour
+- New states can still be added with minimal changes
+- Existing states are cleanly separated and easy to maintain
+- Game behaviour is modular and organised
+- Game loop logic remains independent of each state’s specific behaviour
 
 ---
 
 ### 2.3 Factory Method
-`GhostFactory` abstracts the creation of ghosts.
+`GhostFactory`, `PelletFactory` and `PowerPelletFactory` abstract the creation of some elements.
 
 **Consequences:**
 - Adding new ghost types requires no changes in the Model
 - Object creation is centralised and easier to modify
+- Game entities can be instantiated with different configurations without changing gameplay logic
+
+---
+
+### 2.4 Observer Pattern (planned but not yet implemented)
+Introducing the Observer pattern would allow the game's systems to communicate  
+through lightweight notifications rather than direct references. This enables  
+features such as score tracking.  
+
+**Consequences if adopted:**
+- Components interact through events instead of direct method calls
+- Additional listeners can be introduced without modifying existing code
+- The game's logic becomes more modular and easier to evolve
+- Behaviour triggered by gameplay events becomes simpler to coordinate (collecting pellets, for example)
+
+---
+
+### 2.5 Strategy Pattern (planned but not yet implemented)
+Using the Strategy pattern for ghost behaviour makes it possible to encapsulate  
+movement rules in independent strategy classes. Each ghost can select or switch  
+between strategies depending on the game state or its own internal rules.  
+
+**Consequences if adopted:**
+- Behavioural logic is kept separate from the entities that use it
+- Different ghosts can share or reuse movement algorithms
+- New movement styles can be plugged in without altering core gameplay code
+- Behaviour changes become explicit and straightforward to manage
 
 ---
 
 ## 3. UML Diagrams
+
+#### Important to mention that these may not represent the final product
 
 ### 3.1 States UML
 <p align="center" justify="center">
