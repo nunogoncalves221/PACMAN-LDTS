@@ -3,23 +3,23 @@ package states;
 import com.googlecode.lanterna.input.KeyStroke;
 import controller.PlayingController;
 import gui.GUI;
-import model.Model;
+import model.PlayingModel;
 import viewer.PlayingViewer;
 
 public class PlayingState implements GameState {
 
     private final GUI gui;
-    private final Model model;
+    private final PlayingModel playingModel;
     private final PlayingViewer viewer;
     private final PlayingController playingController;
 
     public PlayingState(GUI gui) {
         this.gui = gui;
 
-        this.model = new Model();
-        this.viewer = new PlayingViewer(model, gui);
+        this.playingModel = new PlayingModel();
+        this.viewer = new PlayingViewer(playingModel, gui);
 
-        this.playingController = new PlayingController(model);
+        this.playingController = new PlayingController(playingModel);
     }
 
     @Override

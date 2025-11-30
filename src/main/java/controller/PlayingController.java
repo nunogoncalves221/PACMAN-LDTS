@@ -2,28 +2,28 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import model.Model;
+import model.PlayingModel;
 import model.Position;
 import model.entities.StaticEntity;
 import model.Ghost;
 
 public class PlayingController extends GameController {
 
-    private final Model model;
+    private final PlayingModel playingModel;
 
-    public PlayingController(Model model) {
-        this.model = model;
+    public PlayingController(PlayingModel playingModel) {
+        this.playingModel = playingModel;
     }
 
     private boolean isCollidingWithStatic(Position pos) {
-        for (StaticEntity s : model.getStaticEntities()) {
+        for (StaticEntity s : playingModel.getStaticEntities()) {
             if (s.getPosition().equals(pos)) return true;
         }
         return false;
     }
 
     private boolean isCollidingWithGhost(Position pos) {
-        for (Ghost g : model.getGhosts()) {
+        for (Ghost g : playingModel.getGhosts()) {
             if (g.getPosition().equals(pos)) return true;
         }
         return false;
@@ -42,7 +42,7 @@ public class PlayingController extends GameController {
 
         if (key == null) return false;
 
-        Position currentPos = model.getPlayer().getPosition();
+        Position currentPos = playingModel.getPlayer().getPosition();
         Position newPos = null;
 
         if (key.getKeyType() == KeyType.ArrowUp)
@@ -55,7 +55,7 @@ public class PlayingController extends GameController {
             newPos = currentPos.move(1, 0);
 
         if (newPos != null && canMoveTo(newPos)) {
-            model.getPlayer().setPosition(newPos);
+            playingModel.getPlayer().setPosition(newPos);
         }
 
         return false;

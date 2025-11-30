@@ -2,7 +2,7 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import model.Model;
+import model.PlayingModel;
 import model.Position;
 import org.junit.jupiter.api.Test;
 
@@ -13,16 +13,16 @@ public class PlayerControllerMockTest {
 
     @Test
     void pressingUpMovesPlayerUp() {
-        Model model = new Model();
-        PlayingController controller = new PlayingController(model);
+        PlayingModel playingModel = new PlayingModel();
+        PlayingController controller = new PlayingController(playingModel);
 
         KeyStroke key = mock(KeyStroke.class);
         when(key.getKeyType()).thenReturn(KeyType.ArrowUp);
 
-        Position start = model.getPlayer().getPosition();
+        Position start = playingModel.getPlayer().getPosition();
         controller.update(key);
 
-        Position end = model.getPlayer().getPosition();
+        Position end = playingModel.getPlayer().getPosition();
         assertEquals(start.getX(), end.getX());
         assertEquals(start.getY() - 1, end.getY());
     }

@@ -4,13 +4,13 @@ import model.entities.StaticEntity;
 
 import java.util.List;
 
-public class Model {
+public class PlayingModel {
 
     private Player player;
     private List<Ghost> ghosts;
     private List<StaticEntity> walls;
 
-    public Model() {
+    public PlayingModel() {
         MapLoader loader = new MapLoader();
         loader.loadDefaultMap();
 

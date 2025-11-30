@@ -1,7 +1,7 @@
 package viewer;
 
 import gui.GUI;
-import model.Model;
+import model.PlayingModel;
 import model.entities.StaticEntity;
 import model.Ghost;
 import viewer.entity.GhostViewer;
@@ -11,23 +11,23 @@ import viewer.entity.WallViewer;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayingViewer extends Viewer<Model> {
+public class PlayingViewer extends Viewer<PlayingModel> {
 
     private final PlayerViewer playerViewer;
     private final List<WallViewer> wallViewers;
     private final List<GhostViewer> ghostViewers;
 
-    public PlayingViewer(Model model, GUI gui) {
-        super(model, gui);
+    public PlayingViewer(PlayingModel playingModel, GUI gui) {
+        super(playingModel, gui);
 
-        this.playerViewer = new PlayerViewer(model.getPlayer(), gui);
+        this.playerViewer = new PlayerViewer(playingModel.getPlayer(), gui);
 
         this.wallViewers = new ArrayList<>();
-        for (StaticEntity s : model.getStaticEntities())
+        for (StaticEntity s : playingModel.getStaticEntities())
             wallViewers.add(new WallViewer(s, gui));
 
         this.ghostViewers = new ArrayList<>();
-        for (Ghost g : model.getGhosts())
+        for (Ghost g : playingModel.getGhosts())
             ghostViewers.add(new GhostViewer(g, gui));
     }
 

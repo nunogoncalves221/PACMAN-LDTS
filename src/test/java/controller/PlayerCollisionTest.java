@@ -2,7 +2,7 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import model.Model;
+import model.PlayingModel;
 import model.Position;
 import model.Wall;
 import org.junit.jupiter.api.Test;
@@ -13,17 +13,17 @@ public class PlayerCollisionTest {
 
     @Test
     void playerDoesNotMoveIntoWall() {
-        Model model = new Model();
+        PlayingModel playingModel = new PlayingModel();
 
-        Position playerPos = model.getPlayer().getPosition();
+        Position playerPos = playingModel.getPlayer().getPosition();
 
         Position wallPos = playerPos.move(0, -1);
-        model.getStaticEntities().add(new Wall(wallPos));
+        playingModel.getStaticEntities().add(new Wall(wallPos));
 
-        PlayingController controller = new PlayingController(model);
+        PlayingController controller = new PlayingController(playingModel);
 
         controller.update(new KeyStroke(KeyType.ArrowUp));
 
-        assertEquals(playerPos, model.getPlayer().getPosition());
+        assertEquals(playerPos, playingModel.getPlayer().getPosition());
     }
 }
