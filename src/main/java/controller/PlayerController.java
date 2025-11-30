@@ -7,7 +7,7 @@ import model.Position;
 import model.entities.StaticEntity;
 import model.Ghost;
 
-public class PlayerController {
+public class PlayerController extends GameController {
 
     private final Model model;
 
