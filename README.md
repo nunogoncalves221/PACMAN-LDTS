@@ -112,8 +112,37 @@ Currently, only `PlayingState` exists, but the system is prepared for
 
 ---
 
-## 3. UML Diagram
+## 3. UML Diagrams
 
+### 3.1 States UML
 <p align="center" justify="center">
-  <img src="docs/mockups/mockup_entities.jpeg" width="60%"/>
+  <img src="docs/uml/states_uml.png" width="60%"/>
+</p>
+
+---
+
+### 3.2 Model UML
+<p align="center" justify="center">
+  <img src="docs/uml/model_uml.png" width="60%"/>
+</p>
+
+---
+
+### 3.3 Viewer UML
+<p align="center" justify="center">
+  <img src="docs/uml/viewer_uml.png" width="60%"/>
+</p>
+
+---
+
+### 3.4 Controller UML
+<p align="center" justify="center">
+  <img src="docs/uml/controller_uml.png" width="30%"/>
+</p>
+
+---
+
+### 3.5 GUI UML
+<p align="center" justify="center">
+  <img src="docs/uml/controller_uml.png" width="30%"/>
 </p>
