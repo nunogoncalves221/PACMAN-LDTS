@@ -1,4 +1,4 @@
-package controller.state;
+package states;
 
 public class GameOverState {
 }

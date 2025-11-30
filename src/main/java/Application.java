@@ -1,4 +1,5 @@
 import controller.GameController;
+import states.PlayingState;
 import gui.GUI;
 import gui.LanternaGUI;
 import model.Model;
@@ -11,9 +12,12 @@ public class Application {
 
             Model model = new Model();
             PlayingViewer viewer = new PlayingViewer(model, gui);
-            GameController controller = new GameController(model, viewer, gui);
 
+            PlayingState playingState = new PlayingState(model, viewer, gui);
+
+            GameController controller = new GameController(playingState);
             controller.run();
+
             gui.close();
 
         } catch (Exception e) {
