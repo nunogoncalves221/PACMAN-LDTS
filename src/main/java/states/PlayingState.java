@@ -1,8 +1,7 @@
 package states;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-import controller.PlayerController;
+import controller.PlayingController;
 import gui.GUI;
 import model.Model;
 import viewer.PlayingViewer;
@@ -12,7 +11,7 @@ public class PlayingState implements GameState {
     private final GUI gui;
     private final Model model;
     private final PlayingViewer viewer;
-    private final PlayerController playerController;
+    private final PlayingController playingController;
 
     public PlayingState(GUI gui) {
         this.gui = gui;
@@ -20,7 +19,7 @@ public class PlayingState implements GameState {
         this.model = new Model();
         this.viewer = new PlayingViewer(model, gui);
 
-        this.playerController = new PlayerController(model);
+        this.playingController = new PlayingController(model);
     }
 
     @Override
@@ -34,12 +33,9 @@ public class PlayingState implements GameState {
 
             KeyStroke key = gui.pollInput();
 
-            if (key != null) {
-                if (key.getKeyType() == KeyType.Escape)
-                    break;
-
-                playerController.update(key);
-            }
+            // agora o controller trata do ESCAPE
+            boolean exit = playingController.update(key);
+            if (exit) break;
 
             Thread.sleep(80);
         }

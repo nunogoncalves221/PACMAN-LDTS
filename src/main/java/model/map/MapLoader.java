@@ -1,28 +1,42 @@
 package model.map;
 
-import model.Position;
+import model.Ghost;
 import model.Player;
+import model.Position;
 import model.Wall;
 import model.entities.StaticEntity;
 import model.factory.GhostFactory;
-import model.Ghost;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MapLoader {
 
-    public Map loadDefaultMap() {
+    private Player player;
+    private List<Ghost> ghosts;
+    private List<StaticEntity> walls;
 
-        Player player = new Player(new Position(25, 25));
+    public void loadDefaultMap() {
 
-        List<Ghost> ghosts = new GhostFactory().createDefaultGhosts();
+        this.player = new Player(new Position(25, 25));
 
-        List<StaticEntity> walls = new ArrayList<>();
+        this.ghosts = new GhostFactory().createDefaultGhosts();
+
+        this.walls = new ArrayList<>();
         for (int x = 5; x <= 15; x++) {
             walls.add(new Wall(new Position(x, 5)));
         }
+    }
 
-        return new Map(player, ghosts, walls);
+    public Player getPlayer() {
+        return player;
+    }
+
+    public List<Ghost> getGhosts() {
+        return ghosts;
+    }
+
+    public List<StaticEntity> getWalls() {
+        return walls;
     }
 }

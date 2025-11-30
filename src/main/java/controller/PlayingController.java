@@ -7,11 +7,11 @@ import model.Position;
 import model.entities.StaticEntity;
 import model.Ghost;
 
-public class PlayerController extends GameController {
+public class PlayingController extends GameController {
 
     private final Model model;
 
-    public PlayerController(Model model) {
+    public PlayingController(Model model) {
         this.model = model;
     }
 
@@ -35,8 +35,12 @@ public class PlayerController extends GameController {
         return true;
     }
 
-    public void update(KeyStroke key) {
-        if (key == null) return;
+    public boolean update(KeyStroke key) {
+
+        // Global exit handling (provided by GameController)
+        if (handleExit(key)) return true;
+
+        if (key == null) return false;
 
         Position currentPos = model.getPlayer().getPosition();
         Position newPos = null;
@@ -53,5 +57,7 @@ public class PlayerController extends GameController {
         if (newPos != null && canMoveTo(newPos)) {
             model.getPlayer().setPosition(newPos);
         }
+
+        return false;
     }
 }
