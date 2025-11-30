@@ -2,11 +2,13 @@
 
 ## Description
 This is a **Pacman-inspired game** implemented in Java using the **Lanterna** library.  
-The player controls **Pacman (`O`)** through a grid of walls and tries to avoid **ghosts (`G`)** while navigating the maze.
-
+The player controls **Pacman (`O`)** through a grid of walls and tries to avoid **ghosts (`G`)** while navigating the maze.  
+This project is being developed for L.EIC014 - LDTS by:
+- João Amaro up202403344
+- José Costa up202403346
+- Nuno Gonçalves up202403355
 ---
 
-## Already Implemented Features
 ## Implemented Features
 - Player movement using arrow keys
 - Rendering of player, walls, and ghosts in the terminal
