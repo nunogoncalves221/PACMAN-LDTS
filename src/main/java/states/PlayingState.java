@@ -2,7 +2,6 @@ package states;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import controller.CollisionController;
 import controller.PlayerController;
 import gui.GUI;
 import model.Model;
@@ -10,24 +9,25 @@ import viewer.PlayingViewer;
 
 public class PlayingState implements GameState {
 
+    private final GUI gui;
     private final Model model;
     private final PlayingViewer viewer;
     private final PlayerController playerController;
-    private final GUI gui;
 
-    public PlayingState(Model model, PlayingViewer viewer, GUI gui) {
-        this.model = model;
-        this.viewer = viewer;
+    public PlayingState(GUI gui) {
         this.gui = gui;
 
-        CollisionController collisionController = new CollisionController(model);
-        this.playerController = new PlayerController(model, collisionController);
+        this.model = new Model();
+        this.viewer = new PlayingViewer(model, gui);
+
+        this.playerController = new PlayerController(model);
     }
 
     @Override
     public void run() throws Exception {
 
         while (true) {
+
             gui.clear();
             viewer.draw();
             gui.refresh();

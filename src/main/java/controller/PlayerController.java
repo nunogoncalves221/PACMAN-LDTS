@@ -4,15 +4,35 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.Model;
 import model.Position;
+import model.entities.StaticEntity;
+import model.ghosts.Ghost;
 
 public class PlayerController {
 
     private final Model model;
-    private final CollisionController collisionController;
 
-    public PlayerController(Model model, CollisionController collisionController) {
+    public PlayerController(Model model) {
         this.model = model;
-        this.collisionController = collisionController;
+    }
+
+    private boolean isCollidingWithStatic(Position pos) {
+        for (StaticEntity s : model.getStaticEntities()) {
+            if (s.getPosition().equals(pos)) return true;
+        }
+        return false;
+    }
+
+    private boolean isCollidingWithGhost(Position pos) {
+        for (Ghost g : model.getGhosts()) {
+            if (g.getPosition().equals(pos)) return true;
+        }
+        return false;
+    }
+
+    private boolean canMoveTo(Position pos) {
+        if (isCollidingWithStatic(pos)) return false;
+        if (isCollidingWithGhost(pos)) return false;
+        return true;
     }
 
     public void update(KeyStroke key) {
@@ -30,7 +50,7 @@ public class PlayerController {
         else if (key.getKeyType() == KeyType.ArrowRight)
             newPos = currentPos.move(1, 0);
 
-        if (newPos != null && collisionController.canMoveTo(newPos)) {
+        if (newPos != null && canMoveTo(newPos)) {
             model.getPlayer().setPosition(newPos);
         }
     }
