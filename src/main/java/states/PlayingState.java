@@ -33,7 +33,6 @@ public class PlayingState implements GameState {
 
             KeyStroke key = gui.pollInput();
 
-            // agora o controller trata do ESCAPE
             boolean exit = playingController.update(key);
             if (exit) break;
 

@@ -23,7 +23,7 @@ public class LanternaGUI implements GUI {
 
     public LanternaGUI(int width, int height) throws Exception {
 
-        // Load the square.ttf font (exact behaviour you had)
+        // Load the square.ttf font
         URL resource = LanternaGUI.class.getClassLoader().getResource("square.ttf");
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);

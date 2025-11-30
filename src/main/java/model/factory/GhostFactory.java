@@ -11,6 +11,7 @@ public class GhostFactory {
     public List<Ghost> createDefaultGhosts() {
         List<Ghost> ghosts = new ArrayList<>();
 
+        // spawn four ghosts
         ghosts.add(new Ghost(new Position(3, 10)));
         ghosts.add(new Ghost(new Position(5, 10)));
         ghosts.add(new Ghost(new Position(7, 10)));
