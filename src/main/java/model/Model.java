@@ -1,7 +1,6 @@
 package model;
 
 import model.entities.StaticEntity;
-import model.map.MapLoader;
 
 import java.util.List;
 

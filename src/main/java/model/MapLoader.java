@@ -1,9 +1,5 @@
-package model.map;
+package model;
 
-import model.Ghost;
-import model.Player;
-import model.Position;
-import model.Wall;
 import model.entities.StaticEntity;
 import model.factory.GhostFactory;
 
