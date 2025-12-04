@@ -37,7 +37,6 @@ public class PlayingController extends GameController {
 
     public boolean update(KeyStroke key) {
 
-        // Global exit handling (provided by GameController)
         if (handleExit(key)) return true;
 
         if (key == null) return false;
