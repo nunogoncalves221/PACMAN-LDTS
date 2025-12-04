@@ -1,14 +1,12 @@
 package model;
 
-import model.entities.StaticEntity;
-
 import java.util.List;
 
 public class PlayingModel {
 
     private Player player;
     private List<Ghost> ghosts;
-    private List<StaticEntity> walls;
+    private List<Wall> walls;
 
     public PlayingModel() {
         MapLoader loader = new MapLoader();
@@ -27,7 +25,7 @@ public class PlayingModel {
         return ghosts;
     }
 
-    public List<StaticEntity> getStaticEntities() {
+    public List<Wall> getStaticEntities() {
         return walls;
     }
 }

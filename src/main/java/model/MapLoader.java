@@ -1,16 +1,15 @@
 package model;
 
-import model.entities.StaticEntity;
 import model.factory.GhostFactory;
+import model.factory.WallFactory;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class MapLoader {
 
     private Player player;
     private List<Ghost> ghosts;
-    private List<StaticEntity> walls;
+    private List<Wall> walls;
 
     public void loadDefaultMap() {
 
@@ -18,10 +17,7 @@ public class MapLoader {
 
         this.ghosts = new GhostFactory().createDefaultGhosts();
 
-        this.walls = new ArrayList<>();
-        for (int x = 5; x <= 15; x++) {
-            walls.add(new Wall(new Position(x, 5)));
-        }
+        this.walls = new WallFactory().createDefaultWalls();
     }
 
     public Player getPlayer() {
@@ -32,7 +28,7 @@ public class MapLoader {
         return ghosts;
     }
 
-    public List<StaticEntity> getWalls() {
+    public List<Wall> getWalls() {
         return walls;
     }
 }
