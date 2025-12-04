@@ -17,7 +17,8 @@ public class MapLoader {
 
         this.ghosts = new GhostFactory().createDefaultGhosts();
 
-        this.walls = new WallFactory().createDefaultWalls();
+        WallFactory wallFactory = new WallFactory();
+        this.walls = new WallFactory().loadWalls("levels/lvl1.txt");
     }
 
     public Player getPlayer() {
