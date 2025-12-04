@@ -30,7 +30,9 @@ public class PlayingModel {
         return ghosts;
     }
 
-    public List<Pellet> getPellets() { return pellets; }
+    public List<Pellet> getPellets() {
+        return pellets;
+    }
 
     public List<StaticEntity> getStaticEntities() {
         return walls;
