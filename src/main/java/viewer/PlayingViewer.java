@@ -4,7 +4,9 @@ import gui.GUI;
 import model.PlayingModel;
 import model.entities.StaticEntity;
 import model.Ghost;
+import model.pellets.Pellet;
 import viewer.entity.GhostViewer;
+import viewer.entity.PelletViewer;
 import viewer.entity.PlayerViewer;
 import viewer.entity.WallViewer;
 
@@ -16,6 +18,7 @@ public class PlayingViewer extends Viewer<PlayingModel> {
     private final PlayerViewer playerViewer;
     private final List<WallViewer> wallViewers;
     private final List<GhostViewer> ghostViewers;
+    private final List<PelletViewer> pelletViewers;
 
     public PlayingViewer(PlayingModel playingModel, GUI gui) {
         super(playingModel, gui);
@@ -29,6 +32,10 @@ public class PlayingViewer extends Viewer<PlayingModel> {
         this.ghostViewers = new ArrayList<>();
         for (Ghost g : playingModel.getGhosts())
             ghostViewers.add(new GhostViewer(g, gui));
+
+        this.pelletViewers = new ArrayList<>();
+        for (Pellet p : playingModel.getPellets())
+            pelletViewers.add(new PelletViewer(p, gui));
     }
 
     @Override
@@ -38,6 +45,9 @@ public class PlayingViewer extends Viewer<PlayingModel> {
 
         for (GhostViewer gv : ghostViewers)
             gv.draw();
+
+        for (PelletViewer pv : pelletViewers)
+            pv.draw();
 
         playerViewer.draw();
     }

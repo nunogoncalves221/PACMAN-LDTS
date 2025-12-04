@@ -1,9 +1,8 @@
 package model;
 
 import model.entities.StaticEntity;
-import model.factory.GhostFactory;
+import model.pellets.Pellet;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class MapLoader {
@@ -11,17 +10,16 @@ public class MapLoader {
     private Player player;
     private List<Ghost> ghosts;
     private List<StaticEntity> walls;
+    private List<Pellet> pellets;
 
     public void loadDefaultMap() {
+        MapFactory mapFactory = new MapFactory();
+        MapFactory.ParsedMap parsedMap = mapFactory.loadMap("levels/lvl1.txt"); // adjust path
 
-        this.player = new Player(new Position(25, 25));
-
-        this.ghosts = new GhostFactory().createDefaultGhosts();
-
-        this.walls = new ArrayList<>();
-        for (int x = 5; x <= 15; x++) {
-            walls.add(new Wall(new Position(x, 5)));
-        }
+        this.player = parsedMap.player;
+        this.ghosts = parsedMap.ghosts;
+        this.walls = parsedMap.walls;
+        this.pellets = parsedMap.pellets;
     }
 
     public Player getPlayer() {
@@ -34,5 +32,9 @@ public class MapLoader {
 
     public List<StaticEntity> getWalls() {
         return walls;
+    }
+
+    public List<Pellet> getPellets() {
+        return pellets;
     }
 }

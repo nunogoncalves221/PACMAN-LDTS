@@ -11,6 +11,14 @@ public class PlayingController extends GameController {
 
     private final PlayingModel playingModel;
 
+    // current moving direction
+    private int dx = 0;
+    private int dy = 0;
+
+    // desired direction from last key press
+    private int nextDx = 0;
+    private int nextDy = 0;
+
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
     }
@@ -30,31 +38,41 @@ public class PlayingController extends GameController {
     }
 
     private boolean canMoveTo(Position pos) {
-        if (isCollidingWithStatic(pos)) return false;
-        if (isCollidingWithGhost(pos)) return false;
-        return true;
+        return !isCollidingWithStatic(pos) && !isCollidingWithGhost(pos);
     }
 
     public boolean update(KeyStroke key) {
-
+        // exit handling
         if (handleExit(key)) return true;
 
-        if (key == null) return false;
+        // update desired direction
+        if (key != null) {
+            switch (key.getKeyType()) {
+                case ArrowUp -> { nextDx = 0; nextDy = -1; }
+                case ArrowDown -> { nextDx = 0; nextDy = 1; }
+                case ArrowLeft -> { nextDx = -1; nextDy = 0; }
+                case ArrowRight -> { nextDx = 1; nextDy = 0; }
+                default -> { }
+            }
+        }
 
         Position currentPos = playingModel.getPlayer().getPosition();
-        Position newPos = null;
 
-        if (key.getKeyType() == KeyType.ArrowUp)
-            newPos = currentPos.move(0, -1);
-        else if (key.getKeyType() == KeyType.ArrowDown)
-            newPos = currentPos.move(0, 1);
-        else if (key.getKeyType() == KeyType.ArrowLeft)
-            newPos = currentPos.move(-1, 0);
-        else if (key.getKeyType() == KeyType.ArrowRight)
-            newPos = currentPos.move(1, 0);
+        // change direction if possible
+        Position nextPos = currentPos.move(nextDx, nextDy);
+        if (canMoveTo(nextPos)) {
+            dx = nextDx;
+            dy = nextDy;
+        }
 
-        if (newPos != null && canMoveTo(newPos)) {
+        // move in current direction if possible
+        Position newPos = currentPos.move(dx, dy);
+        if (canMoveTo(newPos)) {
             playingModel.getPlayer().setPosition(newPos);
+        } else {
+            // stop if hitting a wall
+            dx = 0;
+            dy = 0;
         }
 
         return false;
