@@ -7,6 +7,9 @@ import model.Position;
 import model.entities.StaticEntity;
 import model.Ghost;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayingController extends GameController {
 
     private final PlayingModel playingModel;
@@ -41,6 +44,31 @@ public class PlayingController extends GameController {
         return !isCollidingWithStatic(pos);
     }
 
+    private final int[][] directions = {
+            {1, 0}, {-1, 0}, {0, 1}, {0, -1} // possible directions ghost can go
+    };
+
+    private void moveGhost(Ghost ghost) {
+        List<int[]> validMoves = new ArrayList<>();
+
+        Position current = ghost.getPosition();
+
+        for (int[] d : directions) {
+            Position next = current.move(d[0], d[1]);
+            // check if move is possible
+            if (!isCollidingWithStatic(next)) {
+                validMoves.add(d);
+            }
+        }
+
+        if (validMoves.isEmpty()) return;
+
+        // choose possible move at random (for now)
+        int[] chosen = validMoves.get((int) (Math.random() * validMoves.size()));
+
+        ghost.setPosition(current.move(chosen[0], chosen[1]));
+    }
+
     public boolean update(KeyStroke key) {
         // exit handling
         if (handleExit(key)) return true;
@@ -73,6 +101,10 @@ public class PlayingController extends GameController {
             // stop if hitting a wall
             dx = 0;
             dy = 0;
+        }
+
+        for (Ghost g : playingModel.getGhosts()) {
+            moveGhost(g);
         }
 
         if (isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
