@@ -5,10 +5,8 @@ import model.PlayingModel;
 import model.entities.StaticEntity;
 import model.Ghost;
 import model.pellets.Pellet;
-import viewer.entity.GhostViewer;
-import viewer.entity.PelletViewer;
-import viewer.entity.PlayerViewer;
-import viewer.entity.WallViewer;
+import model.pellets.PowerPellet;
+import viewer.entity.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +17,7 @@ public class PlayingViewer extends Viewer<PlayingModel> {
     private final List<WallViewer> wallViewers;
     private final List<GhostViewer> ghostViewers;
     private final List<PelletViewer> pelletViewers;
+    private final List<PowerPelletViewer> powerPelletViewers;
 
     public PlayingViewer(PlayingModel playingModel, GUI gui) {
         super(playingModel, gui);
@@ -36,6 +35,10 @@ public class PlayingViewer extends Viewer<PlayingModel> {
         this.pelletViewers = new ArrayList<>();
         for (Pellet p : playingModel.getPellets())
             pelletViewers.add(new PelletViewer(p, gui));
+
+        this.powerPelletViewers = new ArrayList<>();
+        for (PowerPellet pp : playingModel.getPowerPellets())
+            powerPelletViewers.add(new PowerPelletViewer(pp, gui));
     }
 
     @Override
@@ -48,6 +51,9 @@ public class PlayingViewer extends Viewer<PlayingModel> {
 
         for (PelletViewer pv : pelletViewers)
             pv.draw();
+
+        for (PowerPelletViewer ppv : powerPelletViewers)
+            ppv.draw();
 
         playerViewer.draw();
     }

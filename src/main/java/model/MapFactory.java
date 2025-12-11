@@ -2,6 +2,7 @@ package model;
 
 import model.entities.StaticEntity;
 import model.pellets.Pellet;
+import model.pellets.PowerPellet;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,6 +16,7 @@ public class MapFactory {
         List<StaticEntity> walls = new ArrayList<>();
         List<Ghost> ghosts = new ArrayList<>();
         List<Pellet> pellets = new ArrayList<>();
+        List<PowerPellet> powerPellets = new ArrayList<>();
         Player player = null;
 
         try (BufferedReader br = new BufferedReader(
@@ -42,6 +44,9 @@ public class MapFactory {
                         case '.':
                             pellets.add(new Pellet(new Position(x, y)));
                             break;
+                        case '*':
+                            powerPellets.add(new PowerPellet(new Position(x, y)));
+                            break;
                         // add more entities here if needed
                     }
                 }
@@ -52,7 +57,7 @@ public class MapFactory {
             e.printStackTrace();
         }
 
-        return new ParsedMap(player, ghosts, walls, pellets);
+        return new ParsedMap(player, ghosts, walls, pellets, powerPellets);
     }
 
     public static class ParsedMap {
@@ -60,12 +65,14 @@ public class MapFactory {
         public final List<Ghost> ghosts;
         public final List<StaticEntity> walls;
         public final List<Pellet> pellets;
+        public final List<PowerPellet> powerPellets;
 
-        public ParsedMap(Player player, List<Ghost> ghosts, List<StaticEntity> walls, List<Pellet> pellets) {
+        public ParsedMap(Player player, List<Ghost> ghosts, List<StaticEntity> walls, List<Pellet> pellets, List<PowerPellet> powerPellets) {
             this.player = player;
             this.ghosts = ghosts;
             this.walls = walls;
             this.pellets = pellets;
+            this.powerPellets = powerPellets;
         }
     }
 }

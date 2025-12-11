@@ -2,6 +2,7 @@ package model;
 
 import model.entities.StaticEntity;
 import model.pellets.Pellet;
+import model.pellets.PowerPellet;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ public class MapLoader {
     private List<Ghost> ghosts;
     private List<StaticEntity> walls;
     private List<Pellet> pellets;
+    private List<PowerPellet> powerPellets;
 
     public void loadDefaultMap() {
         MapFactory mapFactory = new MapFactory();
@@ -20,6 +22,7 @@ public class MapLoader {
         this.ghosts = parsedMap.ghosts;
         this.walls = parsedMap.walls;
         this.pellets = parsedMap.pellets;
+        this.powerPellets = parsedMap.powerPellets;
     }
 
     public Player getPlayer() {
@@ -36,5 +39,9 @@ public class MapLoader {
 
     public List<Pellet> getPellets() {
         return pellets;
+    }
+
+    public List<PowerPellet> getPowerPellets() {
+        return powerPellets;
     }
 }
