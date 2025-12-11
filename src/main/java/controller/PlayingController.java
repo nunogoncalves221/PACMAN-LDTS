@@ -38,7 +38,7 @@ public class PlayingController extends GameController {
     }
 
     private boolean canMoveTo(Position pos) {
-        return !isCollidingWithStatic(pos) && !isCollidingWithGhost(pos);
+        return !isCollidingWithStatic(pos);
     }
 
     public boolean update(KeyStroke key) {
@@ -73,6 +73,10 @@ public class PlayingController extends GameController {
             // stop if hitting a wall
             dx = 0;
             dy = 0;
+        }
+
+        if (isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+            return true; // end game
         }
 
         return false;
