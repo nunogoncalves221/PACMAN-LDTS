@@ -19,4 +19,5 @@ public abstract class Entity {
 
     public char getSymbol() { return symbol; }
     public TextColor getColor() { return color; }
+    public void setColor(TextColor color) { this.color = color; }
 }

@@ -2,6 +2,7 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
+import model.Player;
 import model.PlayingModel;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
@@ -81,6 +82,14 @@ public class PlayingController {
         }
 
         playingModel.getPlayer().update();
+        Player player = playingModel.getPlayer();
+        boolean isPowered = player.getState() instanceof PoweredState;
+
+        for (Ghost g : playingModel.getGhosts()) {
+            g.setPoweredColor(isPowered);
+        }
+
+
 
         return false;
     }
