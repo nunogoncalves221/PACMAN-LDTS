@@ -1,30 +1,30 @@
 package controller;
 
+
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
 import model.Position;
-import model.entities.StaticEntity;
 import model.Ghost;
-
 import controller.logic.InputController;
 import controller.logic.CollisionController;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayingController extends GameController {
+
+public class PlayingController {
+
 
     private final PlayingModel playingModel;
-
-    // input controller
     private final InputController inputController;
-
-    // collision controller
     private final CollisionController collisionController;
 
-    // current moving direction
+
     private int dx = 0;
     private int dy = 0;
+    private boolean pause = false;
+    private boolean exit = false;
+
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
@@ -32,67 +32,66 @@ public class PlayingController extends GameController {
         this.collisionController = new CollisionController(playingModel);
     }
 
-    private final int[][] directions = {
-            {1, 0}, {-1, 0}, {0, 1}, {0, -1} // possible directions ghost can go
-    };
 
-    private void moveGhost(Ghost ghost) {
-        List<int[]> validMoves = new ArrayList<>();
+    public boolean isPauseRequested() { return pause; }
+    public void clearPauseRequest() { pause = false; }
+    public boolean shouldExit() { return exit; }
 
-        Position current = ghost.getPosition();
-
-        for (int[] d : directions) {
-            Position next = current.move(d[0], d[1]);
-            // check if move is possible
-            if (!collisionController.isCollidingWithStatic(next)) {
-                validMoves.add(d);
-            }
-        }
-
-        if (validMoves.isEmpty()) return;
-
-        // choose possible move at random (for now)
-        int[] chosen = validMoves.get((int) (Math.random() * validMoves.size()));
-
-        ghost.setPosition(current.move(chosen[0], chosen[1]));
-    }
 
     public boolean update(KeyStroke key) {
-        // exit handling
-        if (handleExit(key)) return true;
 
-        // update desired direction
+        if (key != null && key.getKeyType() == KeyType.Escape) {
+            pause = true;
+            return false;
+        }
+
+
         inputController.handleInput(key);
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        Position currentPos = playingModel.getPlayer().getPosition();
 
-        // change direction if possible
+        Position currentPos = playingModel.getPlayer().getPosition();
         Position nextPos = currentPos.move(nextDx, nextDy);
+
+
         if (collisionController.canMoveTo(nextPos)) {
             dx = nextDx;
             dy = nextDy;
         }
 
-        // move in current direction if possible
+
         Position newPos = currentPos.move(dx, dy);
         if (collisionController.canMoveTo(newPos)) {
             playingModel.getPlayer().setPosition(newPos);
         } else {
-            // stop if hitting a wall
             dx = 0;
             dy = 0;
         }
 
-        for (Ghost g : playingModel.getGhosts()) {
-            moveGhost(g);
-        }
+
+        for (Ghost g : playingModel.getGhosts()) moveGhost(g);
+
 
         if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-            return true; // end game
+            exit = true;
+            return true;
         }
 
+
         return false;
+    }
+
+
+    private final int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+    private void moveGhost(Ghost ghost) {
+        List<int[]> valid = new ArrayList<>();
+        Position c = ghost.getPosition();
+
+
+        for (int[] d : dirs) {
+            Position n = c.move(d[0], d[1]);
+            if (!collisionController.isCollidingWithStatic(n)) valid.add(d);
+        }
     }
 }

@@ -13,38 +13,39 @@ public class MenuState implements GameState {
     private final MenuViewer viewer;
     private final MenuController controller;
 
+    private GameState next = this;
+
     public MenuState(GUI gui) {
         this.gui = gui;
-
         this.model = new MenuModel();
         this.viewer = new MenuViewer(model, gui);
         this.controller = new MenuController(model);
     }
 
     @Override
-    public void run() throws Exception {
+    public void update(KeyStroke key) {
+        boolean selected = controller.update(key);
+        if (selected) {
+            String option = model.getSelectedOption();
 
-        while (true) {
-
-            gui.clear();
-            viewer.draw();
-            gui.refresh();
-
-            KeyStroke key = gui.pollInput();
-
-            boolean selected = controller.update(key);
-            if (selected) {
-                switch (model.getSelectedOption()) {
-                    case "Start":
-                        new PlayingState(gui).run();
-                        break;
-
-                    case "Quit":
-                        return; // sai para application fechar o GUI
-                }
+            if (option.equals("Start")) {
+                next = new PlayingState(gui);
             }
 
-            Thread.sleep(80);
+            if (option.equals("Quit")) {
+                next = null;
+            }
         }
+    }
+
+    @Override
+    public void draw(GUI gui) {
+        gui.clear();
+        viewer.draw();
+    }
+
+    @Override
+    public GameState nextState() {
+        return next;
     }
 }
