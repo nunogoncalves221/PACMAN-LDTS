@@ -2,10 +2,12 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
+import model.Player;
 import model.PlayingModel;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
 import model.Ghost;
+import model.playerstate.PoweredState;
 import movement.PlayerMovementController;
 import movement.GhostMovementController;
 import controller.logic.CollisionController;
@@ -74,7 +76,20 @@ public class PlayingController {
         if (powerPellet != null) {
             playingModel.getPowerPellets().remove(powerPellet);
             playingModel.getScore().add(powerPellet.getValue());
+
+            // activate power mode
+            playingModel.getPlayer().setState(new PoweredState(200)); // duration in frames
         }
+
+        playingModel.getPlayer().update();
+        Player player = playingModel.getPlayer();
+        boolean isPowered = player.getState() instanceof PoweredState;
+
+        for (Ghost g : playingModel.getGhosts()) {
+            g.setPoweredColor(isPowered);
+        }
+
+
 
         return false;
     }
