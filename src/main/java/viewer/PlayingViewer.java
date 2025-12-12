@@ -46,14 +46,14 @@ public class PlayingViewer extends Viewer<PlayingModel> {
         for (WallViewer wv : wallViewers)
             wv.draw();
 
-        for (GhostViewer gv : ghostViewers)
-            gv.draw();
-
         for (PelletViewer pv : pelletViewers)
             pv.draw();
 
         for (PowerPelletViewer ppv : powerPelletViewers)
             ppv.draw();
+
+        for (GhostViewer gv : ghostViewers)
+            gv.draw();
 
         playerViewer.draw();
     }
