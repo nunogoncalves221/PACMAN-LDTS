@@ -13,30 +13,44 @@ public class PlayingState implements GameState {
     private final PlayingViewer viewer;
     private final PlayingController playingController;
 
+    private GameState next = this;
+
     public PlayingState(GUI gui) {
         this.gui = gui;
-
         this.playingModel = new PlayingModel();
         this.viewer = new PlayingViewer(playingModel, gui);
-
         this.playingController = new PlayingController(playingModel);
     }
 
     @Override
-    public void run() throws Exception {
+    public void update(KeyStroke key) {
+        next = this;
 
-        while (true) {
+        playingController.update(key);
 
-            gui.clear();
-            viewer.draw();
-            gui.refresh();
-
-            KeyStroke key = gui.pollInput();
-
-            boolean exit = playingController.update(key);
-            if (exit) break;
-
-            Thread.sleep(80);
+        if (playingController.isPauseRequested()) {
+            playingController.clearPauseRequest();
+            next = new PauseState(gui, this);
         }
+
+        if (playingController.shouldExit()) {
+            next = new MenuState(gui);
+        }
+    }
+
+    @Override
+    public void draw(GUI gui) {
+        gui.clear();
+        viewer.draw();
+    }
+
+    @Override
+    public GameState nextState() {
+        return next;
+    }
+
+    public void drawFrame() {
+        gui.clear();
+        viewer.draw();
     }
 }

@@ -1,65 +1,69 @@
 package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
 import model.Ghost;
-import controller.logic.CollisionController;
-import controller.logic.InputController;
 import movement.PlayerMovementController;
 import movement.GhostMovementController;
+import controller.logic.CollisionController;
+import controller.logic.InputController;
+import model.Position;
+import java.util.ArrayList;
+import java.util.List;
 
-public class PlayingController extends GameController {
+public class PlayingController {
 
     private final PlayingModel playingModel;
-
     private final InputController inputController;
     private final CollisionController collisionController;
-
     private final PlayerMovementController playerMovementController;
     private final GhostMovementController ghostMovementController;
+    private int dx = 0;
+    private int dy = 0;
+    private boolean pause = false;
+    private boolean exit = false;
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
-
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
-
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
         this.ghostMovementController = new GhostMovementController(playingModel, collisionController);
     }
 
-    public boolean update(KeyStroke key) {
-        // exit handling
-        if (handleExit(key)) return true;
+    public boolean isPauseRequested() { return pause; }
+    public void clearPauseRequest() { pause = false; }
+    public boolean shouldExit() { return exit; }
 
-        // update input
+    public boolean update(KeyStroke key) {
+
+        if (key != null && key.getKeyType() == KeyType.Escape) {
+            pause = true;
+            return false;
+        }
+
         inputController.handleInput(key);
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        // move player
         playerMovementController.updateDirection(nextDx, nextDy);
         playerMovementController.movePlayer();
 
-        // check collision immediately after player moves
         if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
 
-        // move ghosts
         ghostMovementController.moveAllGhosts();
 
-        // check collisions after ghosts move
         if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
 
-        // check pellet collision
         Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
         if (pellet != null) {
             playingModel.getPellets().remove(pellet);
             playingModel.getScore().add(pellet.getValue());
         }
 
-        // check power pellet collision
         PowerPellet powerPellet = collisionController.getCollidingPowerPellet(playingModel.getPlayer().getPosition());
         if (powerPellet != null) {
             playingModel.getPowerPellets().remove(powerPellet);
@@ -67,5 +71,16 @@ public class PlayingController extends GameController {
         }
 
         return false;
+    }
+
+    private final int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+    private void moveGhost(Ghost ghost) {
+        List<int[]> valid = new ArrayList<>();
+        Position c = ghost.getPosition();
+
+        for (int[] d : dirs) {
+            Position n = c.move(d[0], d[1]);
+            if (!collisionController.isCollidingWithStatic(n)) valid.add(d);
+        }
     }
 }
