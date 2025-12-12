@@ -44,7 +44,7 @@ public class PlayingViewer extends Viewer<PlayingModel> {
     @Override
     public void draw() {
         // draw score
-        gui.drawText(0, 0, "Score: 0");
+        gui.drawText(0, 0, "Score: " + model.getScore().getValue());
 
         // draw walls (immutable)
         for (WallViewer wv : wallViewers)

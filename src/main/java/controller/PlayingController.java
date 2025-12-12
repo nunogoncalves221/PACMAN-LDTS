@@ -95,12 +95,14 @@ public class PlayingController extends GameController {
         Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
         if (pellet != null) {
             playingModel.getPellets().remove(pellet);
+            playingModel.getScore().add(pellet.getValue());
         }
 
-// check power pellet collision
+        // check power pellet collision
         PowerPellet powerPellet = collisionController.getCollidingPowerPellet(playingModel.getPlayer().getPosition());
         if (powerPellet != null) {
             playingModel.getPowerPellets().remove(powerPellet);
+            playingModel.getScore().add(powerPellet.getValue());
         }
 
         if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {

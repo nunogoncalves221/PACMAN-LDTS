@@ -14,6 +14,8 @@ public class PlayingModel {
     private List<Pellet> pellets;
     private List<PowerPellet> powerPellets;
 
+    private final Score score;
+
     public PlayingModel() {
         MapLoader loader = new MapLoader();
         loader.loadDefaultMap();
@@ -23,6 +25,7 @@ public class PlayingModel {
         this.walls = loader.getWalls();
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
+        this.score = new Score();
     }
 
     public Player getPlayer() {
@@ -44,4 +47,6 @@ public class PlayingModel {
     public List<StaticEntity> getStaticEntities() {
         return walls;
     }
+
+    public Score getScore() { return score; }
 }
