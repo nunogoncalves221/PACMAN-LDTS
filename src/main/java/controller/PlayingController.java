@@ -1,11 +1,13 @@
 package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
 import model.Position;
 import model.entities.StaticEntity;
 import model.Ghost;
+
+import controller.logic.InputController;
+import controller.logic.CollisionController;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,34 +16,20 @@ public class PlayingController extends GameController {
 
     private final PlayingModel playingModel;
 
+    // input controller
+    private final InputController inputController;
+
+    // collision controller
+    private final CollisionController collisionController;
+
     // current moving direction
     private int dx = 0;
     private int dy = 0;
 
-    // desired direction from last key press
-    private int nextDx = 0;
-    private int nextDy = 0;
-
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
-    }
-
-    private boolean isCollidingWithStatic(Position pos) {
-        for (StaticEntity s : playingModel.getStaticEntities()) {
-            if (s.getPosition().equals(pos)) return true;
-        }
-        return false;
-    }
-
-    private boolean isCollidingWithGhost(Position pos) {
-        for (Ghost g : playingModel.getGhosts()) {
-            if (g.getPosition().equals(pos)) return true;
-        }
-        return false;
-    }
-
-    private boolean canMoveTo(Position pos) {
-        return !isCollidingWithStatic(pos);
+        this.inputController = new InputController();
+        this.collisionController = new CollisionController(playingModel);
     }
 
     private final int[][] directions = {
@@ -56,7 +44,7 @@ public class PlayingController extends GameController {
         for (int[] d : directions) {
             Position next = current.move(d[0], d[1]);
             // check if move is possible
-            if (!isCollidingWithStatic(next)) {
+            if (!collisionController.isCollidingWithStatic(next)) {
                 validMoves.add(d);
             }
         }
@@ -74,28 +62,22 @@ public class PlayingController extends GameController {
         if (handleExit(key)) return true;
 
         // update desired direction
-        if (key != null) {
-            switch (key.getKeyType()) {
-                case ArrowUp -> { nextDx = 0; nextDy = -1; }
-                case ArrowDown -> { nextDx = 0; nextDy = 1; }
-                case ArrowLeft -> { nextDx = -1; nextDy = 0; }
-                case ArrowRight -> { nextDx = 1; nextDy = 0; }
-                default -> { }
-            }
-        }
+        inputController.handleInput(key);
+        int nextDx = inputController.getNextDx();
+        int nextDy = inputController.getNextDy();
 
         Position currentPos = playingModel.getPlayer().getPosition();
 
         // change direction if possible
         Position nextPos = currentPos.move(nextDx, nextDy);
-        if (canMoveTo(nextPos)) {
+        if (collisionController.canMoveTo(nextPos)) {
             dx = nextDx;
             dy = nextDy;
         }
 
         // move in current direction if possible
         Position newPos = currentPos.move(dx, dy);
-        if (canMoveTo(newPos)) {
+        if (collisionController.canMoveTo(newPos)) {
             playingModel.getPlayer().setPosition(newPos);
         } else {
             // stop if hitting a wall
@@ -107,7 +89,7 @@ public class PlayingController extends GameController {
             moveGhost(g);
         }
 
-        if (isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
             return true; // end game
         }
 
