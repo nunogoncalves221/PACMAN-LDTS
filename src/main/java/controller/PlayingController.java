@@ -52,11 +52,17 @@ public class PlayingController {
         playerMovementController.updateDirection(nextDx, nextDy);
         playerMovementController.movePlayer();
 
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+            exit = true;
+            return true; // end game
+        }
 
         ghostMovementController.moveAllGhosts();
 
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+            exit = true;
+            return true; // end game
+        }
 
         Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
         if (pellet != null) {
