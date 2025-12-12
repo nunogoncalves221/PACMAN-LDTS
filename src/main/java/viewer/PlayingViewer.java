@@ -43,18 +43,30 @@ public class PlayingViewer extends Viewer<PlayingModel> {
 
     @Override
     public void draw() {
+        // draw walls (immutable)
         for (WallViewer wv : wallViewers)
             wv.draw();
 
+        // draw pellets (mutable)
+        pelletViewers.clear();
+        for (Pellet p : model.getPellets())
+            pelletViewers.add(new PelletViewer(p, gui));
         for (PelletViewer pv : pelletViewers)
             pv.draw();
 
+        // draw power pellets (mutable)
+        powerPelletViewers.clear();
+        for (PowerPellet pp : model.getPowerPellets())
+            powerPelletViewers.add(new PowerPelletViewer(pp, gui));
         for (PowerPelletViewer ppv : powerPelletViewers)
             ppv.draw();
 
+        // draw ghosts (immutable for now)
         for (GhostViewer gv : ghostViewers)
             gv.draw();
 
+        // draw player
         playerViewer.draw();
     }
+
 }

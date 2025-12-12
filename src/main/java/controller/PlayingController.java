@@ -8,6 +8,8 @@ import model.Ghost;
 
 import controller.logic.InputController;
 import controller.logic.CollisionController;
+import model.pellets.Pellet;
+import model.pellets.PowerPellet;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -87,6 +89,18 @@ public class PlayingController extends GameController {
 
         for (Ghost g : playingModel.getGhosts()) {
             moveGhost(g);
+        }
+
+        // check pellet collision
+        Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
+        if (pellet != null) {
+            playingModel.getPellets().remove(pellet);
+        }
+
+// check power pellet collision
+        PowerPellet powerPellet = collisionController.getCollidingPowerPellet(playingModel.getPlayer().getPosition());
+        if (powerPellet != null) {
+            playingModel.getPowerPellets().remove(powerPellet);
         }
 
         if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
