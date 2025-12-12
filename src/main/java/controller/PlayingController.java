@@ -87,8 +87,16 @@ public class PlayingController extends GameController {
             dy = 0;
         }
 
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+            return true; // end game
+        }
+
         for (Ghost g : playingModel.getGhosts()) {
             moveGhost(g);
+            // check collisions after moving ghosts to avoid the player just passing through them
+            if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
+                return true; // end game
+            }
         }
 
         // check pellet collision
@@ -103,10 +111,6 @@ public class PlayingController extends GameController {
         if (powerPellet != null) {
             playingModel.getPowerPellets().remove(powerPellet);
             playingModel.getScore().add(powerPellet.getValue());
-        }
-
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-            return true; // end game
         }
 
         return false;
