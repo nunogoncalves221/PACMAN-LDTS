@@ -2,102 +2,55 @@ package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import model.PlayingModel;
-import model.Position;
-import model.entities.StaticEntity;
-import model.Ghost;
-
-import controller.logic.InputController;
-import controller.logic.CollisionController;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
-
-import java.util.ArrayList;
-import java.util.List;
+import model.Ghost;
+import controller.logic.CollisionController;
+import controller.logic.InputController;
+import movement.PlayerMovementController;
+import movement.GhostMovementController;
 
 public class PlayingController extends GameController {
 
     private final PlayingModel playingModel;
 
-    // input controller
     private final InputController inputController;
-
-    // collision controller
     private final CollisionController collisionController;
 
-    // current moving direction
-    private int dx = 0;
-    private int dy = 0;
+    private final PlayerMovementController playerMovementController;
+    private final GhostMovementController ghostMovementController;
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
+
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
-    }
 
-    private final int[][] directions = {
-            {1, 0}, {-1, 0}, {0, 1}, {0, -1} // possible directions ghost can go
-    };
-
-    private void moveGhost(Ghost ghost) {
-        List<int[]> validMoves = new ArrayList<>();
-
-        Position current = ghost.getPosition();
-
-        for (int[] d : directions) {
-            Position next = current.move(d[0], d[1]);
-            // check if move is possible
-            if (!collisionController.isCollidingWithStatic(next)) {
-                validMoves.add(d);
-            }
-        }
-
-        if (validMoves.isEmpty()) return;
-
-        // choose possible move at random (for now)
-        int[] chosen = validMoves.get((int) (Math.random() * validMoves.size()));
-
-        ghost.setPosition(current.move(chosen[0], chosen[1]));
+        this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
+        this.ghostMovementController = new GhostMovementController(playingModel, collisionController);
     }
 
     public boolean update(KeyStroke key) {
         // exit handling
         if (handleExit(key)) return true;
 
-        // update desired direction
+        // update input
         inputController.handleInput(key);
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        Position currentPos = playingModel.getPlayer().getPosition();
+        // move player
+        playerMovementController.updateDirection(nextDx, nextDy);
+        playerMovementController.movePlayer();
 
-        // change direction if possible
-        Position nextPos = currentPos.move(nextDx, nextDy);
-        if (collisionController.canMoveTo(nextPos)) {
-            dx = nextDx;
-            dy = nextDy;
-        }
+        // check collision immediately after player moves
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
 
-        // move in current direction if possible
-        Position newPos = currentPos.move(dx, dy);
-        if (collisionController.canMoveTo(newPos)) {
-            playingModel.getPlayer().setPosition(newPos);
-        } else {
-            // stop if hitting a wall
-            dx = 0;
-            dy = 0;
-        }
+        // move ghosts
+        ghostMovementController.moveAllGhosts();
 
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-            return true; // end game
-        }
-
-        for (Ghost g : playingModel.getGhosts()) {
-            moveGhost(g);
-            // check collisions after moving ghosts to avoid the player just passing through them
-            if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-                return true; // end game
-            }
-        }
+        // check collisions after ghosts move
+        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) return true;
 
         // check pellet collision
         Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
