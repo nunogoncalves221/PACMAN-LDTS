@@ -34,7 +34,8 @@ public class PlayingState implements GameState {
         }
 
         if (playingController.shouldExit()) {
-            next = new MenuState(gui);
+            int score = playingModel.getScore().getValue();
+            next = new GameOverState(gui, score);
         }
     }
 
