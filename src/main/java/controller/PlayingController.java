@@ -60,7 +60,7 @@ public class PlayingController extends Controller {
         boolean isPowered = player.getState() instanceof PoweredState;
 
         Ghost ghost = collisionController.getCollidingGhost(player.getPosition());
-        if (ghost != null) {
+        if (ghost != null && ghost.isAlive()) {
             if (isPowered) {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
@@ -74,7 +74,7 @@ public class PlayingController extends Controller {
 
         // check ghost collisions after moving ghosts
         ghost = collisionController.getCollidingGhost(player.getPosition());
-        if (ghost != null) {
+        if (ghost != null && ghost.isAlive()) {
             if (isPowered) {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
@@ -102,7 +102,9 @@ public class PlayingController extends Controller {
         player.update();
 
         for (Ghost g : playingModel.getGhosts()) {
-            g.setPoweredColor(isPowered);
+            if (g.isAlive()) {
+                g.setPoweredColor(isPowered);
+            }
         }
 
         return false;

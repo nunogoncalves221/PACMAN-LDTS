@@ -24,7 +24,10 @@ public class GhostMovementController {
 
     public void moveAllGhosts() {
         for (Ghost g : playingModel.getGhosts()) {
-            moveGhost(g);
+            g.update();
+            if (g.isAlive()) {
+                moveGhost(g);
+            }
         }
     }
 

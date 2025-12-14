@@ -7,12 +7,16 @@ public class Ghost extends DynamicEntity {
 
     private final TextColor originalColor;
     private final Position initialPosition;
+    private boolean isAlive;
+    private int respawnTimer = 0;
     public static final int score = 200;
+    private static final int respawn_time = 50; // in frames
 
     public Ghost(Position position) {
         super(position, 'G', new TextColor.RGB(255, 0, 0));
         this.originalColor = getColor();
         this.initialPosition = position;
+        this.isAlive = true;
     }
 
     public void setPoweredColor(boolean powered) {
@@ -24,8 +28,23 @@ public class Ghost extends DynamicEntity {
     }
 
     public void die() {
-        // go back to the inicial position
-        setPosition(initialPosition);
+        isAlive = false;
+        respawnTimer = respawn_time;
+        // move out of the map
+        setPosition(new Position(-1, -1));
     }
 
+    public void update() {
+        if (!isAlive) {
+            respawnTimer--;
+            if (respawnTimer <= 0) {
+                isAlive = true;
+                setPosition(initialPosition);
+            }
+        }
+    }
+
+    public boolean isAlive() {
+        return isAlive;
+    }
 }
