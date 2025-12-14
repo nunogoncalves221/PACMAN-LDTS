@@ -10,12 +10,12 @@ import java.util.List;
 public class ForwardBiasStrategy implements GhostMovementStrategy {
 
     private final int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
-    private double keepForwardChance = 0.9; // 90% chance de continuar na mesma direção
+    private double keepForwardChance = 0.9; // 90% chance of continuing forward
 
     @Override
     public Position chooseNextPosition(Ghost ghost, CollisionController collisionController) {
         Position current = ghost.getPosition();
-        int[] lastDir = ghost.getLastDirection(); // vamos precisar de guardar lastDirection no Ghost
+        int[] lastDir = ghost.getLastDirection();
 
         List<int[]> validMoves = new ArrayList<>();
         for (int[] d : directions) {
@@ -27,7 +27,6 @@ public class ForwardBiasStrategy implements GhostMovementStrategy {
 
         if (validMoves.isEmpty()) return current;
 
-        // tenta continuar na mesma direção
         for (int[] d : validMoves) {
             if (lastDir != null && d[0] == lastDir[0] && d[1] == lastDir[1]) {
                 if (Math.random() < keepForwardChance) {
@@ -37,7 +36,6 @@ public class ForwardBiasStrategy implements GhostMovementStrategy {
             }
         }
 
-        // senão escolhe random
         int[] chosen = validMoves.get((int)(Math.random() * validMoves.size()));
         ghost.setLastDirection(chosen);
         return current.move(chosen[0], chosen[1]);
