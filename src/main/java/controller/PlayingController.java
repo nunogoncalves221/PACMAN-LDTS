@@ -55,36 +55,51 @@ public class PlayingController extends Controller {
         playerMovementController.updateDirection(nextDx, nextDy);
         playerMovementController.movePlayer();
 
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-            exit = true;
-            return true; // end game
+        // check ghost collisions after moving player
+        Player player = playingModel.getPlayer();
+        boolean isPowered = player.getState() instanceof PoweredState;
+
+        Ghost ghost = collisionController.getCollidingGhost(player.getPosition());
+        if (ghost != null) {
+            if (isPowered) {
+                player.collideWithGhost(ghost);
+                playingModel.getScore().add(Ghost.score);
+            } else {
+                exit = true;
+                return true; // end game
+            }
         }
 
         ghostMovementController.moveAllGhosts();
 
-        if (collisionController.isCollidingWithGhost(playingModel.getPlayer().getPosition())) {
-            exit = true;
-            return true; // end game
+        // check ghost collisions after moving ghosts
+        ghost = collisionController.getCollidingGhost(player.getPosition());
+        if (ghost != null) {
+            if (isPowered) {
+                player.collideWithGhost(ghost);
+                playingModel.getScore().add(Ghost.score);
+            } else {
+                exit = true;
+                return true; // end game
+            }
         }
 
-        Pellet pellet = collisionController.getCollidingPellet(playingModel.getPlayer().getPosition());
+        Pellet pellet = collisionController.getCollidingPellet(player.getPosition());
         if (pellet != null) {
             playingModel.getPellets().remove(pellet);
             playingModel.getScore().add(pellet.getValue());
         }
 
-        PowerPellet powerPellet = collisionController.getCollidingPowerPellet(playingModel.getPlayer().getPosition());
+        PowerPellet powerPellet = collisionController.getCollidingPowerPellet(player.getPosition());
         if (powerPellet != null) {
             playingModel.getPowerPellets().remove(powerPellet);
             playingModel.getScore().add(powerPellet.getValue());
 
             // activate power mode
-            playingModel.getPlayer().setState(new PoweredState(200)); // duration in frames
+            player.setState(new PoweredState(100)); // duration in frames
         }
 
-        playingModel.getPlayer().update();
-        Player player = playingModel.getPlayer();
-        boolean isPowered = player.getState() instanceof PoweredState;
+        player.update();
 
         for (Ghost g : playingModel.getGhosts()) {
             g.setPoweredColor(isPowered);

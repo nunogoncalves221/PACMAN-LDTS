@@ -13,7 +13,7 @@ public class PoweredState implements PlayerState {
 
     @Override
     public void handleGhostCollision(Player player, Ghost ghost) {
-        // eat ghost
+        ghost.die();
     }
 
     public void update(Player player) {

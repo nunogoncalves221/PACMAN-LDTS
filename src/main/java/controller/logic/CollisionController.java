@@ -22,11 +22,11 @@ public class CollisionController {
         return false;
     }
 
-    public boolean isCollidingWithGhost(Position pos) {
+    public Ghost getCollidingGhost(Position pos) {
         for (Ghost g : playingModel.getGhosts()) {
-            if (g.getPosition().equals(pos)) return true;
+            if (g.getPosition().equals(pos)) return g;
         }
-        return false;
+        return null;
     }
 
     public Pellet getCollidingPellet(Position pos) {
