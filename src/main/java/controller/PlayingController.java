@@ -13,6 +13,7 @@ import movement.GhostMovementController;
 import controller.logic.CollisionController;
 import controller.logic.InputController;
 import model.Position;
+import model.ghoststrat.ForwardBiasStrategy; // import da estratégia
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +34,10 @@ public class PlayingController extends Controller {
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
-        this.ghostMovementController = new GhostMovementController(playingModel, collisionController);
+        // using forward bias
+        this.ghostMovementController = new GhostMovementController(
+                playingModel, collisionController, new ForwardBiasStrategy()
+        );
     }
 
     public boolean isPauseRequested() { return pause; }

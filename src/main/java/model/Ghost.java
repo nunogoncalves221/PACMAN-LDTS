@@ -9,6 +9,7 @@ public class Ghost extends DynamicEntity {
     private final Position initialPosition;
     private boolean isAlive;
     private int respawnTimer = 0;
+    private int[] lastDirection = null; // para usar na estratégia ForwardBias
     public static final int score = 200;
     private static final int respawn_time = 50; // in frames
 
@@ -32,6 +33,7 @@ public class Ghost extends DynamicEntity {
         respawnTimer = respawn_time;
         // move out of the map
         setPosition(new Position(-1, -1));
+        lastDirection = null; // reinicia direção
     }
 
     public void update() {
@@ -46,5 +48,14 @@ public class Ghost extends DynamicEntity {
 
     public boolean isAlive() {
         return isAlive;
+    }
+
+    // for forward bias strategy
+    public int[] getLastDirection() {
+        return lastDirection;
+    }
+
+    public void setLastDirection(int[] dir) {
+        lastDirection = dir;
     }
 }
