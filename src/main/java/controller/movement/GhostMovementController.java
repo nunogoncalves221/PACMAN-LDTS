@@ -13,7 +13,7 @@ public class GhostMovementController {
 
     private final PlayingModel playingModel;
     private final CollisionController collisionController;
-    private final GhostMovementStrategy strategy;
+    private GhostMovementStrategy strategy;
 
     public GhostMovementController(PlayingModel model, CollisionController collisionController, GhostMovementStrategy strategy) {
         this.playingModel = model;
@@ -33,5 +33,9 @@ public class GhostMovementController {
     private void moveGhost(Ghost ghost) {
         Position next = strategy.chooseNextPosition(ghost, collisionController);
         ghost.setPosition(next);
+    }
+
+    public void setStrategy(GhostMovementStrategy strategy) {
+        this.strategy = strategy;
     }
 }

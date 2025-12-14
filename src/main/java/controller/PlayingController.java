@@ -12,10 +12,8 @@ import movement.PlayerMovementController;
 import movement.GhostMovementController;
 import controller.logic.CollisionController;
 import controller.logic.InputController;
-import model.Position;
-import model.ghoststrat.ForwardBiasStrategy; // import da estratégia
-import java.util.ArrayList;
-import java.util.List;
+import model.ghoststrat.ForwardBiasStrategy;
+import model.ghoststrat.RandomStrategy;
 
 public class PlayingController extends Controller {
 
@@ -34,10 +32,7 @@ public class PlayingController extends Controller {
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
-        // using forward bias
-        this.ghostMovementController = new GhostMovementController(
-                playingModel, collisionController, new ForwardBiasStrategy()
-        );
+        this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new ForwardBiasStrategy());
     }
 
     public boolean isPauseRequested() { return pause; }
@@ -62,6 +57,13 @@ public class PlayingController extends Controller {
         // check ghost collisions after moving player
         Player player = playingModel.getPlayer();
         boolean isPowered = player.getState() instanceof PoweredState;
+
+        // change ghost strategy according to player state
+        if (isPowered) {
+            ghostMovementController.setStrategy(new RandomStrategy());
+        } else {
+            ghostMovementController.setStrategy(new ForwardBiasStrategy());
+        }
 
         Ghost ghost = collisionController.getCollidingGhost(player.getPosition());
         if (ghost != null && ghost.isAlive()) {
