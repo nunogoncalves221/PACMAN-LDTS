@@ -16,7 +16,7 @@ import model.Position;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayingController {
+public class PlayingController extends Controller {
 
     private final PlayingModel playingModel;
     private final InputController inputController;
@@ -40,6 +40,7 @@ public class PlayingController {
     public void clearPauseRequest() { pause = false; }
     public boolean shouldExit() { return exit; }
 
+    @Override
     public boolean update(KeyStroke key) {
 
         if (key != null && key.getKeyType() == KeyType.Escape) {
@@ -89,19 +90,6 @@ public class PlayingController {
             g.setPoweredColor(isPowered);
         }
 
-
-
         return false;
-    }
-
-    private final int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
-    private void moveGhost(Ghost ghost) {
-        List<int[]> valid = new ArrayList<>();
-        Position c = ghost.getPosition();
-
-        for (int[] d : dirs) {
-            Position n = c.move(d[0], d[1]);
-            if (!collisionController.isCollidingWithStatic(n)) valid.add(d);
-        }
     }
 }

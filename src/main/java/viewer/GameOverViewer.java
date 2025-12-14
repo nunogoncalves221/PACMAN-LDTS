@@ -4,29 +4,34 @@ import com.googlecode.lanterna.TextColor;
 import gui.GUI;
 import model.GameOverModel;
 
-public class GameOverViewer {
-
-    private final GameOverModel model;
-    private final GUI gui;
+public class GameOverViewer extends Viewer<GameOverModel> {
 
     public GameOverViewer(GameOverModel model, GUI gui) {
-        this.model = model;
-        this.gui = gui;
+        super(model, gui);
     }
 
+    @Override
     public void draw() {
+        int width = gui.getWidth();
+
         gui.setColor(new TextColor.RGB(255, 0, 0));
-        gui.drawText(10, 5, "GAME OVER");
+
+        String title = "GAME OVER";
+        gui.drawText((width - title.length()) / 2, 5, title);
 
         gui.setColor(new TextColor.RGB(255, 255, 255));
-        gui.drawText(10, 7, "You scored: " + model.getScore() + " points");
+
+        String scoreText = "You scored: " + model.getScore() + " points";
+        gui.drawText((width - scoreText.length()) / 2, 7, scoreText);
 
         int y = 12;
 
         for (int i = 0; i < model.getOptions().size(); i++) {
             boolean selected = (i == model.getCurrent());
-            String prefix = selected ? "> " : "  ";
-            gui.drawText(10, y++, prefix + model.getOptions().get(i));
+            String text = (selected ? "> " : "  ") + model.getOptions().get(i);
+
+            int x = (width - text.length()) / 2;
+            gui.drawText(x, y++, text);
         }
     }
 }

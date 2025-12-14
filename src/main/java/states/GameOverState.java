@@ -32,7 +32,7 @@ public class GameOverState implements GameState {
             if (opt.equals("Retry"))
                 next = new PlayingState(gui);
 
-            if (opt.equals("Quit to Menu"))
+            if (opt.equals("Menu"))
                 next = new MenuState(gui);
         }
     }

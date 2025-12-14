@@ -4,7 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.MenuModel;
 
-public class MenuController {
+public class MenuController extends Controller {
 
     private final MenuModel model;
 
@@ -12,13 +12,12 @@ public class MenuController {
         this.model = model;
     }
 
+    @Override
     public boolean update(KeyStroke key) {
 
         if (key == null) return false;
 
-        KeyType type = key.getKeyType();
-
-        switch (type) {
+        switch (key.getKeyType()) {
             case ArrowUp:
                 model.previous();
                 break;
@@ -28,7 +27,7 @@ public class MenuController {
                 break;
 
             case Enter:
-                return true; // sinaliza seleção
+                return true;
 
             default:
                 break;

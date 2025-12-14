@@ -14,4 +14,8 @@ public interface GUI {
 
     char getLastKeyPressed();
     KeyStroke pollInput();     // <-- NOVO
+
+    int getWidth();
+    int getHeight();
+
 }

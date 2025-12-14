@@ -4,31 +4,31 @@ import com.googlecode.lanterna.TextColor;
 import gui.GUI;
 import model.MenuModel;
 
-public class MenuViewer {
-
-    private final MenuModel model;
-    private final GUI gui;
+public class MenuViewer extends Viewer<MenuModel> {
 
     public MenuViewer(MenuModel model, GUI gui) {
-        this.model = model;
-        this.gui = gui;
+        super(model, gui);
     }
 
+    @Override
     public void draw() {
+        int width = gui.getWidth();
 
         int y = 15;
 
         gui.setColor(new TextColor.RGB(255, 255, 255));
-        gui.drawText(10, 5, "PACMAN");
+
+        String title = "PACMAN";
+        gui.drawText((width - title.length()) / 2, 5, title);
 
         for (int i = 0; i < model.getOptions().size(); i++) {
             String option = model.getOptions().get(i);
-
             boolean selected = (i == model.getCurrent());
 
-            String prefix = selected ? "> " : "  ";
+            String text = (selected ? "> " : "  ") + option;
+            int x = (width - text.length()) / 2;
 
-            gui.drawText(10, y++, prefix + option);
+            gui.drawText(x, y++, text);
         }
     }
 }

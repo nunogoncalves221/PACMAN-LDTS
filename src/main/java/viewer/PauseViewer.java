@@ -1,34 +1,32 @@
 package viewer;
 
-
 import com.googlecode.lanterna.TextColor;
 import gui.GUI;
 import model.PauseModel;
 
-
-public class PauseViewer {
-
-
-    private final PauseModel model;
-    private final GUI gui;
-
+public class PauseViewer extends Viewer<PauseModel> {
 
     public PauseViewer(PauseModel model, GUI gui) {
-        this.model = model;
-        this.gui = gui;
+        super(model, gui);
     }
 
-
+    @Override
     public void draw() {
-        gui.setColor(new TextColor.RGB(255, 255, 0));
-        gui.drawText(10, 5, "PAUSE");
+        int width = gui.getWidth();
 
+        gui.setColor(new TextColor.RGB(255, 255, 0));
+
+        String title = "PAUSE";
+        gui.drawText((width - title.length()) / 2, 5, title);
 
         int y = 12;
+
         for (int i = 0; i < model.getOptions().size(); i++) {
-            boolean sel = (i == model.getCurrent());
-            String prefix = sel ? "> " : " ";
-            gui.drawText(10, y++, prefix + model.getOptions().get(i));
+            boolean selected = (i == model.getCurrent());
+            String text = (selected ? "> " : "  ") + model.getOptions().get(i);
+
+            int x = (width - text.length()) / 2;
+            gui.drawText(x, y++, text);
         }
     }
 }

@@ -33,7 +33,7 @@ public class LanternaGUI implements GUI {
 
         DefaultTerminalFactory factory = new DefaultTerminalFactory();
 
-        Font loadedFont = font.deriveFont(Font.PLAIN, 25);
+        Font loadedFont = font.deriveFont(Font.PLAIN, 40);
         AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
         factory.setTerminalEmulatorFontConfiguration(fontConfig);
         factory.setForceAWTOverSwing(true);
@@ -115,5 +115,16 @@ public class LanternaGUI implements GUI {
             return null;
         }
     }
+
+    @Override
+    public int getWidth() {
+        return screen.getTerminalSize().getColumns();
+    }
+
+    @Override
+    public int getHeight() {
+        return screen.getTerminalSize().getRows();
+    }
+
 
 }

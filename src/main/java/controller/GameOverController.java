@@ -4,7 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.GameOverModel;
 
-public class GameOverController {
+public class GameOverController extends Controller {
 
     private final GameOverModel model;
 
@@ -12,13 +12,12 @@ public class GameOverController {
         this.model = model;
     }
 
+    @Override
     public boolean update(KeyStroke key) {
 
         if (key == null) return false;
 
-        KeyType type = key.getKeyType();
-
-        switch (type) {
+        switch (key.getKeyType()) {
             case ArrowUp:
                 model.previous();
                 break;

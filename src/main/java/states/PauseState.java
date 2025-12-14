@@ -33,7 +33,7 @@ public class PauseState implements GameState {
             if (opt.equals("Resume"))
                 next = playing;
 
-            if (opt.equals("Quit to Menu"))
+            if (opt.equals("Menu"))
                 next = new MenuState(gui);
         }
     }
