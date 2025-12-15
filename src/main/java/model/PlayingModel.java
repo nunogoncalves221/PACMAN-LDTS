@@ -34,7 +34,9 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.player.reset();
-        this.ghosts = loader.getGhosts();
+        for (Ghost g : ghosts) {
+            g.reset();
+        }
         // score does not reset
     }
 
