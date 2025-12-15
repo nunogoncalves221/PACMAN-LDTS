@@ -20,7 +20,6 @@ public class Player extends DynamicEntity {
 
     public void setState(PlayerState state) {
         this.state = state;
-        System.out.println(state.getClass().getSimpleName());
     }
 
     public PlayerState getState() {
