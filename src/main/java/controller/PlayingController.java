@@ -27,6 +27,9 @@ public class PlayingController extends Controller {
     private boolean pause = false;
     private boolean exit = false;
 
+    // Para controlar a pausa de 1 segundo no fim do nível
+    private long levelClearTime = -1;
+
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
         this.inputController = new InputController();
@@ -47,6 +50,22 @@ public class PlayingController extends Controller {
             return false;
         }
 
+        // 1 second pause upon level completion
+        if (playingModel.getPellets().isEmpty() &&
+                playingModel.getPowerPellets().isEmpty()) {
+
+            if (levelClearTime == -1) {
+                levelClearTime = System.currentTimeMillis();
+            }
+
+            if (System.currentTimeMillis() - levelClearTime >= 1000) {
+                playingModel.resetLevel();
+                levelClearTime = -1;
+            }
+
+            return false; // stop everything during freeze time
+        }
+
         inputController.handleInput(key);
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
@@ -58,7 +77,6 @@ public class PlayingController extends Controller {
         Player player = playingModel.getPlayer();
         boolean isPowered = player.getState() instanceof PoweredState;
 
-        // change ghost strategy according to player state
         if (isPowered) {
             ghostMovementController.setStrategy(new RandomStrategy());
         } else {
@@ -113,11 +131,7 @@ public class PlayingController extends Controller {
             }
         }
 
-        if (playingModel.getPellets().isEmpty() &&
-                playingModel.getPowerPellets().isEmpty()) {
-            playingModel.resetLevel();
-        }
-
         return false;
     }
+
 }
