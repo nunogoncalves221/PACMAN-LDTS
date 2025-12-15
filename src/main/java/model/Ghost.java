@@ -11,7 +11,7 @@ public class Ghost extends DynamicEntity {
     private int respawnTimer = 0;
     private int[] lastDirection = null;
     public static final int score = 200;
-    private static final int respawn_time = 50; // in frames
+    private static final int respawn_time = 24; // 4 seconds (fps * seconds)
 
     public Ghost(Position position) {
         super(position, 'G', new TextColor.RGB(255, 0, 0));

@@ -102,7 +102,7 @@ public class PlayingController extends Controller {
             playingModel.getScore().add(powerPellet.getValue());
 
             // activate power mode
-            player.setState(new PoweredState(100)); // duration in frames
+            player.setState(new PoweredState(42)); // 7 seconds (fps * seconds)
         }
 
         player.update();

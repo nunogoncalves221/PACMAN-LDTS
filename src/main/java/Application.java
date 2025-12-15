@@ -11,7 +11,7 @@ public class Application {
 
             StateManager manager = new StateManager(new MenuState(gui));
 
-            final int FPS = 5;
+            final int FPS = 6;
             final long FRAME_TIME = 1000 / FPS;
 
             long lastTime = System.currentTimeMillis();
