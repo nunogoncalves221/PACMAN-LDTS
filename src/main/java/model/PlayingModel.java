@@ -31,14 +31,13 @@ public class PlayingModel {
 
     public void resetLevel() {
         loader.loadDefaultMap();
-
-        this.player = loader.getPlayer();
-        this.ghosts = loader.getGhosts();
-        this.walls = loader.getWalls();
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
+        this.player.reset();
+        this.ghosts = loader.getGhosts();
         // score does not reset
     }
+
 
     public Player getPlayer() {
         return player;

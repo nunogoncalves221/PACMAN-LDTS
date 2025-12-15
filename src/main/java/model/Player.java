@@ -9,9 +9,12 @@ import model.playerstate.PoweredState;
 public class Player extends DynamicEntity {
 
     private PlayerState state;
+    private final Position initialPosition;
+
 
     public Player(Position position) {
         super(position, 'O', new TextColor.RGB(255, 255, 0));
+        this.initialPosition = position;
         this.state = new NormalState();
     }
 
@@ -29,6 +32,12 @@ public class Player extends DynamicEntity {
             powered.update(this);
         }
     }
+
+    public void reset() {
+        setPosition(initialPosition);
+        setState(new NormalState());
+    }
+
 
     public void collideWithGhost(Ghost ghost) {
         state.handleGhostCollision(this, ghost);
