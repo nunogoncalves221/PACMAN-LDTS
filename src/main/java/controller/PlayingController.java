@@ -113,6 +113,11 @@ public class PlayingController extends Controller {
             }
         }
 
+        if (playingModel.getPellets().isEmpty() &&
+                playingModel.getPowerPellets().isEmpty()) {
+            playingModel.resetLevel();
+        }
+
         return false;
     }
 }

@@ -15,9 +15,10 @@ public class PlayingModel {
     private List<PowerPellet> powerPellets;
 
     private final Score score;
+    private final MapLoader loader;
 
     public PlayingModel() {
-        MapLoader loader = new MapLoader();
+        this.loader = new MapLoader();
         loader.loadDefaultMap();
 
         this.player = loader.getPlayer();
@@ -26,6 +27,17 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.score = new Score();
+    }
+
+    public void resetLevel() {
+        loader.loadDefaultMap();
+
+        this.player = loader.getPlayer();
+        this.ghosts = loader.getGhosts();
+        this.walls = loader.getWalls();
+        this.pellets = loader.getPellets();
+        this.powerPellets = loader.getPowerPellets();
+        // score does not reset
     }
 
     public Player getPlayer() {
