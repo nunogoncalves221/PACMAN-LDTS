@@ -16,7 +16,7 @@ public class MapLoader {
 
     public void loadDefaultMap() {
         MapFactory mapFactory = new MapFactory();
-        MapFactory.ParsedMap parsedMap = mapFactory.loadMap("levels/lvl1.txt"); // adjust path
+        MapFactory.ParsedMap parsedMap = mapFactory.loadMap("levels/test.txt"); // adjust path
 
         this.player = parsedMap.player;
         this.ghosts = parsedMap.ghosts;
