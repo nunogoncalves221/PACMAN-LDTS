@@ -11,19 +11,37 @@ public class Application {
 
             StateManager manager = new StateManager(new MenuState(gui));
 
+            final int FPS = 5;
+            final long FRAME_TIME = 1000 / FPS;
+
+            long lastTime = System.currentTimeMillis();
+            long accumulator = 0;
+
             while (manager.getCurrent() != null) {
 
-                KeyStroke key = gui.pollInput();
+                long now = System.currentTimeMillis();
+                long delta = now - lastTime;
+                lastTime = now;
+
+                accumulator += delta;
+
+                while (accumulator >= FRAME_TIME) {
+                    KeyStroke key = gui.pollInput();
+
+                    GameState state = manager.getCurrent();
+                    state.update(key);
+
+                    accumulator -= FRAME_TIME;
+                }
 
                 GameState state = manager.getCurrent();
-                state.update(key);
                 state.draw(gui);
                 gui.refresh();
 
                 GameState next = state.nextState();
                 manager.setCurrent(next);
 
-                Thread.sleep(80);
+                Thread.sleep(1);
             }
 
             gui.close();
