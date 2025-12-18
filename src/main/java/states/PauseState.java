@@ -40,7 +40,6 @@ public class PauseState implements GameState {
 
     @Override
     public void draw(GUI gui) {
-        playing.drawFrame();   // correto — desenha o jogo congelado
         viewer.draw();         // desenha o menu pausa por cima
     }
 
