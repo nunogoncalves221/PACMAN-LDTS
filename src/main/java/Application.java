@@ -33,6 +33,12 @@ public class Application {
                     state.update(key);
 
                     GameState next = state.nextState();
+
+                    if (next == null) {
+                        manager.setCurrent(null);
+                        break;
+                    }
+
                     if (next != state) {
                         manager.setCurrent(next);
                         state = next;
@@ -40,6 +46,7 @@ public class Application {
 
                     accumulator -= FRAME_TIME;
                 }
+                if (manager.getCurrent() == null) break;
 
                 state.draw(gui);
                 gui.refresh();
