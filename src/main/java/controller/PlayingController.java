@@ -7,6 +7,7 @@ import model.PlayingModel;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
 import model.Ghost;
+import model.Position;
 import model.playerstate.PoweredState;
 import movement.PlayerMovementController;
 import movement.GhostMovementController;
@@ -27,8 +28,11 @@ public class PlayingController extends Controller {
     private boolean pause = false;
     private boolean exit = false;
 
-    // Para controlar a pausa de 1 segundo no fim do nível
     private long levelClearTime = -1;
+
+    // tunnel positions
+    private static final Position LEFT_TUNNEL  = new Position(0, 11);
+    private static final Position RIGHT_TUNNEL = new Position(23, 11);
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
@@ -70,8 +74,13 @@ public class PlayingController extends Controller {
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        playerMovementController.updateDirection(nextDx, nextDy);
+        // do not allow direction change while inside tunnel
+        if (!isPlayerInTunnel()) {
+            playerMovementController.updateDirection(nextDx, nextDy);
+        }
+
         playerMovementController.movePlayer();
+        checkPlayerTunnel();
 
         // check ghost collisions after moving player
         Player player = playingModel.getPlayer();
@@ -94,7 +103,11 @@ public class PlayingController extends Controller {
             }
         }
 
+        // move ghosts normalmente
         ghostMovementController.moveAllGhosts();
+
+        // teletransporta ghosts se estiverem no túnel (mesma lógica do player)
+        checkGhostTunnels();
 
         // check ghost collisions after moving ghosts
         ghost = collisionController.getCollidingGhost(player.getPosition());
@@ -134,4 +147,39 @@ public class PlayingController extends Controller {
         return false;
     }
 
+    // teleport player when it enters a tunnel
+    private void checkPlayerTunnel() {
+        Position pos = playingModel.getPlayer().getPosition();
+
+        if (pos.equals(LEFT_TUNNEL)) {
+            playingModel.getPlayer().setPosition(RIGHT_TUNNEL);
+        } else if (pos.equals(RIGHT_TUNNEL)) {
+            playingModel.getPlayer().setPosition(LEFT_TUNNEL);
+        }
+    }
+
+    // teleports ghost when they enter a tunnel
+    private void checkGhostTunnels() {
+        for (Ghost g : playingModel.getGhosts()) {
+            Position pos = g.getPosition();
+
+            if (pos.equals(LEFT_TUNNEL)) {
+                g.setPosition(RIGHT_TUNNEL);
+            } else if (pos.equals(RIGHT_TUNNEL)) {
+                g.setPosition(LEFT_TUNNEL);
+            }
+        }
+    }
+
+    // checks if player is currently inside a tunnel
+    private boolean isPlayerInTunnel() {
+        Position p = playingModel.getPlayer().getPosition();
+        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
+    }
+
+    // checks if ghost is currently inside a tunnel
+    private boolean isGhostInTunnel(Ghost g) {
+        Position p = g.getPosition();
+        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
+    }
 }
