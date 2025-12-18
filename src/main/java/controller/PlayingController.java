@@ -7,6 +7,7 @@ import model.PlayingModel;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
 import model.Ghost;
+import model.Position;
 import model.playerstate.PoweredState;
 import movement.PlayerMovementController;
 import movement.GhostMovementController;
@@ -27,8 +28,11 @@ public class PlayingController extends Controller {
     private boolean pause = false;
     private boolean exit = false;
 
-    // Para controlar a pausa de 1 segundo no fim do nível
     private long levelClearTime = -1;
+
+    // tunnel positions
+    private static final Position LEFT_TUNNEL  = new Position(0, 11);
+    private static final Position RIGHT_TUNNEL = new Position(23, 11);
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
@@ -72,6 +76,7 @@ public class PlayingController extends Controller {
 
         playerMovementController.updateDirection(nextDx, nextDy);
         playerMovementController.movePlayer();
+        checkPlayerTunnel();
 
         // check ghost collisions after moving player
         Player player = playingModel.getPlayer();
@@ -134,4 +139,14 @@ public class PlayingController extends Controller {
         return false;
     }
 
+    // teleport player if it enters a tunnel
+    private void checkPlayerTunnel() {
+        Position pos = playingModel.getPlayer().getPosition();
+
+        if (pos.equals(LEFT_TUNNEL)) {
+            playingModel.getPlayer().setPosition(RIGHT_TUNNEL);
+        } else if (pos.equals(RIGHT_TUNNEL)) {
+            playingModel.getPlayer().setPosition(LEFT_TUNNEL);
+        }
+    }
 }
