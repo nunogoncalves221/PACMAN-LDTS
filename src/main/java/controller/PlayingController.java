@@ -74,7 +74,11 @@ public class PlayingController extends Controller {
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        playerMovementController.updateDirection(nextDx, nextDy);
+        // do not allow direction change while inside tunnel
+        if (!isPlayerInTunnel()) {
+            playerMovementController.updateDirection(nextDx, nextDy);
+        }
+
         playerMovementController.movePlayer();
         checkPlayerTunnel();
 
@@ -99,7 +103,10 @@ public class PlayingController extends Controller {
             }
         }
 
+        // move ghosts normalmente
         ghostMovementController.moveAllGhosts();
+
+        // teletransporta ghosts se estiverem no túnel (mesma lógica do player)
         checkGhostTunnels();
 
         // check ghost collisions after moving ghosts
@@ -162,5 +169,17 @@ public class PlayingController extends Controller {
                 g.setPosition(LEFT_TUNNEL);
             }
         }
+    }
+
+    // checks if player is currently inside a tunnel
+    private boolean isPlayerInTunnel() {
+        Position p = playingModel.getPlayer().getPosition();
+        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
+    }
+
+    // checks if ghost is currently inside a tunnel
+    private boolean isGhostInTunnel(Ghost g) {
+        Position p = g.getPosition();
+        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
     }
 }
