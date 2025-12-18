@@ -30,6 +30,7 @@ public class PlayingController extends Controller {
     private boolean exit = false;
 
     private long levelClearTime = -1;
+    private long lifeLostTime = -1;
 
     // tunnel positions
     private static final Position LEFT_TUNNEL  = new Position(0, 11);
@@ -41,8 +42,6 @@ public class PlayingController extends Controller {
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
         this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new ForwardBiasStrategy());
-
-        // inicializa vidas com posição inicial do player
         this.playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
     }
 
@@ -56,6 +55,19 @@ public class PlayingController extends Controller {
         if (key != null && key.getKeyType() == KeyType.Escape) {
             pause = true;
             return false;
+        }
+
+        // 1 second pause upon lost life
+        if (lifeLostTime != -1) {
+            if (System.currentTimeMillis() - lifeLostTime >= 1000) {
+                playingModel.getPlayer().reset();
+                for (Ghost g : playingModel.getGhosts()) {
+                    g.reset();
+                }
+                lifeLostTime = -1;
+            } else {
+                return false;
+            }
         }
 
         // 1 second pause upon level completion
@@ -102,19 +114,18 @@ public class PlayingController extends Controller {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
             } else {
-                // perde uma vida usando a classe Lives
                 boolean stillAlive = playingModel.getLives().lose(player);
                 if (!stillAlive) {
                     exit = true; // game over
+                } else {
+                    lifeLostTime = System.currentTimeMillis();
                 }
-                return false; // pausa update por um frame
+                return false;
             }
         }
 
-        // move ghosts normalmente
         ghostMovementController.moveAllGhosts();
 
-        // teletransporta ghosts se estiverem no túnel (mesma lógica do player)
         checkGhostTunnels();
 
         // check ghost collisions after moving ghosts
@@ -124,12 +135,13 @@ public class PlayingController extends Controller {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
             } else {
-                // perde uma vida usando a classe Lives
                 boolean stillAlive = playingModel.getLives().lose(player);
                 if (!stillAlive) {
                     exit = true; // game over
+                } else {
+                    lifeLostTime = System.currentTimeMillis();
                 }
-                return false; // pausa update por um frame
+                return false;
             }
         }
 
