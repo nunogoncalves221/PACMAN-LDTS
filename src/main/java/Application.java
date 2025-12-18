@@ -25,21 +25,31 @@ public class Application {
 
                 accumulator += delta;
 
-                while (accumulator >= FRAME_TIME) {
-                    KeyStroke key = gui.pollInput();
+                GameState state = manager.getCurrent();
 
-                    GameState state = manager.getCurrent();
+                while (accumulator >= FRAME_TIME) {
+
+                    KeyStroke key = gui.pollInput();
                     state.update(key);
+
+                    GameState next = state.nextState();
+
+                    if (next == null) {
+                        manager.setCurrent(null);
+                        break;
+                    }
+
+                    if (next != state) {
+                        manager.setCurrent(next);
+                        state = next;
+                    }
 
                     accumulator -= FRAME_TIME;
                 }
+                if (manager.getCurrent() == null) break;
 
-                GameState state = manager.getCurrent();
                 state.draw(gui);
                 gui.refresh();
-
-                GameState next = state.nextState();
-                manager.setCurrent(next);
 
                 Thread.sleep(1);
             }
