@@ -27,7 +27,6 @@ public class PlayingController extends Controller {
     private long levelClearTime = -1;
     private int poweredTicksLeft = 0;
 
-    // tunnel positions
     private static final Position LEFT_TUNNEL  = new Position(0, 11);
     private static final Position RIGHT_TUNNEL = new Position(23, 11);
 
@@ -53,29 +52,24 @@ public class PlayingController extends Controller {
             return false;
         }
 
-        if (lifeController.updateLifePause(playingModel.getPlayer())) {
+        if (lifeController.isLifePauseActive()) {
+            lifeController.updateLifePause(playingModel.getPlayer());
             return false;
         }
 
-        // 1 second pause upon level completion
-        if (playingModel.getPellets().isEmpty() &&
-                playingModel.getPowerPellets().isEmpty()) {
-
+        if (playingModel.getPellets().isEmpty() && playingModel.getPowerPellets().isEmpty()) {
             if (levelClearTime == -1) levelClearTime = System.currentTimeMillis();
-
             if (System.currentTimeMillis() - levelClearTime >= 1000) {
                 playingModel.resetLevel();
                 levelClearTime = -1;
             }
-
-            return false; // stop everything during freeze time
+            return false;
         }
 
         inputController.handleInput(key);
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        // do not allow direction change while inside tunnel
         if (!isPlayerInTunnel()) {
             playerMovementController.updateDirection(nextDx, nextDy);
         }
@@ -87,7 +81,6 @@ public class PlayingController extends Controller {
         boolean isPowered = player.getState() instanceof PoweredState;
 
         if (isPowered && poweredTicksLeft == 0) poweredTicksLeft = 42;
-
         if (isPowered) {
             poweredTicksLeft--;
             ghostMovementController.setStrategy(new RandomStrategy());
@@ -121,7 +114,6 @@ public class PlayingController extends Controller {
             }
         }
 
-        // pellets
         var pellet = collisionController.getCollidingPellet(player.getPosition());
         if (pellet != null) {
             playingModel.getPellets().remove(pellet);
