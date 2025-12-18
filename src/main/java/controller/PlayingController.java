@@ -4,6 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.Player;
 import model.PlayingModel;
+import model.Lives;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
 import model.Ghost;
@@ -40,6 +41,9 @@ public class PlayingController extends Controller {
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
         this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new ForwardBiasStrategy());
+
+        // inicializa vidas com posição inicial do player
+        this.playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
     }
 
     public boolean isPauseRequested() { return pause; }
@@ -98,8 +102,12 @@ public class PlayingController extends Controller {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
             } else {
-                exit = true;
-                return true; // end game
+                // perde uma vida usando a classe Lives
+                boolean stillAlive = playingModel.getLives().lose(player);
+                if (!stillAlive) {
+                    exit = true; // game over
+                }
+                return false; // pausa update por um frame
             }
         }
 
@@ -116,8 +124,12 @@ public class PlayingController extends Controller {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
             } else {
-                exit = true;
-                return true; // end game
+                // perde uma vida usando a classe Lives
+                boolean stillAlive = playingModel.getLives().lose(player);
+                if (!stillAlive) {
+                    exit = true; // game over
+                }
+                return false; // pausa update por um frame
             }
         }
 

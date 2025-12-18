@@ -14,6 +14,7 @@ public class PlayingModel {
     private List<Pellet> pellets;
     private List<PowerPellet> powerPellets;
 
+    private Lives lives; // novas vidas
     private final Score score;
     private final MapLoader loader;
 
@@ -27,6 +28,7 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.score = new Score();
+        this.lives = new Lives(player.getPosition());
     }
 
     public void resetLevel() {
@@ -39,7 +41,6 @@ public class PlayingModel {
         }
         // score does not reset
     }
-
 
     public Player getPlayer() {
         return player;
@@ -61,5 +62,16 @@ public class PlayingModel {
         return walls;
     }
 
-    public Score getScore() { return score; }
+    public Score getScore() {
+        return score;
+    }
+
+    // getter e setter para lives
+    public Lives getLives() {
+        return lives;
+    }
+
+    public void setLives(Lives lives) {
+        this.lives = lives;
+    }
 }

@@ -46,6 +46,11 @@ public class PlayingViewer extends Viewer<PlayingModel> {
         // draw score
         gui.drawText(0, 0, "Score: " + model.getScore().getValue());
 
+        // draw lives in the top-right corner
+        String livesText = "Lives: " + model.getLives().get();
+        int x = gui.getWidth() - livesText.length();
+        gui.drawText(x, 0, livesText);
+
         // draw walls (immutable)
         for (WallViewer wv : wallViewers)
             wv.draw();
