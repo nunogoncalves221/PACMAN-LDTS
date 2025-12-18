@@ -5,6 +5,7 @@ import com.googlecode.lanterna.input.KeyType;
 import controller.logic.CollisionController;
 import controller.logic.InputController;
 import controller.logic.LifeController;
+import controller.logic.TunnelController;
 import movement.PlayerMovementController;
 import movement.GhostMovementController;
 import model.*;
@@ -20,15 +21,12 @@ public class PlayingController extends Controller {
     private final PlayerMovementController playerMovementController;
     private final GhostMovementController ghostMovementController;
     private final LifeController lifeController;
+    private final TunnelController tunnelController;
 
     private boolean pause = false;
     private boolean exit = false;
-
     private long levelClearTime = -1;
     private int poweredTicksLeft = 0;
-
-    private static final Position LEFT_TUNNEL  = new Position(0, 11);
-    private static final Position RIGHT_TUNNEL = new Position(23, 11);
 
     public PlayingController(PlayingModel playingModel) {
         this.playingModel = playingModel;
@@ -38,6 +36,7 @@ public class PlayingController extends Controller {
         this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new ForwardBiasStrategy());
         playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
         this.lifeController = new LifeController(playingModel.getLives());
+        this.tunnelController = new TunnelController(playingModel);
     }
 
     public boolean isPauseRequested() { return pause; }
@@ -70,12 +69,12 @@ public class PlayingController extends Controller {
         int nextDx = inputController.getNextDx();
         int nextDy = inputController.getNextDy();
 
-        if (!isPlayerInTunnel()) {
+        if (!tunnelController.isPlayerInTunnel()) {
             playerMovementController.updateDirection(nextDx, nextDy);
         }
 
         playerMovementController.movePlayer();
-        checkPlayerTunnel();
+        tunnelController.updatePlayerTunnel();
 
         Player player = playingModel.getPlayer();
         boolean isPowered = player.getState() instanceof PoweredState;
@@ -101,7 +100,7 @@ public class PlayingController extends Controller {
         }
 
         ghostMovementController.moveAllGhosts();
-        checkGhostTunnels();
+        tunnelController.updateGhostTunnels();
 
         ghost = collisionController.getCollidingGhost(player.getPosition());
         if (ghost != null && ghost.isAlive()) {
@@ -135,29 +134,5 @@ public class PlayingController extends Controller {
         }
 
         return false;
-    }
-
-    private void checkPlayerTunnel() {
-        Position pos = playingModel.getPlayer().getPosition();
-        if (pos.equals(LEFT_TUNNEL)) playingModel.getPlayer().setPosition(RIGHT_TUNNEL);
-        else if (pos.equals(RIGHT_TUNNEL)) playingModel.getPlayer().setPosition(LEFT_TUNNEL);
-    }
-
-    private void checkGhostTunnels() {
-        for (Ghost g : playingModel.getGhosts()) {
-            Position pos = g.getPosition();
-            if (pos.equals(LEFT_TUNNEL)) g.setPosition(RIGHT_TUNNEL);
-            else if (pos.equals(RIGHT_TUNNEL)) g.setPosition(LEFT_TUNNEL);
-        }
-    }
-
-    private boolean isPlayerInTunnel() {
-        Position p = playingModel.getPlayer().getPosition();
-        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
-    }
-
-    private boolean isGhostInTunnel(Ghost g) {
-        Position p = g.getPosition();
-        return p.getY() == 11 && (p.getX() == 0 || p.getX() == 23);
     }
 }
