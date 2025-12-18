@@ -20,9 +20,18 @@ public class Ghost extends DynamicEntity {
         this.isAlive = true;
     }
 
-    public void setPoweredColor(boolean powered) {
+    // blink last 2 seconds
+    public void setPoweredColor(boolean powered, int powerTicksLeft) {
         if (powered) {
-            setColor(new TextColor.RGB(0,0,255)); // blue
+            if (powerTicksLeft <= 12) {
+                if (powerTicksLeft % 2 == 0) {
+                    setColor(new TextColor.RGB(255,255,255)); // white
+                } else {
+                    setColor(new TextColor.RGB(255,0,0)); // red
+                }
+            } else {
+                setColor(new TextColor.RGB(255,255,255)); // white
+            }
         } else {
             setColor(originalColor);
         }
@@ -31,8 +40,7 @@ public class Ghost extends DynamicEntity {
     public void die() {
         isAlive = false;
         respawnTimer = respawn_time;
-        // move out of the map
-        setPosition(new Position(-1, -1));
+        setPosition(new Position(-1, -1)); // move out of the map
         lastDirection = null;
     }
 
@@ -55,7 +63,6 @@ public class Ghost extends DynamicEntity {
         respawnTimer = 0;
         setPosition(initialPosition);
     }
-
 
     // for forward bias strategy
     public int[] getLastDirection() {
