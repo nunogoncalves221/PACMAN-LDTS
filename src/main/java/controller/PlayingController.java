@@ -100,6 +100,7 @@ public class PlayingController extends Controller {
         }
 
         ghostMovementController.moveAllGhosts();
+        checkGhostTunnels();
 
         // check ghost collisions after moving ghosts
         ghost = collisionController.getCollidingGhost(player.getPosition());
@@ -139,7 +140,7 @@ public class PlayingController extends Controller {
         return false;
     }
 
-    // teleport player if it enters a tunnel
+    // teleport player when it enters a tunnel
     private void checkPlayerTunnel() {
         Position pos = playingModel.getPlayer().getPosition();
 
@@ -147,6 +148,19 @@ public class PlayingController extends Controller {
             playingModel.getPlayer().setPosition(RIGHT_TUNNEL);
         } else if (pos.equals(RIGHT_TUNNEL)) {
             playingModel.getPlayer().setPosition(LEFT_TUNNEL);
+        }
+    }
+
+    // teleports ghost when they enter a tunnel
+    private void checkGhostTunnels() {
+        for (Ghost g : playingModel.getGhosts()) {
+            Position pos = g.getPosition();
+
+            if (pos.equals(LEFT_TUNNEL)) {
+                g.setPosition(RIGHT_TUNNEL);
+            } else if (pos.equals(RIGHT_TUNNEL)) {
+                g.setPosition(LEFT_TUNNEL);
+            }
         }
     }
 }
