@@ -32,6 +32,8 @@ public class PlayingController extends Controller {
     private long levelClearTime = -1;
     private long lifeLostTime = -1;
 
+    private int poweredTicksLeft = 0;
+
     // tunnel positions
     private static final Position LEFT_TUNNEL  = new Position(0, 11);
     private static final Position RIGHT_TUNNEL = new Position(23, 11);
@@ -102,10 +104,16 @@ public class PlayingController extends Controller {
         Player player = playingModel.getPlayer();
         boolean isPowered = player.getState() instanceof PoweredState;
 
+        if (isPowered && poweredTicksLeft == 0) {
+            poweredTicksLeft = 42;
+        }
+
         if (isPowered) {
+            poweredTicksLeft--;
             ghostMovementController.setStrategy(new RandomStrategy());
         } else {
             ghostMovementController.setStrategy(new ForwardBiasStrategy());
+            poweredTicksLeft = 0;
         }
 
         Ghost ghost = collisionController.getCollidingGhost(player.getPosition());
@@ -125,7 +133,6 @@ public class PlayingController extends Controller {
         }
 
         ghostMovementController.moveAllGhosts();
-
         checkGhostTunnels();
 
         // check ghost collisions after moving ghosts
@@ -158,13 +165,14 @@ public class PlayingController extends Controller {
 
             // activate power mode
             player.setState(new PoweredState(42)); // 7 seconds (fps * seconds)
+            poweredTicksLeft = 42;
         }
 
         player.update();
 
         for (Ghost g : playingModel.getGhosts()) {
             if (g.isAlive()) {
-                g.setPoweredColor(isPowered);
+                g.setPoweredColor(isPowered, poweredTicksLeft);
             }
         }
 
