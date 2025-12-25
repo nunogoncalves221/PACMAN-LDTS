@@ -1,68 +1,84 @@
 package controller;
 
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
+import model.Player;
 import model.Position;
+import movement.PlayerMovementController;
+import controller.logic.CollisionController;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-public class PlayerMovementTest {
+class PlayerMovementTest {
 
-    private KeyStroke key(KeyType type) {
-        return new KeyStroke(type);
+    private PlayingModel model;
+    private PlayerMovementController pmc;
+    private CollisionController collision;
+
+    @BeforeEach
+    void setUp() {
+        // Player real
+        Player player = new Player(new Position(0, 0));
+
+        // Mock do PlayingModel
+        model = Mockito.mock(PlayingModel.class);
+        when(model.getPlayer()).thenReturn(player);
+
+        // Mock CollisionController permite sempre mover
+        collision = Mockito.mock(CollisionController.class);
+        when(collision.canMoveTo(any())).thenReturn(true);
+
+        // PlayerMovementController com mocks
+        pmc = new PlayerMovementController(model, collision);
     }
 
     @Test
     void playerMovesUp() {
-        PlayingModel playingModel = new PlayingModel();
-        PlayingController controller = new PlayingController(playingModel);
-
-        Position start = playingModel.getPlayer().getPosition();
-        controller.update(key(KeyType.ArrowUp));
-
-        Position after = playingModel.getPlayer().getPosition();
-        assertEquals(start.getX(), after.getX());
-        assertEquals(start.getY() - 1, after.getY());
+        Player player = model.getPlayer();
+        pmc.updateDirection(0, -1); // move up
+        pmc.movePlayer();
+        assertEquals(-1, player.getPosition().getY()); // initial 0 - 1
+        assertEquals(0, player.getPosition().getX());
     }
 
     @Test
     void playerMovesDown() {
-        PlayingModel playingModel = new PlayingModel();
-        PlayingController controller = new PlayingController(playingModel);
-
-        Position start = playingModel.getPlayer().getPosition();
-        controller.update(key(KeyType.ArrowDown));
-
-        Position after = playingModel.getPlayer().getPosition();
-        assertEquals(start.getX(), after.getX());
-        assertEquals(start.getY() + 1, after.getY());
+        Player player = model.getPlayer();
+        pmc.updateDirection(0, 1); // move down
+        pmc.movePlayer();
+        assertEquals(1, player.getPosition().getY()); // initial 0 + 1
+        assertEquals(0, player.getPosition().getX());
     }
 
     @Test
     void playerMovesLeft() {
-        PlayingModel playingModel = new PlayingModel();
-        PlayingController controller = new PlayingController(playingModel);
-
-        Position start = playingModel.getPlayer().getPosition();
-        controller.update(key(KeyType.ArrowLeft));
-
-        Position after = playingModel.getPlayer().getPosition();
-        assertEquals(start.getX() - 1, after.getX());
-        assertEquals(start.getY(), after.getY());
+        Player player = model.getPlayer();
+        pmc.updateDirection(-1, 0); // move left
+        pmc.movePlayer();
+        assertEquals(-1, player.getPosition().getX()); // initial 0 - 1
+        assertEquals(0, player.getPosition().getY());
     }
 
     @Test
     void playerMovesRight() {
-        PlayingModel playingModel = new PlayingModel();
-        PlayingController controller = new PlayingController(playingModel);
+        Player player = model.getPlayer();
+        pmc.updateDirection(1, 0); // move right
+        pmc.movePlayer();
+        assertEquals(1, player.getPosition().getX()); // initial 0 + 1
+        assertEquals(0, player.getPosition().getY());
+    }
 
-        Position start = playingModel.getPlayer().getPosition();
-        controller.update(key(KeyType.ArrowRight));
-
-        Position after = playingModel.getPlayer().getPosition();
-        assertEquals(start.getX() + 1, after.getX());
-        assertEquals(start.getY(), after.getY());
+    @Test
+    void directionNotUpdatedIfBlocked() {
+        // CollisionController bloqueia movimento
+        when(collision.canMoveTo(any())).thenReturn(false);
+        Player player = model.getPlayer();
+        pmc.updateDirection(1, 0); // tenta mover
+        pmc.movePlayer();
+        assertEquals(0, player.getPosition().getX()); // não se move
+        assertEquals(0, player.getPosition().getY());
     }
 }

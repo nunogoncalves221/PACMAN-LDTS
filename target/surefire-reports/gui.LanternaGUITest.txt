@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: gui.LanternaGUITest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.150 s <<< FAILURE! -- in gui.LanternaGUITest
+gui.LanternaGUITest.testInputMethods -- Time elapsed: 0.125 s <<< ERROR!
+java.lang.ClassCastException: class com.googlecode.lanterna.terminal.ansi.UnixTerminal cannot be cast to class com.googlecode.lanterna.terminal.swing.AWTTerminalFrame (com.googlecode.lanterna.terminal.ansi.UnixTerminal and com.googlecode.lanterna.terminal.swing.AWTTerminalFrame are in unnamed module of loader 'app')
+	at gui.LanternaGUI.<init>(LanternaGUI.java:44)
+	at gui.LanternaGUITest.testInputMethods(LanternaGUITest.java:31)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+gui.LanternaGUITest.testDrawMethods -- Time elapsed: 0.008 s <<< ERROR!
+java.lang.ClassCastException: class com.googlecode.lanterna.terminal.ansi.UnixTerminal cannot be cast to class com.googlecode.lanterna.terminal.swing.AWTTerminalFrame (com.googlecode.lanterna.terminal.ansi.UnixTerminal and com.googlecode.lanterna.terminal.swing.AWTTerminalFrame are in unnamed module of loader 'app')
+	at gui.LanternaGUI.<init>(LanternaGUI.java:44)
+	at gui.LanternaGUITest.testDrawMethods(LanternaGUITest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+gui.LanternaGUITest.testGuiInitialization -- Time elapsed: 0.014 s <<< ERROR!
+java.lang.ClassCastException: class com.googlecode.lanterna.terminal.ansi.UnixTerminal cannot be cast to class com.googlecode.lanterna.terminal.swing.AWTTerminalFrame (com.googlecode.lanterna.terminal.ansi.UnixTerminal and com.googlecode.lanterna.terminal.swing.AWTTerminalFrame are in unnamed module of loader 'app')
+	at gui.LanternaGUI.<init>(LanternaGUI.java:44)
+	at gui.LanternaGUITest.testGuiInitialization(LanternaGUITest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

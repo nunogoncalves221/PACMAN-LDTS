@@ -2,21 +2,103 @@ package viewer;
 
 import gui.GUI;
 import model.PlayingModel;
+import model.Player;
+import model.Position;
+import model.Score;
+import model.Lives;
+import model.Ghost;
+import model.entities.StaticEntity;
+import model.pellets.Pellet;
+import model.pellets.PowerPellet;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.mockito.Mockito.*;
 
-public class PlayingViewerTest {
+class PlayingViewerTest {
+
+    // Creates a full model with all entities having valid positions
+    private PlayingModel createFullModel() {
+        PlayingModel model = Mockito.mock(PlayingModel.class);
+
+        // Player
+        Player player = new Player(new Position(10, 10));
+        when(model.getPlayer()).thenReturn(player);
+        when(model.getLives()).thenReturn(new Lives(player.getPosition()));
+        when(model.getScore()).thenReturn(new Score());
+
+        // Walls with valid positions
+        StaticEntity wall1 = Mockito.mock(StaticEntity.class);
+        when(wall1.getPosition()).thenReturn(new Position(0, 0));
+        StaticEntity wall2 = Mockito.mock(StaticEntity.class);
+        when(wall2.getPosition()).thenReturn(new Position(2, 0));
+        when(model.getStaticEntities()).thenReturn(List.of(wall1, wall2));
+
+        // Pellets with valid positions
+        Pellet pellet = Mockito.mock(Pellet.class);
+        when(pellet.getValue()).thenReturn(10);
+        when(pellet.getPosition()).thenReturn(new Position(1, 2));
+        when(model.getPellets()).thenReturn(new ArrayList<>(List.of(pellet)));
+
+        // Power Pellets with valid positions
+        PowerPellet powerPellet = Mockito.mock(PowerPellet.class);
+        when(powerPellet.getValue()).thenReturn(50);
+        when(powerPellet.getPosition()).thenReturn(new Position(2, 2));
+        when(model.getPowerPellets()).thenReturn(new ArrayList<>(List.of(powerPellet)));
+
+        // Ghosts with valid positions
+        Ghost ghost1 = Mockito.mock(Ghost.class);
+        when(ghost1.isAlive()).thenReturn(true);
+        when(ghost1.getPosition()).thenReturn(new Position(5, 5));
+
+        Ghost ghost2 = Mockito.mock(Ghost.class);
+        when(ghost2.isAlive()).thenReturn(true);
+        when(ghost2.getPosition()).thenReturn(new Position(6, 5));
+
+        when(model.getGhosts()).thenReturn(new ArrayList<>(List.of(ghost1, ghost2)));
+
+        return model;
+    }
 
     @Test
-    void viewerDrawsEntitiesOnGUI() {
-        GUI gui = mock(GUI.class);
-        PlayingModel playingModel = new PlayingModel();
+    void drawWithFullModelDoesNotCrash() {
+        PlayingModel model = createFullModel();
+        GUI gui = Mockito.mock(GUI.class);
 
-        PlayingViewer viewer = new PlayingViewer(playingModel, gui);
+        PlayingViewer viewer = new PlayingViewer(model, gui);
         viewer.draw();
 
-        verify(gui, atLeastOnce()).setColor(any());
-        verify(gui, atLeastOnce()).drawCharacter(anyInt(), anyInt(), anyChar());
+        verify(gui, atLeast(1)).drawText(anyInt(), anyInt(), anyString());
+    }
+
+    @Test
+    void drawMultipleTimesWithDynamicChanges() {
+        PlayingModel model = createFullModel();
+        GUI gui = Mockito.mock(GUI.class);
+
+        PlayingViewer viewer = new PlayingViewer(model, gui);
+
+        for (int i = 0; i < 5; i++) {
+            viewer.draw();
+        }
+
+        verify(gui, atLeast(5)).drawText(anyInt(), anyInt(), anyString());
+    }
+
+    @Test
+    void drawWithPelletConsumed() {
+        PlayingModel model = createFullModel();
+        GUI gui = Mockito.mock(GUI.class);
+
+        PlayingViewer viewer = new PlayingViewer(model, gui);
+
+        viewer.draw(); // first draw
+        model.getPellets().clear(); // simulate pellet consumed
+        viewer.draw(); // second draw
+
+        verify(gui, atLeast(2)).drawText(anyInt(), anyInt(), anyString());
     }
 }

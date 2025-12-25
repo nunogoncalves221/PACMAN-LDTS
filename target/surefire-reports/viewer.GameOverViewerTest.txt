@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: viewer.GameOverViewerTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.029 s <<< FAILURE! -- in viewer.GameOverViewerTest
+viewer.GameOverViewerTest.testDraw -- Time elapsed: 0.027 s <<< FAILURE!
+org.mockito.exceptions.verification.TooManyActualInvocations: 
+
+gUI.setColor(<any>);
+Wanted 1 time:
+-> at viewer.GameOverViewerTest.testDraw(GameOverViewerTest.java:34)
+But was 2 times:
+-> at viewer.GameOverViewer.draw(GameOverViewer.java:17)
+-> at viewer.GameOverViewer.draw(GameOverViewer.java:22)
+
+
+	at viewer.GameOverViewerTest.testDraw(GameOverViewerTest.java:34)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
