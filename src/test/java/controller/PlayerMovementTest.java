@@ -3,7 +3,7 @@ package controller;
 import model.PlayingModel;
 import model.Player;
 import model.Position;
-import movement.PlayerMovementController;
+import controller.movement.PlayerMovementController;
 import controller.logic.CollisionController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
