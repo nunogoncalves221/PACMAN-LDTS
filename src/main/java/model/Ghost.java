@@ -2,6 +2,7 @@ package model;
 
 import com.googlecode.lanterna.TextColor;
 import model.entities.DynamicEntity;
+import model.ghoststrat.GhostMovementStrategy;
 
 public class Ghost extends DynamicEntity {
 
@@ -11,26 +12,31 @@ public class Ghost extends DynamicEntity {
     private int respawnTimer = 0;
     private int[] lastDirection = null;
     public static final int score = 200;
-    private static final int respawn_time = 24; // 4 seconds (fps * seconds)
+    private static final int respawn_time = 24;
+    private GhostMovementStrategy strategy;
+    private final char id;
+    private GhostMovementStrategy baseStrategy;
 
-    public Ghost(Position position) {
-        super(position, 'G', new TextColor.RGB(255, 0, 0));
-        this.originalColor = getColor();
+    public Ghost(Position position, TextColor color, char id) {
+        super(position, 'G', color);
+        this.originalColor = color;
         this.initialPosition = position;
         this.isAlive = true;
+        this.id = id;
     }
 
-    // blink last 2 seconds
+    public char getId() { return id; }
+
+    public GhostMovementStrategy getStrategy() { return strategy; }
+    public void setStrategy(GhostMovementStrategy strategy) { this.strategy = strategy; }
+
     public void setPoweredColor(boolean powered, int powerTicksLeft) {
         if (powered) {
             if (powerTicksLeft <= 12) {
-                if (powerTicksLeft % 2 == 0) {
-                    setColor(new TextColor.RGB(255,255,255)); // white
-                } else {
-                    setColor(new TextColor.RGB(255,0,0)); // red
-                }
+                if (powerTicksLeft % 2 == 0) setColor(new TextColor.RGB(255, 255, 255));
+                else setColor(originalColor);
             } else {
-                setColor(new TextColor.RGB(255,255,255)); // white
+                setColor(new TextColor.RGB(255, 255, 255));
             }
         } else {
             setColor(originalColor);
@@ -40,8 +46,9 @@ public class Ghost extends DynamicEntity {
     public void die() {
         isAlive = false;
         respawnTimer = respawn_time;
-        setPosition(new Position(-1, -1)); // move out of the map
+        setPosition(new Position(-1, -1));
         lastDirection = null;
+        strategy = null;
     }
 
     public void update() {
@@ -54,22 +61,18 @@ public class Ghost extends DynamicEntity {
         }
     }
 
-    public boolean isAlive() {
-        return isAlive;
-    }
+    public boolean isAlive() { return isAlive; }
 
     public void reset() {
         isAlive = true;
         respawnTimer = 0;
         setPosition(initialPosition);
+        lastDirection = null;
     }
 
-    // for forward bias strategy
-    public int[] getLastDirection() {
-        return lastDirection;
-    }
+    public int[] getLastDirection() { return lastDirection; }
+    public void setLastDirection(int[] dir) { lastDirection = dir; }
 
-    public void setLastDirection(int[] dir) {
-        lastDirection = dir;
-    }
+    public void setBaseStrategy(GhostMovementStrategy s) { this.baseStrategy = s; }
+    public GhostMovementStrategy getBaseStrategy() { return baseStrategy; }
 }

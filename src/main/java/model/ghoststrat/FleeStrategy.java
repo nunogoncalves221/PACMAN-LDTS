@@ -11,7 +11,7 @@ import java.util.List;
 public class FleeStrategy implements GhostMovementStrategy {
 
     private final int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
-    private final double fleeChance = 0.9;
+    private final double fleeChance = 0.75;
     private final PlayingModel model;
 
     public FleeStrategy(PlayingModel model) {

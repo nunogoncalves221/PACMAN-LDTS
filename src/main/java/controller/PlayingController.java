@@ -9,10 +9,8 @@ import controller.logic.TunnelController;
 import controller.movement.PlayerMovementController;
 import controller.movement.GhostMovementController;
 import model.*;
-import model.ghoststrat.CowardStrategy;
-import model.ghoststrat.FleeStrategy;
+import model.ghoststrat.*;
 import model.playerstate.PoweredState;
-import model.ghoststrat.RandomStrategy;
 
 public class PlayingController extends Controller {
 
@@ -34,10 +32,22 @@ public class PlayingController extends Controller {
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
-        this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new FleeStrategy(playingModel));
+        this.ghostMovementController = new GhostMovementController(playingModel, collisionController);
         playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
         this.lifeController = new LifeController(playingModel.getLives());
         this.tunnelController = new TunnelController(playingModel);
+
+        for (Ghost g : playingModel.getGhosts()) {
+            char id = g.getId();
+            switch (id) {
+                case 'b': g.setStrategy(new ForwardBiasStrategy()); break;
+                case 'p': g.setStrategy(new FollowStrategy(playingModel)); break;
+                case 'i': g.setStrategy(new RandomStrategy()); break;
+                case 'c': g.setStrategy(new CowardStrategy(playingModel)); break;
+                default: g.setStrategy(new FleeStrategy(playingModel));
+            }
+            g.setBaseStrategy(g.getStrategy());
+        }
     }
 
     public boolean isPauseRequested() { return pause; }
@@ -81,12 +91,11 @@ public class PlayingController extends Controller {
         boolean isPowered = player.getState() instanceof PoweredState;
 
         if (isPowered && poweredTicksLeft == 0) poweredTicksLeft = 42;
-        if (isPowered) {
-            poweredTicksLeft--;
-            ghostMovementController.setStrategy(new RandomStrategy());
-        } else {
-            ghostMovementController.setStrategy(new FleeStrategy(playingModel));
-            poweredTicksLeft = 0;
+        if (isPowered) poweredTicksLeft--;
+
+        for (Ghost g : playingModel.getGhosts()) {
+            if (isPowered) g.setStrategy(new FleeStrategy(playingModel));
+            else g.setStrategy(g.getBaseStrategy());
         }
 
         Ghost ghost = collisionController.getCollidingGhost(player.getPosition());

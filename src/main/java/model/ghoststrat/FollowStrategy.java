@@ -11,7 +11,7 @@ import java.util.List;
 public class FollowStrategy implements GhostMovementStrategy {
 
     private final int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
-    private final double followChance = 0.9;
+    private final double followChance = 0.8;
     private final PlayingModel model;
 
     public FollowStrategy(PlayingModel model) {

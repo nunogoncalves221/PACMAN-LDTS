@@ -12,7 +12,7 @@ public class CowardStrategy implements GhostMovementStrategy {
 
     private final int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
     private static final int FEAR_DISTANCE = 5;
-    private final double logicChance = 0.75;
+    private final double logicChance = 0.5;
     private final PlayingModel model;
 
     public CowardStrategy(PlayingModel model) {
