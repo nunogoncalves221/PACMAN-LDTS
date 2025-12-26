@@ -1,0 +1,53 @@
+package model.ghoststrat;
+
+import model.Ghost;
+import model.Position;
+import controller.logic.CollisionController;
+import model.PlayingModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class FleeStrategy implements GhostMovementStrategy {
+
+    private final int[][] directions = { {1,0}, {-1,0}, {0,1}, {0,-1} };
+    private final double fleeChance = 0.9;
+    private final PlayingModel model;
+
+    public FleeStrategy(PlayingModel model) {
+        this.model = model;
+    }
+
+    @Override
+    public Position chooseNextPosition(Ghost ghost, CollisionController collisionController) {
+        Position current = ghost.getPosition();
+        Position playerPos = model.getPlayer().getPosition();
+
+        List<int[]> validMoves = new ArrayList<>();
+        for (int[] d : directions) {
+            Position next = current.move(d[0], d[1]);
+            if (!collisionController.isCollidingWithStatic(next)) validMoves.add(d);
+        }
+
+        if (validMoves.isEmpty()) return current;
+
+        int[] chosen;
+        if (Math.random() < fleeChance) {
+            int maxDist = -1;
+            chosen = validMoves.get(0);
+            for (int[] d : validMoves) {
+                Position next = current.move(d[0], d[1]);
+                int nextDist = next.distanceTo(playerPos);
+                if (nextDist > maxDist) {
+                    maxDist = nextDist;
+                    chosen = d;
+                }
+            }
+        } else {
+            chosen = validMoves.get((int)(Math.random() * validMoves.size()));
+        }
+
+        ghost.setLastDirection(chosen);
+        return current.move(chosen[0], chosen[1]);
+    }
+}
