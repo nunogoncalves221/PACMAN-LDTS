@@ -9,9 +9,8 @@ import controller.logic.TunnelController;
 import controller.movement.PlayerMovementController;
 import controller.movement.GhostMovementController;
 import model.*;
-import model.ghoststrat.FollowStrategy;
+import model.ghoststrat.CowardStrategy;
 import model.playerstate.PoweredState;
-import model.ghoststrat.ForwardBiasStrategy;
 import model.ghoststrat.RandomStrategy;
 
 public class PlayingController extends Controller {
@@ -34,7 +33,7 @@ public class PlayingController extends Controller {
         this.inputController = new InputController();
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
-        this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new FollowStrategy(playingModel));
+        this.ghostMovementController = new GhostMovementController(playingModel, collisionController, new CowardStrategy(playingModel));
         playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
         this.lifeController = new LifeController(playingModel.getLives());
         this.tunnelController = new TunnelController(playingModel);
@@ -85,7 +84,7 @@ public class PlayingController extends Controller {
             poweredTicksLeft--;
             ghostMovementController.setStrategy(new RandomStrategy());
         } else {
-            ghostMovementController.setStrategy(new FollowStrategy(playingModel));
+            ghostMovementController.setStrategy(new CowardStrategy(playingModel));
             poweredTicksLeft = 0;
         }
 
