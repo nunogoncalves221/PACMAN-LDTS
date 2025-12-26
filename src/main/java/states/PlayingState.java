@@ -22,6 +22,15 @@ public class PlayingState implements GameState {
         this.playingController = new PlayingController(playingModel);
     }
 
+    public PlayingState(GUI gui, PlayingModel playingModel, PlayingController playingController, PlayingViewer viewer) {
+        this.gui = gui;
+        this.playingModel = playingModel;
+        this.playingController = playingController;
+        this.viewer = viewer;
+        this.next = this;
+    }
+
+
     @Override
     public void update(KeyStroke key) {
         next = this;

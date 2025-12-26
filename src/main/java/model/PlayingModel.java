@@ -31,6 +31,34 @@ public class PlayingModel {
         this.lives = new Lives(player.getPosition());
     }
 
+    public PlayingModel(MapLoader loader) {
+        this.loader = loader;
+        loader.loadDefaultMap();
+        this.player = loader.getPlayer();
+        this.ghosts = loader.getGhosts();
+        this.walls = loader.getWalls();
+        this.pellets = loader.getPellets();
+        this.powerPellets = loader.getPowerPellets();
+        this.score = new Score();
+        this.lives = new Lives(player.getPosition());
+    }
+
+    public PlayingModel(MapLoader loader, boolean loadMap) {
+        this.loader = loader;
+        if (loadMap) {
+            loader.loadDefaultMap();
+        }
+        this.player = loader.getPlayer();
+        this.ghosts = loader.getGhosts();
+        this.walls = loader.getWalls();
+        this.pellets = loader.getPellets();
+        this.powerPellets = loader.getPowerPellets();
+        this.score = new Score();
+        this.lives = new Lives(player.getPosition());
+    }
+
+
+
     public void resetLevel() {
         loader.loadDefaultMap();
         this.pellets = loader.getPellets();

@@ -15,6 +15,15 @@ public class GameOverState implements GameState {
 
     private GameState next = this;
 
+    public GameOverState(GUI gui, GameOverModel model, GameOverController controller, GameOverViewer viewer) {
+        this.gui = gui;
+        this.model = model;
+        this.controller = controller;
+        this.viewer = viewer;
+        this.next = this;
+    }
+
+
     public GameOverState(GUI gui, int score) {
         this.gui = gui;
         this.model = new GameOverModel(score);

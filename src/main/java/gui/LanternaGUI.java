@@ -21,6 +21,12 @@ public class LanternaGUI implements GUI {
     private final Screen screen;
     private final TextGraphics graphics;
 
+    protected LanternaGUI(Screen screen, TextGraphics graphics) {
+        this.screen = screen;
+        this.graphics = graphics;
+    }
+
+
     public LanternaGUI(int width, int height) throws Exception {
 
         // Load the square.ttf font

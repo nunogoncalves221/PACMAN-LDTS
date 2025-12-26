@@ -24,6 +24,16 @@ public class PauseState implements GameState {
         this.controller = new PauseController(model);
     }
 
+    public PauseState(GUI gui, PlayingState playing, PauseModel model, PauseController controller, PauseViewer viewer) {
+        this.gui = gui;
+        this.playing = playing;
+        this.model = model;
+        this.controller = controller;
+        this.viewer = viewer;
+        this.next = this;
+    }
+
+
     @Override
     public void update(KeyStroke key) {
         boolean selected = controller.update(key);

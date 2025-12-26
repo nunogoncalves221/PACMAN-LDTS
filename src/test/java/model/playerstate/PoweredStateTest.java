@@ -3,34 +3,26 @@ package model.playerstate;
 
 import model.Player;
 import model.Ghost;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import net.jqwik.api.*;
 
 import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
 
 class PoweredStateTest {
 
-    private PoweredState state;
-    private Player player;
-    private Ghost ghost;
-
-    @BeforeEach
-    void setup() {
-        player = mock(Player.class);
-        ghost = mock(Ghost.class);
-        state = new PoweredState(2);
-    }
-
     @Test
     void testHandleGhostCollisionKillsGhost() {
+        Player player = mock(Player.class);
+        Ghost ghost = mock(Ghost.class);
+        PoweredState state = new PoweredState(2);
         state.handleGhostCollision(player, ghost);
         verify(ghost).die();
     }
 
     @Test
     void testUpdateTransitionsToNormal() {
+        Player player = mock(Player.class);
+        PoweredState state = new PoweredState(2);
         state.update(player);
         state.update(player);
         verify(player).setState(any(NormalState.class));
@@ -39,13 +31,13 @@ class PoweredStateTest {
     @Property
     boolean propertyUpdateWithShortDuration(@ForAll("smallDuration") int duration) {
         duration = Math.max(1, Math.min(5, duration));
-        PoweredState s = new PoweredState(duration);
-        Player p = mock(Player.class);
+        Player player = mock(Player.class);
+        PoweredState state = new PoweredState(duration);
         for (int i = 0; i < duration; i++) {
-            s.update(p);
+            state.update(player);
         }
-        s.update(p);
-        verify(p, atLeastOnce()).setState(any(NormalState.class));
+        state.update(player);
+        verify(player, atLeastOnce()).setState(any(NormalState.class));
         return true;
     }
 

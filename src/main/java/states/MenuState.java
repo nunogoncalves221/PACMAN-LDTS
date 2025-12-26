@@ -15,6 +15,15 @@ public class MenuState implements GameState {
 
     private GameState next = this;
 
+    public MenuState(GUI gui, MenuModel model, MenuController controller, MenuViewer viewer) {
+        this.gui = gui;
+        this.model = model;
+        this.controller = controller;
+        this.viewer = viewer;
+        this.next = this;
+    }
+
+
     public MenuState(GUI gui) {
         this.gui = gui;
         this.model = new MenuModel();
