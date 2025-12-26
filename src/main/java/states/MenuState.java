@@ -1,5 +1,6 @@
 package states;
 
+import audio.SoundManager;
 import com.googlecode.lanterna.input.KeyStroke;
 import gui.GUI;
 import model.MenuModel;
@@ -21,6 +22,7 @@ public class MenuState implements GameState {
         this.controller = controller;
         this.viewer = viewer;
         this.next = this;
+        SoundManager.getInstance().playMusic("/sounds/menu.wav", true);
     }
 
 
@@ -29,6 +31,7 @@ public class MenuState implements GameState {
         this.model = new MenuModel();
         this.viewer = new MenuViewer(model, gui);
         this.controller = new MenuController(model);
+        SoundManager.getInstance().playMusic("/sounds/menu.wav", true);
     }
 
     @Override

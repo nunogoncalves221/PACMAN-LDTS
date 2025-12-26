@@ -1,5 +1,6 @@
 package states;
 
+import audio.SoundManager;
 import com.googlecode.lanterna.input.KeyStroke;
 import controller.PlayingController;
 import gui.GUI;
@@ -20,6 +21,7 @@ public class PlayingState implements GameState {
         this.playingModel = new PlayingModel();
         this.viewer = new PlayingViewer(playingModel, gui);
         this.playingController = new PlayingController(playingModel);
+        SoundManager.getInstance().playMusic("/sounds/game.wav", true);
     }
 
     public PlayingState(GUI gui, PlayingModel playingModel, PlayingController playingController, PlayingViewer viewer) {
@@ -28,6 +30,7 @@ public class PlayingState implements GameState {
         this.playingController = playingController;
         this.viewer = viewer;
         this.next = this;
+        SoundManager.getInstance().playMusic("/sounds/game.wav", true);
     }
 
 
