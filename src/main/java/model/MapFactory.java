@@ -1,5 +1,6 @@
 package model;
 
+import com.googlecode.lanterna.TextColor;
 import model.entities.StaticEntity;
 import model.pellets.Pellet;
 import model.pellets.PowerPellet;
@@ -22,9 +23,7 @@ public class MapFactory {
         try (BufferedReader br = new BufferedReader(
                 new InputStreamReader(getClass().getClassLoader().getResourceAsStream(resourcePath)))) {
 
-            if (br == null) {
-                throw new RuntimeException("Could not find resource: " + resourcePath);
-            }
+            if (br == null) throw new RuntimeException("Could not find resource: " + resourcePath);
 
             String line;
             int y = 0;
@@ -38,8 +37,17 @@ public class MapFactory {
                         case 'P':
                             player = new Player(new Position(x, y));
                             break;
-                        case 'G':
-                            ghosts.add(new Ghost(new Position(x, y)));
+                        case 'b':
+                            ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 0, 0), 'b'));
+                            break;
+                        case 'p':
+                            ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 184, 255), 'p'));
+                            break;
+                        case 'i':
+                            ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(0, 255, 255), 'i'));
+                            break;
+                        case 'c':
+                            ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 184, 82), 'c'));
                             break;
                         case '.':
                             pellets.add(new Pellet(new Position(x, y)));
@@ -47,7 +55,6 @@ public class MapFactory {
                         case '*':
                             powerPellets.add(new PowerPellet(new Position(x, y)));
                             break;
-                        // add more entities here if needed
                     }
                 }
                 y++;
@@ -55,7 +62,10 @@ public class MapFactory {
 
         } catch (IOException e) {
             e.printStackTrace();
+            throw new RuntimeException("Failed to load map: " + resourcePath, e);
         }
+
+        if (player == null) throw new RuntimeException("Player not found in map: " + resourcePath);
 
         return new ParsedMap(player, ghosts, walls, pellets, powerPellets);
     }

@@ -1,4 +1,4 @@
-package movement;
+package controller.movement;
 
 import model.PlayingModel;
 import model.Position;
