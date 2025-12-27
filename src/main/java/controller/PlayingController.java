@@ -73,7 +73,7 @@ public class PlayingController extends Controller {
         }
 
         if (lifeController.isLifePauseActive()) {
-            lifeController.updateLifePause(playingModel.getPlayer());
+            lifeController.updateLifePause(playingModel.getPlayer(), playingModel.getGhosts());
             return false;
         }
 
@@ -115,7 +115,7 @@ public class PlayingController extends Controller {
                 playingModel.getScore().add(Ghost.score);
                 SoundManager.getInstance().playEffect("/sounds/ghost.wav");
             } else {
-                if (!lifeController.loseLife(player)) {
+                if (!lifeController.loseLife(player, playingModel.getGhosts())) {
                     SoundManager.getInstance().playEffect("/sounds/death.wav");
                     exit = true;
                 }
@@ -133,7 +133,7 @@ public class PlayingController extends Controller {
                 playingModel.getScore().add(Ghost.score);
                 SoundManager.getInstance().playEffect("/sounds/ghost.wav");
             } else {
-                if (!lifeController.loseLife(player)) {
+                if (!lifeController.loseLife(player, playingModel.getGhosts())) {
                     SoundManager.getInstance().playEffect("/sounds/death.wav");
                     exit = true;
                 }

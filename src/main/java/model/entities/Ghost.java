@@ -17,9 +17,9 @@ public class Ghost extends DynamicEntity {
     private GhostMovementStrategy baseStrategy;
 
     public Ghost(Position position, TextColor color, char id) {
-        super(position, 'G', color);
+        super(new Position(position.getX(), position.getY()), 'G', color);
         this.originalColor = color;
-        this.initialPosition = position;
+        this.initialPosition = new Position(position.getX(), position.getY());
         this.isAlive = true;
         this.id = id;
     }
@@ -55,7 +55,7 @@ public class Ghost extends DynamicEntity {
             respawnTimer--;
             if (respawnTimer <= 0) {
                 isAlive = true;
-                setPosition(initialPosition);
+                setPosition(new Position(initialPosition.getX(), initialPosition.getY()));
             }
         }
     }
@@ -65,8 +65,9 @@ public class Ghost extends DynamicEntity {
     public void reset() {
         isAlive = true;
         respawnTimer = 0;
-        setPosition(initialPosition);
+        setPosition(new Position(initialPosition.getX(), initialPosition.getY()));
         lastDirection = null;
+        strategy = baseStrategy;
     }
 
     public int[] getLastDirection() { return lastDirection; }
