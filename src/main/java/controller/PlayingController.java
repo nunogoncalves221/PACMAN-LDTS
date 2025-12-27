@@ -9,12 +9,9 @@ import controller.logic.TunnelController;
 import controller.movement.PlayerMovementController;
 import controller.movement.GhostMovementController;
 import model.*;
-import model.entities.Ghost;
-import model.entities.Player;
-import model.entities.ghoststrat.*;
-import model.gameinfo.Lives;
-import model.entities.ghoststrat.*;
-import model.entities.playerstate.PoweredState;
+import model.ghoststrat.*;
+import model.playerstate.PoweredState;
+import audio.SoundManager;
 
 public class PlayingController extends Controller {
 
@@ -107,8 +104,12 @@ public class PlayingController extends Controller {
             if (isPowered) {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
+                SoundManager.getInstance().playEffect("/sounds/ghost.wav");
             } else {
-                if (!lifeController.loseLife(player)) exit = true;
+                if (!lifeController.loseLife(player)) {
+                    SoundManager.getInstance().playEffect("/sounds/death.wav");
+                    exit = true;
+                }
                 return false;
             }
         }
@@ -121,8 +122,12 @@ public class PlayingController extends Controller {
             if (isPowered) {
                 player.collideWithGhost(ghost);
                 playingModel.getScore().add(Ghost.score);
+                SoundManager.getInstance().playEffect("/sounds/ghost.wav");
             } else {
-                if (!lifeController.loseLife(player)) exit = true;
+                if (!lifeController.loseLife(player)) {
+                    SoundManager.getInstance().playEffect("/sounds/death.wav");
+                    exit = true;
+                }
                 return false;
             }
         }
@@ -131,6 +136,7 @@ public class PlayingController extends Controller {
         if (pellet != null) {
             playingModel.getPellets().remove(pellet);
             playingModel.getScore().add(pellet.getValue());
+            SoundManager.getInstance().playEffect("/sounds/waka.wav");
         }
 
         var powerPellet = collisionController.getCollidingPowerPellet(player.getPosition());
@@ -139,6 +145,7 @@ public class PlayingController extends Controller {
             playingModel.getScore().add(powerPellet.getValue());
             player.setState(new PoweredState(42));
             poweredTicksLeft = 42;
+            SoundManager.getInstance().playEffect("/sounds/power.wav");
         }
 
         player.update();
