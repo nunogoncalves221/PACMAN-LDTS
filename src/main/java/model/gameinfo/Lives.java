@@ -1,27 +1,17 @@
 package model.gameinfo;
 
-import model.entities.Player;
-import model.entities.Position;
-
 public class Lives {
     private int value = 3;
-    private final Position initialPosition;
-
-    public Lives(Position initialPosition) {
-        this.initialPosition = initialPosition;
-    }
 
     public int get() {
         return value;
     }
 
-    public boolean lose(Player player) {
+    public boolean lose() {
         if (value > 0) {
             value--;
-            player.setPosition(initialPosition);
-            return value > 0;
         }
-        return false;
+        return value > 0;
     }
 
     public void reset() {

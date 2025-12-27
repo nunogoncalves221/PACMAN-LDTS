@@ -31,7 +31,7 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.score = new Score();
-        this.lives = new Lives(player.getPosition());
+        this.lives = new Lives();
     }
 
     public PlayingModel(MapLoader loader) {
@@ -43,7 +43,7 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.score = new Score();
-        this.lives = new Lives(player.getPosition());
+        this.lives = new Lives();
     }
 
     public PlayingModel(MapLoader loader, boolean loadMap) {
@@ -55,7 +55,7 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.score = new Score();
-        this.lives = new Lives(player.getPosition());
+        this.lives = new Lives();
     }
 
 
