@@ -32,27 +32,35 @@ public class MapFactory {
                     char c = line.charAt(x);
                     switch (c) {
                         case '#':
+                            // wall
                             walls.add(new Wall(new Position(x, y)));
                             break;
                         case 'P':
+                            // player
                             player = new Player(new Position(x, y));
                             break;
                         case 'b':
+                            // blinky
                             ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 0, 0), 'b'));
                             break;
                         case 'p':
+                            // pinky
                             ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 184, 255), 'p'));
                             break;
                         case 'i':
+                            // inky
                             ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(0, 255, 255), 'i'));
                             break;
                         case 'c':
+                            // clyde
                             ghosts.add(new Ghost(new Position(x, y), new TextColor.RGB(255, 184, 82), 'c'));
                             break;
                         case '.':
+                            // pellet
                             pellets.add(new Pellet(new Position(x, y)));
                             break;
                         case '*':
+                            // power pellet
                             powerPellets.add(new PowerPellet(new Position(x, y)));
                             break;
                     }
