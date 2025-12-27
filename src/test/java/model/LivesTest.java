@@ -1,59 +1,55 @@
 package model;
 
-import model.entities.Player;
 import model.entities.Position;
 import model.gameinfo.Lives;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class LivesTest {
 
-    @Test
-    void startsWithThreeLives() {
-        Position initial = new Position(0, 0);
-        Lives lives = new Lives(initial);
+    private Position initial;
+    private Lives lives;
 
-        assertEquals(3, lives.get());
+    @BeforeEach
+    void setUp() {
+        // Inicializações
+        initial = new Position(0, 0);
+        lives = new Lives(); // construtor sem argumentos
     }
 
     @Test
-    void loseDecreasesLivesAndResetsPlayerPosition() {
-        Position initial = new Position(1, 1);
-        Player player = new Player(new Position(5, 5));
-        Lives lives = new Lives(initial);
+    void startsWithThreeLives() {
+        assertEquals(3, lives.get(), "Lives should start at 3");
+    }
 
-        boolean stillAlive = lives.lose(player);
+    @Test
+    void loseDecreasesLives() {
+        boolean stillAlive = lives.lose();
 
-        assertEquals(2, lives.get());
-        assertEquals(initial, player.getPosition());
-        assertTrue(stillAlive);
+        assertEquals(2, lives.get(), "Lives should decrease by 1");
+        assertTrue(stillAlive, "Should still be alive");
     }
 
     @Test
     void loseReturnsFalseWhenNoLivesLeft() {
-        Position initial = new Position(0, 0);
-        Player player = new Player(new Position(2, 2));
-        Lives lives = new Lives(initial);
+        // Perde todas as vidas
+        lives.lose(); // 2
+        lives.lose(); // 1
+        lives.lose(); // 0
 
-        lives.lose(player); // 2
-        lives.lose(player); // 1
-        lives.lose(player); // 0
+        boolean stillAlive = lives.lose();
 
-        boolean stillAlive = lives.lose(player);
-
-        assertEquals(0, lives.get());
-        assertFalse(stillAlive);
+        assertEquals(0, lives.get(), "Lives should remain at 0");
+        assertFalse(stillAlive, "Should be dead");
     }
 
     @Test
     void resetRestoresLivesToThree() {
-        Position initial = new Position(0, 0);
-        Player player = new Player(new Position(2, 2));
-        Lives lives = new Lives(initial);
-
-        lives.lose(player);
+        lives.lose(); // 2
         lives.reset();
 
-        assertEquals(3, lives.get());
+        assertEquals(3, lives.get(), "Lives should reset to 3");
     }
 }

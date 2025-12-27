@@ -1,6 +1,7 @@
 // JUnit + Mock + PiTest
 package model.ghoststrat;
 
+import com.googlecode.lanterna.TextColor;
 import model.entities.Ghost;
 import model.entities.Position;
 import controller.logic.CollisionController;
@@ -20,9 +21,10 @@ class RandomStrategyTest {
     @BeforeEach
     void setup() {
         strategy = new RandomStrategy();
-        ghost = new Ghost(new Position(5,5));
+        ghost = new Ghost(new Position(5,5), TextColor.ANSI.RED, 'r');
         collisionController = mock(CollisionController.class);
     }
+
 
     @Test
     void testChooseNextPositionNoValidMoves() {

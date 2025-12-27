@@ -27,7 +27,7 @@ class PlayingViewerTest {
         // Player
         Player player = new Player(new Position(10, 10));
         when(model.getPlayer()).thenReturn(player);
-        when(model.getLives()).thenReturn(new Lives(player.getPosition()));
+        when(model.getLives()).thenReturn(new Lives());
         when(model.getScore()).thenReturn(new Score());
 
         // Walls with valid positions

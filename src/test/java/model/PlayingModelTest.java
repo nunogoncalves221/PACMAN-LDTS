@@ -44,12 +44,12 @@ class PlayingModelTest {
     @Test
     void testResetLevelCallsLoader() {
         model.resetLevel();
-        verify(loaderMock, times(1)).loadDefaultMap(); // só a chamada do resetLevel
+        verify(loaderMock, times(1)).loadDefaultMap();
     }
 
     @Test
     void testGetAndSetLives() {
-        Lives newLives = new Lives(model.getPlayer().getPosition());
+        Lives newLives = new Lives(); // usa construtor sem argumentos
         model.setLives(newLives);
         assertEquals(newLives, model.getLives());
     }
