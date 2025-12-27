@@ -13,7 +13,6 @@ import model.entities.Ghost;
 import model.entities.Player;
 import model.entities.ghoststrat.*;
 import model.gameinfo.Lives;
-import model.entities.ghoststrat.*;
 import model.entities.playerstate.PoweredState;
 import audio.SoundManager;
 
@@ -38,8 +37,14 @@ public class PlayingController extends Controller {
         this.collisionController = new CollisionController(playingModel);
         this.playerMovementController = new PlayerMovementController(playingModel, collisionController);
         this.ghostMovementController = new GhostMovementController(playingModel, collisionController);
-        playingModel.setLives(new Lives(playingModel.getPlayer().getPosition()));
-        this.lifeController = new LifeController(playingModel.getLives());
+
+        Lives lives = new Lives();
+        playingModel.setLives(lives);
+        this.lifeController = new LifeController(
+                lives,
+                playingModel.getPlayer().getPosition()
+        );
+
         this.tunnelController = new TunnelController(playingModel);
 
         for (Ghost g : playingModel.getGhosts()) {
