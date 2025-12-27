@@ -9,8 +9,12 @@ import controller.logic.TunnelController;
 import controller.movement.PlayerMovementController;
 import controller.movement.GhostMovementController;
 import model.*;
-import model.ghoststrat.*;
-import model.playerstate.PoweredState;
+import model.entities.Ghost;
+import model.entities.Player;
+import model.entities.ghoststrat.*;
+import model.gameinfo.Lives;
+import model.entities.ghoststrat.*;
+import model.entities.playerstate.PoweredState;
 import audio.SoundManager;
 
 public class PlayingController extends Controller {
