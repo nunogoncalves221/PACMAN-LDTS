@@ -18,15 +18,13 @@ public class PlayingModel {
     private List<StaticEntity> walls;
     private List<Pellet> pellets;
     private List<PowerPellet> powerPellets;
-
-    private Lives lives; // novas vidas
+    private Lives lives;
     private final Score score;
     private final MapLoader loader;
 
     public PlayingModel() {
         this.loader = new MapLoader();
         loader.loadDefaultMap();
-
         this.player = loader.getPlayer();
         this.ghosts = loader.getGhosts();
         this.walls = loader.getWalls();
@@ -50,9 +48,7 @@ public class PlayingModel {
 
     public PlayingModel(MapLoader loader, boolean loadMap) {
         this.loader = loader;
-        if (loadMap) {
-            loader.loadDefaultMap();
-        }
+        if (loadMap) { loader.loadDefaultMap(); }
         this.player = loader.getPlayer();
         this.ghosts = loader.getGhosts();
         this.walls = loader.getWalls();
@@ -69,10 +65,8 @@ public class PlayingModel {
         this.pellets = loader.getPellets();
         this.powerPellets = loader.getPowerPellets();
         this.player.reset();
-        for (Ghost g : ghosts) {
-            g.reset();
-        }
-        // score does not reset
+        for (Ghost g : ghosts) { g.reset(); }
+        // score and lives do not reset
     }
 
     public Player getPlayer() {
@@ -99,7 +93,6 @@ public class PlayingModel {
         return score;
     }
 
-    // getter e setter para lives
     public Lives getLives() {
         return lives;
     }
