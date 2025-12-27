@@ -8,6 +8,7 @@ public class InputController {
     private int nextDx = 0;
     private int nextDy = 0;
 
+    // update the desired direction based on the key pressed
     public void handleInput(KeyStroke key) {
         if (key == null) return;
 
@@ -16,13 +17,11 @@ public class InputController {
             case ArrowDown -> { nextDx = 0; nextDy = 1; }
             case ArrowLeft -> { nextDx = -1; nextDy = 0; }
             case ArrowRight -> { nextDx = 1; nextDy = 0; }
-            default -> {}
+            default -> {} // ignore other keys
         }
     }
 
-    public int getNextDx() {
-        return nextDx;
-    }
+    public int getNextDx() { return nextDx; }
 
     public int getNextDy() {
         return nextDy;
