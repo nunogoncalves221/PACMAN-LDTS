@@ -1,8 +1,8 @@
 package controller;
 
 import model.PlayingModel;
-import model.Player;
-import model.Position;
+import model.entities.Player;
+import model.entities.Position;
 import controller.movement.PlayerMovementController;
 import controller.logic.CollisionController;
 import org.junit.jupiter.api.BeforeEach;

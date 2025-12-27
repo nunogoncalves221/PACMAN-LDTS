@@ -1,6 +1,12 @@
 // JUnit + jqwik
 package model;
 
+import model.entities.Ghost;
+import model.entities.Player;
+import model.entities.Position;
+import model.entities.playerstate.NormalState;
+import model.entities.playerstate.PlayerState;
+import model.entities.playerstate.PoweredState;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,13 +47,13 @@ class PlayerTest {
         player.reset();
 
         assertEquals(start, player.getPosition());
-        assertTrue(player.getState() instanceof model.playerstate.NormalState);
+        assertTrue(player.getState() instanceof NormalState);
     }
 
     @Test
     void testSetAndGetState() {
         Player player = new Player(new Position(0, 0));
-        model.playerstate.PlayerState mockState = mock(model.playerstate.PlayerState.class);
+        PlayerState mockState = mock(PlayerState.class);
 
         player.setState(mockState);
         assertEquals(mockState, player.getState());
@@ -56,7 +62,7 @@ class PlayerTest {
     @Test
     void testUpdatePoweredState() {
         Player player = new Player(new Position(0, 0));
-        model.playerstate.PoweredState powered = mock(model.playerstate.PoweredState.class);
+        PoweredState powered = mock(PoweredState.class);
         player.setState(powered);
 
         player.update();
@@ -67,7 +73,7 @@ class PlayerTest {
     void testCollideWithGhost() {
         Player player = new Player(new Position(0, 0));
         Ghost ghost = mock(Ghost.class);
-        model.playerstate.PlayerState state = mock(model.playerstate.PlayerState.class);
+        PlayerState state = mock(PlayerState.class);
         player.setState(state);
 
         player.collideWithGhost(ghost);

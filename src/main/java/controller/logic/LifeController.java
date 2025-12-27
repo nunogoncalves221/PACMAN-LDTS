@@ -1,7 +1,7 @@
 package controller.logic;
 
-import model.Lives;
-import model.Player;
+import model.gameinfo.Lives;
+import model.entities.Player;
 
 public class LifeController {
 

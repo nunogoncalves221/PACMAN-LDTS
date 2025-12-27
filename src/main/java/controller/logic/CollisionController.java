@@ -1,11 +1,11 @@
 package controller.logic;
 
 import model.PlayingModel;
-import model.Position;
+import model.entities.Position;
 import model.entities.StaticEntity;
-import model.Ghost;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.Ghost;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
 
 public class CollisionController {
 

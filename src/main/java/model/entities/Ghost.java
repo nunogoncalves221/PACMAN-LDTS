@@ -1,8 +1,7 @@
-package model;
+package model.entities;
 
 import com.googlecode.lanterna.TextColor;
-import model.entities.DynamicEntity;
-import model.ghoststrat.GhostMovementStrategy;
+import model.entities.ghoststrat.GhostMovementStrategy;
 
 public class Ghost extends DynamicEntity {
 

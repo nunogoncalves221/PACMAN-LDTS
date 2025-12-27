@@ -1,8 +1,13 @@
 package model;
 
+import model.entities.Ghost;
+import model.entities.Player;
 import model.entities.StaticEntity;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
+import model.gameinfo.Lives;
+import model.gameinfo.Score;
+import model.map.MapLoader;
 
 import java.util.List;
 

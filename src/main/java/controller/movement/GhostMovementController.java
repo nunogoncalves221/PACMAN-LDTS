@@ -1,8 +1,8 @@
 package controller.movement;
 
 import model.PlayingModel;
-import model.Ghost;
-import model.Position;
+import model.entities.Ghost;
+import model.entities.Position;
 import controller.logic.CollisionController;
 
 public class GhostMovementController {

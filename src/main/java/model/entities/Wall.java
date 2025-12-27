@@ -1,7 +1,6 @@
-package model;
+package model.entities;
 
 import com.googlecode.lanterna.TextColor;
-import model.entities.StaticEntity;
 
 public class Wall extends StaticEntity {
     public Wall(Position position) {

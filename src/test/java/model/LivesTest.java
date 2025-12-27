@@ -1,5 +1,8 @@
 package model;
 
+import model.entities.Player;
+import model.entities.Position;
+import model.gameinfo.Lives;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

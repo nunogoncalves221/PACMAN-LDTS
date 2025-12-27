@@ -3,8 +3,8 @@ package controller;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
-import model.Position;
-import model.Wall;
+import model.entities.Position;
+import model.entities.Wall;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

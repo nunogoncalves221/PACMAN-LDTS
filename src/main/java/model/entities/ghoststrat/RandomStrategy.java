@@ -1,7 +1,7 @@
-package model.ghoststrat;
+package model.entities.ghoststrat;
 
-import model.Ghost;
-import model.Position;
+import model.entities.Ghost;
+import model.entities.Position;
 import controller.logic.CollisionController;
 
 import java.util.ArrayList;

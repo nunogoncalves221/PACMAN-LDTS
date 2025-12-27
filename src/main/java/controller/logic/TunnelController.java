@@ -1,7 +1,7 @@
 package controller.logic;
 
-import model.Ghost;
-import model.Position;
+import model.entities.Ghost;
+import model.entities.Position;
 import model.PlayingModel;
 
 public class TunnelController {

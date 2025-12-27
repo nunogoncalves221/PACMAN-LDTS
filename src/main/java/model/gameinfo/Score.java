@@ -1,4 +1,4 @@
-package model;
+package model.gameinfo;
 
 public class Score {
     private int value = 0;

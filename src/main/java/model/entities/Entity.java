@@ -1,7 +1,6 @@
 package model.entities;
 
 import com.googlecode.lanterna.TextColor;
-import model.Position;
 
 public abstract class Entity {
     protected Position position;

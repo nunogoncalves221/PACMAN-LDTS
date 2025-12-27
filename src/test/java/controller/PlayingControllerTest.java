@@ -3,9 +3,9 @@ package controller;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import model.PlayingModel;
-import model.Player;
-import model.Position;
-import model.Score;
+import model.entities.Player;
+import model.entities.Position;
+import model.gameinfo.Score;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 

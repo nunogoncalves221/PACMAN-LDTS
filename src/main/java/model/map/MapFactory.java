@@ -1,9 +1,9 @@
-package model;
+package model.map;
 
 import com.googlecode.lanterna.TextColor;
-import model.entities.StaticEntity;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.*;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
 
 import java.io.BufferedReader;
 import java.io.IOException;

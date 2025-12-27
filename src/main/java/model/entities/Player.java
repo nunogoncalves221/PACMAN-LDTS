@@ -1,10 +1,9 @@
-package model;
+package model.entities;
 
 import com.googlecode.lanterna.TextColor;
-import model.entities.DynamicEntity;
-import model.playerstate.PlayerState;
-import model.playerstate.NormalState;
-import model.playerstate.PoweredState;
+import model.entities.playerstate.PlayerState;
+import model.entities.playerstate.NormalState;
+import model.entities.playerstate.PoweredState;
 
 public class Player extends DynamicEntity {
 

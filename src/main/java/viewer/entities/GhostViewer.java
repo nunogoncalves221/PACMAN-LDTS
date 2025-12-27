@@ -1,13 +1,13 @@
-package viewer.entity;
+package viewer.entities;
 
 import gui.GUI;
-import model.entities.StaticEntity;
+import model.entities.Ghost;
 import viewer.Viewer;
 
-public class WallViewer extends Viewer<StaticEntity> {
+public class GhostViewer extends Viewer<Ghost> {
 
-    public WallViewer(StaticEntity wall, GUI gui) {
-        super(wall, gui);
+    public GhostViewer(Ghost ghost, GUI gui) {
+        super(ghost, gui);
     }
 
     @Override

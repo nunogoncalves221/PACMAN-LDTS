@@ -1,7 +1,7 @@
-package model;
+package model.gameinfo;
 
-import model.Position;
-import model.Player;
+import model.entities.Player;
+import model.entities.Position;
 
 public class Lives {
     private int value = 3;

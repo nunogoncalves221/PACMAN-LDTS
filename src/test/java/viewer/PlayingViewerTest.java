@@ -2,14 +2,14 @@ package viewer;
 
 import gui.GUI;
 import model.PlayingModel;
-import model.Player;
-import model.Position;
-import model.Score;
-import model.Lives;
-import model.Ghost;
+import model.entities.Player;
+import model.entities.Position;
+import model.gameinfo.Score;
+import model.gameinfo.Lives;
+import model.entities.Ghost;
 import model.entities.StaticEntity;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 

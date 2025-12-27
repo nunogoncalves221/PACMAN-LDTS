@@ -1,8 +1,10 @@
-package model;
+package model.map;
 
+import model.entities.Ghost;
+import model.entities.Player;
 import model.entities.StaticEntity;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
 
 import java.util.List;
 

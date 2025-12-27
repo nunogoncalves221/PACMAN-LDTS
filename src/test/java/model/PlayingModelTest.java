@@ -1,7 +1,9 @@
 package model;
 
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
+import model.entities.Player;
+import model.entities.Position;
+import model.gameinfo.Lives;
+import model.map.MapLoader;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

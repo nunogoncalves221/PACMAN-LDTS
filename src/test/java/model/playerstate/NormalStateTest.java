@@ -1,8 +1,9 @@
 // JUnit + Mock + PiTest + jqwik
 package model.playerstate;
 
-import model.Player;
-import model.Ghost;
+import model.entities.Player;
+import model.entities.Ghost;
+import model.entities.playerstate.NormalState;
 import org.junit.jupiter.api.Test;
 import net.jqwik.api.*;
 

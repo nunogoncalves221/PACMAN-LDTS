@@ -1,8 +1,8 @@
 // JUnit + Mock + PiTest
 package controller.logic;
 
-import model.Lives;
-import model.Player;
+import model.gameinfo.Lives;
+import model.entities.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;

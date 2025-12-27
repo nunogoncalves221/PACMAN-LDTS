@@ -4,6 +4,7 @@ package states;
 import com.googlecode.lanterna.input.KeyStroke;
 import gui.GUI;
 import model.PlayingModel;
+import model.gameinfo.Score;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import viewer.PlayingViewer;
@@ -59,7 +60,7 @@ class PlayingStateTest {
     void testUpdateShouldExit() {
         KeyStroke key = mock(KeyStroke.class);
         when(controller.shouldExit()).thenReturn(true);
-        when(model.getScore()).thenReturn(mock(model.Score.class));
+        when(model.getScore()).thenReturn(mock(Score.class));
         when(model.getScore().getValue()).thenReturn(100);
 
         state.update(key);

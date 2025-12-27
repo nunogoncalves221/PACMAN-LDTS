@@ -3,10 +3,10 @@ package viewer;
 import gui.GUI;
 import model.PlayingModel;
 import model.entities.StaticEntity;
-import model.Ghost;
-import model.pellets.Pellet;
-import model.pellets.PowerPellet;
-import viewer.entity.*;
+import model.entities.Ghost;
+import model.entities.pellets.Pellet;
+import model.entities.pellets.PowerPellet;
+import viewer.entities.*;
 
 import java.util.ArrayList;
 import java.util.List;

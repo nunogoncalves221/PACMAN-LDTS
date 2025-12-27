@@ -1,7 +1,7 @@
-package model.pellets;
+package model.entities.pellets;
 
 import com.googlecode.lanterna.TextColor;
-import model.Position;
+import model.entities.Position;
 import model.entities.StaticEntity;
 
 public class PowerPellet extends StaticEntity{

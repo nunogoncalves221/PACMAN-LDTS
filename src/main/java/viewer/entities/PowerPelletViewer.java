@@ -1,13 +1,13 @@
-package viewer.entity;
+package viewer.entities;
 
 import gui.GUI;
-import model.Player;
+import model.entities.pellets.PowerPellet;
 import viewer.Viewer;
 
-public class PlayerViewer extends Viewer<Player> {
+public class PowerPelletViewer extends Viewer<PowerPellet> {
 
-    public PlayerViewer(Player player, GUI gui) {
-        super(player, gui);
+    public PowerPelletViewer(PowerPellet powerpellet, GUI gui) {
+        super(powerpellet, gui);
     }
 
     @Override

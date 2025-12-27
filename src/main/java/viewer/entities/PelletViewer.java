@@ -1,13 +1,13 @@
-package viewer.entity;
+package viewer.entities;
 
 import gui.GUI;
-import model.Ghost;
+import model.entities.pellets.Pellet;
 import viewer.Viewer;
 
-public class GhostViewer extends Viewer<Ghost> {
+public class PelletViewer extends Viewer<Pellet> {
 
-    public GhostViewer(Ghost ghost, GUI gui) {
-        super(ghost, gui);
+    public PelletViewer(Pellet pellet, GUI gui) {
+        super(pellet, gui);
     }
 
     @Override
@@ -15,4 +15,5 @@ public class GhostViewer extends Viewer<Ghost> {
         gui.setColor(model.getColor());
         gui.drawCharacter(model.getPosition().getX(), model.getPosition().getY(), model.getSymbol());
     }
+
 }

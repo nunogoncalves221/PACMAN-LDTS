@@ -1,9 +1,10 @@
 // JUnit + Mock + PiTest
 package model.ghoststrat;
 
-import model.Ghost;
-import model.Position;
+import model.entities.Ghost;
+import model.entities.Position;
 import controller.logic.CollisionController;
+import model.entities.ghoststrat.RandomStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
