@@ -7,7 +7,7 @@ public class Application {
 
     public static void main(String[] args) {
         try {
-            GUI gui = new LanternaGUI(40, 40);
+            GUI gui = new LanternaGUI(23, 23);
 
             StateManager manager = new StateManager(new MenuState(gui));
 
