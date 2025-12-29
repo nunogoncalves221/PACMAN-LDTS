@@ -1,4 +1,3 @@
-// JUnit + Mock
 package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;

@@ -17,11 +17,13 @@ public class PlayerCollisionTest {
 
         Position playerPos = playingModel.getPlayer().getPosition();
 
+        //place wall avobe player
         Position wallPos = playerPos.move(0, -1);
         playingModel.getStaticEntities().add(new Wall(wallPos));
 
         PlayingController controller = new PlayingController(playingModel);
 
+        // simulate upKey
         controller.update(new KeyStroke(KeyType.ArrowUp));
 
         assertEquals(playerPos, playingModel.getPlayer().getPosition());

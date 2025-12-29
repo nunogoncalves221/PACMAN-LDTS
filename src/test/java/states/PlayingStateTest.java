@@ -1,4 +1,3 @@
-// JUnit + Mock + PiTest
 package states;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -32,22 +31,26 @@ class PlayingStateTest {
     }
 
     @Test
-    void testDrawDelegatesToViewer() {
+    void drawDelegatesToViewer() {
+        // Ensure draw calls GUI clear and viewer draw
         state.draw(gui);
         verify(gui).clear();
         verify(viewer).draw();
     }
 
     @Test
-    void testDrawFrame() {
+    void drawFrameDelegatesToViewer() {
+        // drawFrame should behave the same as draw
         state.drawFrame();
         verify(gui).clear();
         verify(viewer).draw();
     }
 
     @Test
-    void testUpdatePauseRequested() {
+    void updateTransitionsToPauseWhenPauseRequested() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate pause requested by controller
         when(controller.isPauseRequested()).thenReturn(true);
 
         state.update(key);
@@ -57,8 +60,10 @@ class PlayingStateTest {
     }
 
     @Test
-    void testUpdateShouldExit() {
+    void updateTransitionsToGameOverWhenExitRequested() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate exit requested by controller
         when(controller.shouldExit()).thenReturn(true);
         when(model.getScore()).thenReturn(mock(Score.class));
         when(model.getScore().getValue()).thenReturn(100);
@@ -69,8 +74,10 @@ class PlayingStateTest {
     }
 
     @Test
-    void testUpdateNoTransition() {
+    void updateKeepsSameStateWhenNoTransition() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // No pause or exit requested
         when(controller.isPauseRequested()).thenReturn(false);
         when(controller.shouldExit()).thenReturn(false);
 

@@ -1,4 +1,3 @@
-// JUnit + Mock + PiTest
 package states;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -31,15 +30,18 @@ class GameOverStateTest {
     }
 
     @Test
-    void testDrawDelegatesToViewer() {
+    void drawDelegatesToViewer() {
+        // Ensure draw calls GUI clear and viewer draw
         state.draw(gui);
         verify(gui).clear();
         verify(viewer).draw();
     }
 
     @Test
-    void testUpdateRetrySelected() {
+    void updateTransitionsToPlayingStateWhenRetrySelected() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate controller update returning true (selection made)
         when(controller.update(key)).thenReturn(true);
         when(model.getSelectedOption()).thenReturn("Retry");
 
@@ -49,8 +51,10 @@ class GameOverStateTest {
     }
 
     @Test
-    void testUpdateMenuSelected() {
+    void updateTransitionsToMenuStateWhenMenuSelected() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate controller update returning true (selection made)
         when(controller.update(key)).thenReturn(true);
         when(model.getSelectedOption()).thenReturn("Menu");
 
@@ -60,8 +64,10 @@ class GameOverStateTest {
     }
 
     @Test
-    void testUpdateNoSelection() {
+    void updateKeepsSameStateWhenNoSelection() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // No selection made
         when(controller.update(key)).thenReturn(false);
 
         state.update(key);

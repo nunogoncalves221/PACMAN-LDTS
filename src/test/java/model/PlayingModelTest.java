@@ -22,16 +22,21 @@ class PlayingModelTest {
     void setUp() {
         loaderMock = mock(MapLoader.class);
         playerMock = new Player(new Position(0, 0));
+
+        // Mock map loader to provide empty lists and a player
         when(loaderMock.getPlayer()).thenReturn(playerMock);
         when(loaderMock.getGhosts()).thenReturn(List.of());
         when(loaderMock.getWalls()).thenReturn(List.of());
         when(loaderMock.getPellets()).thenReturn(List.of());
         when(loaderMock.getPowerPellets()).thenReturn(List.of());
-        model = new PlayingModel(loaderMock, false); // evita loadDefaultMap no construtor
+
+        // Avoid loading default map in constructor
+        model = new PlayingModel(loaderMock, false);
     }
 
     @Test
-    void testConstructorInitialization() {
+    void constructorInitializesAllFields() {
+        // Check that all main fields are initialized
         assertNotNull(model.getPlayer());
         assertNotNull(model.getGhosts());
         assertNotNull(model.getPellets());
@@ -42,14 +47,16 @@ class PlayingModelTest {
     }
 
     @Test
-    void testResetLevelCallsLoader() {
+    void resetLevelDelegatesToLoader() {
+        // resetLevel should call loadDefaultMap on the loader
         model.resetLevel();
         verify(loaderMock, times(1)).loadDefaultMap();
     }
 
     @Test
-    void testGetAndSetLives() {
-        Lives newLives = new Lives(); // usa construtor sem argumentos
+    void canSetAndGetLives() {
+        // Test setter and getter for Lives
+        Lives newLives = new Lives();
         model.setLives(newLives);
         assertEquals(newLives, model.getLives());
     }

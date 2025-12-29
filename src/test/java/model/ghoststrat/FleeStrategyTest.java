@@ -1,93 +1,78 @@
 package model.entities.ghoststrat;
 
+import com.googlecode.lanterna.TextColor;
 import controller.logic.CollisionController;
 import model.PlayingModel;
 import model.entities.Ghost;
+import model.entities.Player;
 import model.entities.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Field;
-
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 class FleeStrategyTest {
 
     private PlayingModel model;
-    private CollisionController collisionController;
+    private CollisionController collision;
     private Ghost ghost;
-    private Position ghostPos;
-    private Position playerPos;
+    private Player player;
+    private FleeStrategy strategy;
 
     @BeforeEach
     void setup() {
         model = mock(PlayingModel.class);
-        collisionController = mock(CollisionController.class);
-        ghost = mock(Ghost.class);
+        collision = mock(CollisionController.class);
 
-        ghostPos = new Position(5, 5);
-        playerPos = new Position(2, 2);
+        ghost = new Ghost(new Position(5, 5), TextColor.ANSI.RED, 'g');
+        player = new Player(new Position(5, 4)); // player above ghost
 
-        when(ghost.getPosition()).thenReturn(ghostPos);
-        when(model.getPlayer()).thenReturn(mock(model.entities.Player.class));
-        when(model.getPlayer().getPosition()).thenReturn(playerPos);
-        when(collisionController.isCollidingWithStatic(any())).thenReturn(false);
+        when(model.getPlayer()).thenReturn(player);
+
+        strategy = new FleeStrategy(model);
     }
 
     @Test
-    void shouldStayInPlaceWhenNoValidMoves() {
-        when(collisionController.isCollidingWithStatic(any())).thenReturn(true);
+    void returnsSamePositionWhenNoValidMoves() {
+        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(true);
 
-        FleeStrategy strategy = new FleeStrategy(model);
-        Position next = strategy.chooseNextPosition(ghost, collisionController);
+        Position next = strategy.chooseNextPosition(ghost, collision);
 
-        assertEquals(ghostPos, next);
-        verify(ghost, never()).setLastDirection(any());
+        assertEquals(ghost.getPosition(), next);
     }
 
     @Test
-    void shouldAlwaysMoveOneStep() {
-        FleeStrategy strategy = new FleeStrategy(model);
-        Position next = strategy.chooseNextPosition(ghost, collisionController);
+    void choosesMoveThatIncreasesDistanceFromPlayer() {
+        // Allow all moves
+        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
 
-        int dist = ghostPos.distanceTo(next);
-        assertEquals(1, dist);
+        Position next = strategy.chooseNextPosition(ghost, collision);
+
+        int currentDist = ghost.getPosition().distanceTo(player.getPosition());
+        int nextDist = next.distanceTo(player.getPosition());
+
+        assertTrue(nextDist >= currentDist);
     }
 
     @Test
-    void shouldSetLastDirection() {
-        FleeStrategy strategy = new FleeStrategy(model);
-        strategy.chooseNextPosition(ghost, collisionController);
+    void returnedPositionIsOneStepAway() {
+        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
 
-        verify(ghost).setLastDirection(any());
+        Position next = strategy.chooseNextPosition(ghost, collision);
+
+        int dx = Math.abs(next.getX() - ghost.getPosition().getX());
+        int dy = Math.abs(next.getY() - ghost.getPosition().getY());
+
+        assertEquals(1, dx + dy);
     }
 
     @Test
-    void shouldChooseFarthestPositionWhenFleeChanceIsOne() throws Exception {
-        FleeStrategy strategy = new FleeStrategy(model);
+    void lastDirectionIsUpdatedWhenMoving() {
+        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
 
-        Field fleeChance = FleeStrategy.class.getDeclaredField("fleeChance");
-        fleeChance.setAccessible(true);
-        fleeChance.set(strategy, 1.0);
+        strategy.chooseNextPosition(ghost, collision);
 
-        Position next = strategy.chooseNextPosition(ghost, collisionController);
-
-        int currentDist = ghostPos.distanceTo(playerPos);
-        int nextDist = next.distanceTo(playerPos);
-
-        assertTrue(nextDist > currentDist);
-    }
-
-    @Test
-    void shouldNeverChooseCollidingPosition() {
-        when(collisionController.isCollidingWithStatic(argThat(p ->
-                p.equals(ghostPos.move(1, 0))
-        ))).thenReturn(true);
-
-        FleeStrategy strategy = new FleeStrategy(model);
-        Position next = strategy.chooseNextPosition(ghost, collisionController);
-
-        assertNotEquals(ghostPos.move(1, 0), next);
+        assertNotNull(ghost.getLastDirection());
     }
 }

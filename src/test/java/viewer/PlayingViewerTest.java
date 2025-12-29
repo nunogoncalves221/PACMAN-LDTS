@@ -24,7 +24,7 @@ class PlayingViewerTest {
     private PlayingModel createFullModel() {
         PlayingModel model = Mockito.mock(PlayingModel.class);
 
-        // Player
+        // Player with lives and score
         Player player = new Player(new Position(10, 10));
         when(model.getPlayer()).thenReturn(player);
         when(model.getLives()).thenReturn(new Lives());
@@ -37,19 +37,19 @@ class PlayingViewerTest {
         when(wall2.getPosition()).thenReturn(new Position(2, 0));
         when(model.getStaticEntities()).thenReturn(List.of(wall1, wall2));
 
-        // Pellets with valid positions
+        // Pellets
         Pellet pellet = Mockito.mock(Pellet.class);
         when(pellet.getValue()).thenReturn(10);
         when(pellet.getPosition()).thenReturn(new Position(1, 2));
         when(model.getPellets()).thenReturn(new ArrayList<>(List.of(pellet)));
 
-        // Power Pellets with valid positions
+        // Power Pellets
         PowerPellet powerPellet = Mockito.mock(PowerPellet.class);
         when(powerPellet.getValue()).thenReturn(50);
         when(powerPellet.getPosition()).thenReturn(new Position(2, 2));
         when(model.getPowerPellets()).thenReturn(new ArrayList<>(List.of(powerPellet)));
 
-        // Ghosts with valid positions
+        // Ghosts
         Ghost ghost1 = Mockito.mock(Ghost.class);
         when(ghost1.isAlive()).thenReturn(true);
         when(ghost1.getPosition()).thenReturn(new Position(5, 5));
@@ -69,8 +69,11 @@ class PlayingViewerTest {
         GUI gui = Mockito.mock(GUI.class);
 
         PlayingViewer viewer = new PlayingViewer(model, gui);
+
+        // First draw should succeed without exceptions
         viewer.draw();
 
+        // Verify at least one text draw call occurred
         verify(gui, atLeast(1)).drawText(anyInt(), anyInt(), anyString());
     }
 
@@ -81,6 +84,7 @@ class PlayingViewerTest {
 
         PlayingViewer viewer = new PlayingViewer(model, gui);
 
+        // Draw multiple times to simulate game loop
         for (int i = 0; i < 5; i++) {
             viewer.draw();
         }
@@ -96,7 +100,10 @@ class PlayingViewerTest {
         PlayingViewer viewer = new PlayingViewer(model, gui);
 
         viewer.draw(); // first draw
-        model.getPellets().clear(); // simulate pellet consumed
+
+        // Simulate pellet being consumed
+        model.getPellets().clear();
+
         viewer.draw(); // second draw
 
         verify(gui, atLeast(2)).drawText(anyInt(), anyInt(), anyString());

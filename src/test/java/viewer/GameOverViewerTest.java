@@ -1,4 +1,3 @@
-// JUnit + Mock + jqwik + PiTest
 package viewer;
 
 import gui.GUI;

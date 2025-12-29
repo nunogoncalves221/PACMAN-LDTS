@@ -1,5 +1,3 @@
-// JUnit, Pitest
-
 package model;
 
 import org.junit.jupiter.api.Test;

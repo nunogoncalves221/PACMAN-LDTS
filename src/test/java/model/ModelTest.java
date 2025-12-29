@@ -1,4 +1,3 @@
-// JUnit + PiTest + jqwik
 package model;
 
 import org.junit.jupiter.api.Test;
@@ -43,7 +42,8 @@ class ModelTest {
         int size = model.getOptions().size();
         int initial = model.getCurrent();
 
-        // Limitar steps para evitar overflow
+
+        // limit steps to avoid overflow
         int stepsLimited = Math.floorMod(steps, 100);
 
         for (int i = 0; i < Math.abs(stepsLimited); i++) {

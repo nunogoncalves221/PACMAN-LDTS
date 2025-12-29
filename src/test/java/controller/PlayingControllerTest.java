@@ -58,6 +58,7 @@ class PlayingControllerTest {
         PlayingModel model = minimalModel();
         PlayingController controller = new PlayingController(model);
 
+        // defensive check: controller should handle null input safely
         assertDoesNotThrow(() -> controller.update(null));
     }
 }

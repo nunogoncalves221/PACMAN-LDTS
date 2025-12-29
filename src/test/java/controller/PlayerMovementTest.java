@@ -20,18 +20,15 @@ class PlayerMovementTest {
 
     @BeforeEach
     void setUp() {
-        // Player real
         Player player = new Player(new Position(0, 0));
 
-        // Mock do PlayingModel
         model = Mockito.mock(PlayingModel.class);
         when(model.getPlayer()).thenReturn(player);
 
-        // Mock CollisionController permite sempre mover
+        // allow movement by default
         collision = Mockito.mock(CollisionController.class);
         when(collision.canMoveTo(any())).thenReturn(true);
 
-        // PlayerMovementController com mocks
         pmc = new PlayerMovementController(model, collision);
     }
 
@@ -73,7 +70,7 @@ class PlayerMovementTest {
 
     @Test
     void directionNotUpdatedIfBlocked() {
-        // CollisionController bloqueia movimento
+        // movement blocked by colision controller
         when(collision.canMoveTo(any())).thenReturn(false);
         Player player = model.getPlayer();
         pmc.updateDirection(1, 0); // tenta mover

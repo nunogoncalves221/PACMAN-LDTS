@@ -1,4 +1,3 @@
-// JUnit + PiTest + Mock
 package controller.logic;
 
 import org.junit.jupiter.api.Test;
@@ -14,7 +13,7 @@ class TimeControllerTest {
         tc.startPause(50); // 50ms
         assertTrue(tc.isPaused());
 
-        Thread.sleep(60); // espera mais que duration
+        Thread.sleep(60); // waits more than duration
         assertFalse(tc.isPaused());
     }
 

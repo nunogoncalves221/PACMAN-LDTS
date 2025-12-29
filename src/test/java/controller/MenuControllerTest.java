@@ -1,4 +1,3 @@
-// JUnit + Mock
 package controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -23,7 +22,7 @@ class MenuControllerTest {
 
     @Test
     void testUpdateWithNullKey() {
-        assertFalse(controller.update(null)); // deve retornar false
+        assertFalse(controller.update(null));
     }
 
     @Test
@@ -55,7 +54,7 @@ class MenuControllerTest {
     @Test
     void testUpdateDefaultKey() {
         KeyStroke key = mock(KeyStroke.class);
-        when(key.getKeyType()).thenReturn(KeyType.Escape); // qualquer outro key
+        when(key.getKeyType()).thenReturn(KeyType.Escape); // any other key
 
         assertFalse(controller.update(key));
         verifyNoMoreInteractions(model);

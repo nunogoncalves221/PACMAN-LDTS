@@ -1,4 +1,3 @@
-// JUnit + PiTest
 package states;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -34,16 +33,19 @@ class StateManagerTest {
             @Override
             public GameState nextState() { return this; }
         };
+
         manager = new StateManager(initial);
     }
 
     @Test
-    void testGetCurrent() {
+    void getCurrentReturnsInitialState() {
+        // Current state should be the one passed to constructor
         assertEquals(initial, manager.getCurrent());
     }
 
     @Test
-    void testSetCurrent() {
+    void setCurrentUpdatesCurrentState() {
+        // setCurrent should update the current state
         manager.setCurrent(next);
         assertEquals(next, manager.getCurrent());
     }

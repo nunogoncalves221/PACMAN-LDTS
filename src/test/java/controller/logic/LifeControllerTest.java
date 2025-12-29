@@ -15,7 +15,7 @@ class LifeControllerTest {
 
     @BeforeEach
     void setUp() {
-        lives = new Lives(); // construtor sem argumentos
+        lives = new Lives();
         initial = new Position(0, 0);
         controller = new LifeController(lives, initial);
     }
@@ -34,12 +34,13 @@ class LifeControllerTest {
 
     @Test
     void testLoseReturnsFalseAtZero() {
-        // Perde todas as vidas
         lives.lose(); // 2
         lives.lose(); // 1
         lives.lose(); // 0
 
-        boolean stillAlive = lives.lose(); // tenta perder de novo
+        // try to lose all lives again
+
+        boolean stillAlive = lives.lose();
         assertEquals(0, lives.get(), "Lives should remain at 0");
         assertFalse(stillAlive, "Should be dead when lives reach 0");
     }

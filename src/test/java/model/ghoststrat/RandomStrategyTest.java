@@ -1,4 +1,3 @@
-// JUnit + Mock + PiTest
 package model.ghoststrat;
 
 import com.googlecode.lanterna.TextColor;
@@ -21,15 +20,16 @@ class RandomStrategyTest {
     @BeforeEach
     void setup() {
         strategy = new RandomStrategy();
-        ghost = new Ghost(new Position(5,5), TextColor.ANSI.RED, 'r');
+        ghost = new Ghost(new Position(5, 5), TextColor.ANSI.RED, 'r');
         collisionController = mock(CollisionController.class);
     }
-
 
     @Test
     void testChooseNextPositionNoValidMoves() {
         when(collisionController.isCollidingWithStatic(any(Position.class))).thenReturn(true);
+
         Position next = strategy.chooseNextPosition(ghost, collisionController);
+
         assertEquals(ghost.getPosition(), next);
     }
 
@@ -38,12 +38,15 @@ class RandomStrategyTest {
         when(collisionController.isCollidingWithStatic(any(Position.class)))
                 .thenAnswer(invocation -> {
                     Position pos = invocation.getArgument(0);
-                    // bloqueia a esquerda e cima, permite direita e baixo
+                    // Block left and up, allow right and down
                     return (pos.getX() < 5 || pos.getY() < 5);
                 });
+
         Position next = strategy.chooseNextPosition(ghost, collisionController);
+
         int dx = next.getX() - ghost.getPosition().getX();
         int dy = next.getY() - ghost.getPosition().getY();
+
         boolean validMove = (dx == 1 && dy == 0) || (dx == 0 && dy == 1);
         assertTrue(validMove);
     }

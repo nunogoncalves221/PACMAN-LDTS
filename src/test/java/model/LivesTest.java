@@ -14,9 +14,9 @@ class LivesTest {
 
     @BeforeEach
     void setUp() {
-        // Inicializações
+
         initial = new Position(0, 0);
-        lives = new Lives(); // construtor sem argumentos
+        lives = new Lives();
     }
 
     @Test
@@ -34,7 +34,7 @@ class LivesTest {
 
     @Test
     void loseReturnsFalseWhenNoLivesLeft() {
-        // Perde todas as vidas
+
         lives.lose(); // 2
         lives.lose(); // 1
         lives.lose(); // 0

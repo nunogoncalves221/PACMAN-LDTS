@@ -1,4 +1,3 @@
-// JUnit + jqwik
 package model;
 
 import model.entities.Ghost;
@@ -9,13 +8,14 @@ import model.entities.playerstate.PlayerState;
 import model.entities.playerstate.PoweredState;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class PlayerTest {
 
     @Test
-    void playerStartsAtInitialPosition() {
+    void startsAtInitialPosition() {
         Position p = new Position(1, 1);
         Player player = new Player(p);
 
@@ -23,7 +23,7 @@ class PlayerTest {
     }
 
     @Test
-    void playerMovesCorrectly() {
+    void movesCorrectly() {
         Player player = new Player(new Position(2, 2));
         player.move(1, 0);
 
@@ -31,7 +31,7 @@ class PlayerTest {
     }
 
     @Property
-    boolean testPlayerMovement(@ForAll int dx, @ForAll int dy) {
+    boolean movementIsConsistent(@ForAll int dx, @ForAll int dy) {
         Player player = new Player(new Position(0, 0));
         Position initial = player.getPosition();
         player.move(dx, dy);
@@ -40,7 +40,7 @@ class PlayerTest {
     }
 
     @Test
-    void testReset() {
+    void resetRestoresInitialPositionAndState() {
         Position start = new Position(5, 5);
         Player player = new Player(start);
         player.move(2, 3);
@@ -51,7 +51,7 @@ class PlayerTest {
     }
 
     @Test
-    void testSetAndGetState() {
+    void canSetAndGetState() {
         Player player = new Player(new Position(0, 0));
         PlayerState mockState = mock(PlayerState.class);
 
@@ -60,7 +60,7 @@ class PlayerTest {
     }
 
     @Test
-    void testUpdatePoweredState() {
+    void poweredStateUpdateIsDelegated() {
         Player player = new Player(new Position(0, 0));
         PoweredState powered = mock(PoweredState.class);
         player.setState(powered);
@@ -70,7 +70,7 @@ class PlayerTest {
     }
 
     @Test
-    void testCollideWithGhost() {
+    void collideWithGhostDelegatesToState() {
         Player player = new Player(new Position(0, 0));
         Ghost ghost = mock(Ghost.class);
         PlayerState state = mock(PlayerState.class);

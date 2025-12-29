@@ -1,4 +1,3 @@
-// JUnit + Mock + PiTest
 package states;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -33,14 +32,16 @@ class PauseStateTest {
     }
 
     @Test
-    void testDrawDelegatesToViewer() {
+    void drawDelegatesToViewer() {
         state.draw(gui);
         verify(viewer).draw();
     }
 
     @Test
-    void testUpdateResumeSelected() {
+    void updateTransitionsToPlayingStateWhenResumeSelected() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate controller update returning true (selection made)
         when(controller.update(key)).thenReturn(true);
         when(model.getSelectedOption()).thenReturn("Resume");
 
@@ -50,8 +51,10 @@ class PauseStateTest {
     }
 
     @Test
-    void testUpdateMenuSelected() {
+    void updateTransitionsToMenuStateWhenMenuSelected() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // Simulate controller update returning true (selection made)
         when(controller.update(key)).thenReturn(true);
         when(model.getSelectedOption()).thenReturn("Menu");
 
@@ -61,8 +64,10 @@ class PauseStateTest {
     }
 
     @Test
-    void testUpdateNoSelection() {
+    void updateKeepsSameStateWhenNoSelection() {
         KeyStroke key = mock(KeyStroke.class);
+
+        // No selection made
         when(controller.update(key)).thenReturn(false);
 
         state.update(key);
