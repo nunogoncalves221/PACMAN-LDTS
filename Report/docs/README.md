@@ -36,15 +36,15 @@ Below are early mockups representing the initial layout of the terminal interfac
 These mockups were used to plan the placement of the player, ghosts, and walls before implementing the rendering logic.
 
 <p align="center" justify="center">
-  <img src="docs/mockups/mockup_entities.jpeg" width="60%"/>
+  <img src="mockups/mockup_entities.jpeg" width="60%"/>
 </p>
 
 <p align="center" justify="center">
-  <img src="docs/mockups/mockup_interactions.jpeg" width="60%"/>
+  <img src="mockups/mockup_interactions.jpeg" width="60%"/>
 </p>
 
 <p align="center" justify="center">
-  <img src="docs/mockups/mockup_menu.jpeg" width="60%"/>
+  <img src="mockups/mockup_menu.jpeg" width="60%"/>
 </p>
 
 
@@ -161,33 +161,33 @@ between strategies depending on the game state or its own internal rules.
 
 ### 3.1 States UML
 <p align="center" justify="center">
-  <img src="docs/uml/states_uml.png" width="60%"/>
+  <img src="uml/states_uml.png" width="60%"/>
 </p>
 
 ---
 
 ### 3.2 Model UML
 <p align="center" justify="center">
-  <img src="docs/uml/model_uml.png" width="60%"/>
+  <img src="uml/model_uml.png" width="60%"/>
 </p>
 
 ---
 
 ### 3.3 Viewer UML
 <p align="center" justify="center">
-  <img src="docs/uml/viewer_uml.png" width="60%"/>
+  <img src="uml/viewer_uml.png" width="60%"/>
 </p>
 
 ---
 
 ### 3.4 Controller UML
 <p align="center" justify="center">
-  <img src="docs/uml/controller_uml.png" width="30%"/>
+  <img src="uml/controller_uml.png" width="30%"/>
 </p>
 
 ---
 
 ### 3.5 GUI UML
 <p align="center" justify="center">
-  <img src="docs/uml/controller_uml.png" width="30%"/>
+  <img src="uml/controller_uml.png" width="30%"/>
 </p>
