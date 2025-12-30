@@ -1,8 +1,8 @@
-# Pacman
+# Pac-Man
 
 ## Description
-This is a **Pacman-inspired game** implemented in Java using the **Lanterna** library.  
-The player controls **Pacman (`O`)** through a grid of walls and tries to avoid **ghosts (`G`)** while navigating the maze.  
+This is a **Pac-Man-inspired game** implemented in Java using the **Lanterna** library.  
+The player controls **Pac-Man (`O`)** through a grid of walls and tries to avoid **ghosts (`G`)** while navigating the maze.  
 This project is being developed for L.EIC014 - LDTS by:
 - João Amaro up202403344
 - José Costa up202403346

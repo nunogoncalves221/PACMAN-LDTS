@@ -1,4 +1,4 @@
-# LDTS_T15_G07 - OVERKILL
+# LDTS_T15_G07 - PAC-MAN
 
 ## Game Description
 
