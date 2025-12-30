@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="model.entities.ghoststrat.ForwardBiasStrategyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-12-30T18:05:38" hostname="nuno" time="0.002">
-  <properties/>
-  <testcase name="lastDirectionIsSetAfterMove()" classname="model.entities.ghoststrat.ForwardBiasStrategyTest" time="0.0"/>
-  <testcase name="noValidMovesReturnsSamePosition()" classname="model.entities.ghoststrat.ForwardBiasStrategyTest" time="0.0"/>
-  <testcase name="returnedPositionIsOneStepAway()" classname="model.entities.ghoststrat.ForwardBiasStrategyTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
