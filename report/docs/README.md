@@ -202,37 +202,23 @@ These constants are few, stable, and tightly coupled to the intended game mechan
 
 ## 3. UML Diagrams
 
-### 3.1 States UML
+### 3.1 Main Architecture and Game State Flow
 <p align="center" justify="center">
-  <img src="uml/states_uml.png" width="60%"/>
+  <img src="uml/main_architecture.png" width="60%"/>
 </p>
 
 ---
 
-### 3.2 Model UML
+### 3.2 Entity Hierarchy
 <p align="center" justify="center">
-  <img src="uml/model_uml.png" width="60%"/>
+  <img src="uml/entity_hierarchy.png" width="60%"/>
 </p>
 
 ---
 
-### 3.3 Viewer UML
+### 3.3 Core Architectural Abstractions
 <p align="center" justify="center">
-  <img src="uml/viewer_uml.png" width="60%"/>
-</p>
-
----
-
-### 3.4 Controller UML
-<p align="center" justify="center">
-  <img src="uml/controller_uml.png" width="30%"/>
-</p>
-
----
-
-### 3.5 GUI UML
-<p align="center" justify="center">
-  <img src="uml/controller_uml.png" width="30%"/>
+  <img src="uml/abstractions.png" width="60%"/>
 </p>
 
 ---
