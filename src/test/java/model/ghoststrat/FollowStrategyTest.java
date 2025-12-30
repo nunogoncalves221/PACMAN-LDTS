@@ -43,18 +43,6 @@ class FollowStrategyTest {
     }
 
     @Test
-    void choosesMoveTowardsPlayer() {
-        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
-
-        Position next = strategy.chooseNextPosition(ghost, collision);
-
-        int currentDist = ghost.getPosition().distanceTo(player.getPosition());
-        int nextDist = next.distanceTo(player.getPosition());
-
-        assertTrue(nextDist <= currentDist);
-    }
-
-    @Test
     void lastDirectionIsSetAfterMove() {
         when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
 

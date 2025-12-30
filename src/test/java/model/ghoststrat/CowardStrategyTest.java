@@ -66,15 +66,23 @@ class CowardStrategyTest {
 
     @Test
     void choosesMoveTowardWhenPlayerFar() {
-        // Move player far away to test “approach” logic
         player.setPosition(new Position(20, 20));
         when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
 
-        Position next = strategy.chooseNextPosition(ghost, collision);
-
         int currentDist = ghost.getPosition().distanceTo(player.getPosition());
-        int nextDist = next.distanceTo(player.getPosition());
-        assertTrue(nextDist <= currentDist);
+        boolean movedCloser = false;
+
+        for (int i = 0; i < 50; i++) {
+            Position next = strategy.chooseNextPosition(ghost, collision);
+            int nextDist = next.distanceTo(player.getPosition());
+
+            if (nextDist < currentDist) {
+                movedCloser = true;
+                break;
+            }
+        }
+
+        assertTrue(movedCloser);
     }
 
     @Test

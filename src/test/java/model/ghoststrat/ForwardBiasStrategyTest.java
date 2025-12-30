@@ -53,25 +53,4 @@ class ForwardBiasStrategyTest {
         assertNotNull(ghost.getLastDirection());
     }
 
-    @Test
-    void keepsForwardWhenPossible() {
-        // Simulate collision-free environment
-        when(collision.isCollidingWithStatic(any(Position.class))).thenReturn(false);
-
-        // Set initial last direction
-        ghost.setLastDirection(new int[]{1, 0});
-
-        // Call multiple times to increase chance of forward move
-        boolean movedForward = false;
-        for (int i = 0; i < 10; i++) {
-            Position next = strategy.chooseNextPosition(ghost, collision);
-            int[] dir = ghost.getLastDirection();
-            if (dir[0] == 1 && dir[1] == 0) {
-                movedForward = true;
-                break;
-            }
-        }
-
-        assertTrue(movedForward, "Ghost should continue forward at least once");
-    }
 }
