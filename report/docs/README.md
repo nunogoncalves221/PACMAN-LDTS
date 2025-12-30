@@ -173,7 +173,7 @@ We have fixed all the errors reported by error-prone. No other major code smells
 </p>
 
 ### Link to mutation testing report
-[Mutation tests](../build/reports/pitest/index.html)
+[Mutation tests](../pitest/index.html)
 
 ## Self-evaluation
 
