@@ -1,4 +1,4 @@
-# Pac-Man
+# PACMAN
 
 ## Description
 This is a **Pac-Man-inspired game** implemented in Java using the **Lanterna** library.  
