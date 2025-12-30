@@ -241,10 +241,6 @@ These mockups were used to plan the placement of the player, ghosts, and walls b
 
 ---
 
-## Known-code smells
-
-We have fixed all the errors reported by error-prone. No other major code smells identified.
-
 ## Testing
 
 ### Screenshot of coverage report
