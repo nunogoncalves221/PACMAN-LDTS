@@ -103,8 +103,6 @@ as chasing the player, moving randomly, or following a patrol route.
 
 ## 3. UML Diagrams
 
-#### Important to mention that these may not represent the final product
-
 ### 3.1 States UML
 <p align="center" justify="center">
   <img src="uml/states_uml.png" width="60%"/>
@@ -174,6 +172,14 @@ We have fixed all the errors reported by error-prone. No other major code smells
 
 ### Link to mutation testing report
 [Mutation tests](../pitest/index.html)
+
+### Screenshot of mutation testing report
+<p align="center" justify="center">
+  <img src="images/screenshots/testingreport.png"/>
+</p>
+<p align="center">
+  <b><i>Mutation testing report screenshot</i></b>
+</p>
 
 ## Self-evaluation
 
