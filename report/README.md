@@ -1,4 +1,4 @@
-# LDTS_T15_G07 - PAC-MAN
+# LDTS_T15_G07 - PACMAN
 
 ## Game Description
 
