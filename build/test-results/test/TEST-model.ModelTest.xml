@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="model.ModelTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-12-30T18:05:34" hostname="nuno" time="4.021">
+  <properties/>
+  <testcase name="propertyNextPreviousConsistency" classname="model.ModelTest" time="0.239"/>
+  <testcase name="testNextPreviousSelectedOption()" classname="model.ModelTest" time="0.001"/>
+  <system-out><![CDATA[timestamp = 2025-12-30T18:05:34.927238196, ModelTest:propertyNextPreviousConsistency = 
+                              |-----------------------jqwik-----------------------
+tries = 201                   | # of calls to property
+checks = 201                  | # of not rejected calls
+generation = EXHAUSTIVE       | parameters are exhaustively generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 7110554431408072372    | random seed to reproduce generated values
+
+
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

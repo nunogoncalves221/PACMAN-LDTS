@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="model.playerstate.NormalStateTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-12-30T18:05:35" hostname="nuno" time="3.804">
+  <properties/>
+  <testcase name="propertyHandleCollisionDoesNotFail" classname="model.playerstate.NormalStateTest" time="1.576"/>
+  <testcase name="testHandleGhostCollisionDoesNotThrow()" classname="model.playerstate.NormalStateTest" time="0.002"/>
+  <system-out><![CDATA[timestamp = 2025-12-30T18:05:36.692332228, NormalStateTest:propertyHandleCollisionDoesNotFail = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 9          | # of all combined edge cases
+edge-cases#tried = 9          | # of edge cases tried in current run
+seed = 2881188722836558775    | random seed to reproduce generated values
+
+
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/nuno/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.9/dfb8707031008535048bad2b69735f46d0b6c5e5/byte-buddy-agent-1.14.9.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

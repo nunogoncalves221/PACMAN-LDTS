@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="states.PlayingStateTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-12-30T18:05:39" hostname="nuno" time="0.514">
+  <properties/>
+  <testcase name="updateKeepsSameStateWhenNoTransition()" classname="states.PlayingStateTest" time="0.168"/>
+  <testcase name="drawDelegatesToViewer()" classname="states.PlayingStateTest" time="0.048"/>
+  <testcase name="drawFrameDelegatesToViewer()" classname="states.PlayingStateTest" time="0.084"/>
+  <testcase name="updateTransitionsToPauseWhenPauseRequested()" classname="states.PlayingStateTest" time="0.073"/>
+  <testcase name="updateTransitionsToGameOverWhenExitRequested()" classname="states.PlayingStateTest" time="0.134"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

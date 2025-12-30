@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="controller.PlayingControllerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-12-30T18:05:38" hostname="nuno" time="0.012">
+  <properties/>
+  <testcase name="clearPauseResetsPauseFlag()" classname="controller.PlayingControllerTest" time="0.002"/>
+  <testcase name="updateWithNullKeyDoesNotCrash()" classname="controller.PlayingControllerTest" time="0.005"/>
+  <testcase name="escapeKeyRequestsPause()" classname="controller.PlayingControllerTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
