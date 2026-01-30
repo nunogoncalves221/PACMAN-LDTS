@@ -251,9 +251,6 @@ These mockups were used to plan the placement of the player, ghosts, and walls b
   <b><i>Code coverage screenshot</i></b>
 </p>
 
-### Link to mutation testing report
-[Mutation tests](../pitest/index.html)
-
 ### Screenshot of mutation testing report
 <p align="center" justify="center">
   <img src="images/screenshots/testingreport.png"/>
